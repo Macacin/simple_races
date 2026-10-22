@@ -1,7 +1,9 @@
 package net.simpleraces.procedures.race;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -25,6 +27,16 @@ public final class DwarfRaceMechanics {
     private static final int MIN_COVER_DEPTH = 4;
     private static final int MIN_AVERAGE_DEPTH = 6;
     private static final int MIN_COVERED_COLUMNS = 15;
+    private static final String AIM_DEBUFF_UNTIL = "simpleraces_dwarf_aim_debuff_until";
+    private static final String OWN_NIGHT_VISION = "simpleraces_dwarf_night_vision";
+    // Passive effects are refreshed shortly before they run out instead of every tick: each
+    // addEffect fires MobEffectEvent.Applicable for every listener and syncs the effect to the client.
+    private static final int EFFECT_DURATION = 40;
+    private static final int EFFECT_REFRESH_BELOW = 10;
+    // Night vision flickers once 200 ticks or less are left, so it is kept above that window
+    // and removed explicitly when the dwarf leaves the deep caves.
+    private static final int NIGHT_VISION_DURATION = 260;
+    private static final int NIGHT_VISION_REFRESH_BELOW = 220;
 
     private DwarfRaceMechanics() {
     }
@@ -35,23 +47,65 @@ public final class DwarfRaceMechanics {
         }
 
         boolean underground = isUnderground(world, living);
+        boolean subzero = underground
+                && y < 0
+                && SimpleRPGRacesConfiguration.DWARF_SUBZERO_EFFECTS.get();
+        int hasteAmplifier = -1;
 
-        if (underground && y < 0) {
-            living.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20, 0, false, false));
+        if (underground && SimpleRPGRacesConfiguration.DWARF_HASTE.get()) {
+            hasteAmplifier = 0;
+            refreshEffect(living, MobEffects.MOVEMENT_SPEED, 0, EFFECT_DURATION, EFFECT_REFRESH_BELOW);
         }
 
-        living.addEffect(new MobEffectInstance(
-                MobEffects.DAMAGE_RESISTANCE,
-                20,
-                (int) (double) SimpleRPGRacesConfiguration.DWARF_RES_LEVEL.get(),
-                false,
-                false
-        ));
+        double resistanceLevel = SimpleRPGRacesConfiguration.DWARF_RES_LEVEL.get();
+        if (resistanceLevel > 0.0D) {
+            // Config values describe the displayed potion level: 1 means
+            // Resistance I (20%), while Minecraft amplifiers are zero-based.
+            int amplifier = Math.max(0, (int) Math.round(resistanceLevel) - 1);
+            refreshEffect(living, MobEffects.DAMAGE_RESISTANCE, amplifier, EFFECT_DURATION, EFFECT_REFRESH_BELOW);
+        }
 
-        if (underground
-                && y < 0
-                && SimpleRPGRacesConfiguration.DWARF_SUBZERO_EFFECTS.get()) {
-            living.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20, 1, false, false));
+        if (subzero) {
+            hasteAmplifier = 1;
+            refreshEffect(living, MobEffects.NIGHT_VISION, 0, NIGHT_VISION_DURATION, NIGHT_VISION_REFRESH_BELOW);
+            living.getPersistentData().putBoolean(OWN_NIGHT_VISION, true);
+        } else {
+            clearOwnNightVision(living);
+        }
+
+        if (hasteAmplifier >= 0) {
+            refreshEffect(living, MobEffects.DIG_SPEED, hasteAmplifier, EFFECT_DURATION, EFFECT_REFRESH_BELOW);
+        }
+    }
+
+    private static void refreshEffect(
+            LivingEntity living,
+            Holder<MobEffect> effect,
+            int amplifier,
+            int duration,
+            int refreshBelow) {
+        MobEffectInstance current = living.getEffect(effect);
+        if (current != null && current.getAmplifier() >= amplifier && !current.endsWithin(refreshBelow)) {
+            return;
+        }
+        living.addEffect(new MobEffectInstance(effect, duration, amplifier, false, false, false));
+    }
+
+    private static void clearOwnNightVision(LivingEntity living) {
+        CompoundTag data = living.getPersistentData();
+        if (!data.getBoolean(OWN_NIGHT_VISION)) {
+            return;
+        }
+        data.remove(OWN_NIGHT_VISION);
+
+        MobEffectInstance current = living.getEffect(MobEffects.NIGHT_VISION);
+        // Only the hidden, icon-less instance applied above is removed; potions and beacons stay.
+        if (current != null
+                && !current.isAmbient()
+                && !current.isVisible()
+                && !current.showIcon()
+                && current.endsWithin(NIGHT_VISION_DURATION)) {
+            living.removeEffect(MobEffects.NIGHT_VISION);
         }
     }
 
@@ -91,7 +145,11 @@ public final class DwarfRaceMechanics {
 
     public static void onShoot(ArrowLooseEvent event) {
         Player player = event.getEntity();
-        if (player == null || player.level().isClientSide() || !isDwarf(player)) {
+        if (player == null
+                || player.level().isClientSide()
+                || !isDwarf(player)
+                || !SimpleRPGRacesConfiguration.DWARF_BOW_RESTRICT.get()
+                || !(event.getBow().getItem() instanceof BowItem)) {
             return;
         }
 
@@ -104,7 +162,10 @@ public final class DwarfRaceMechanics {
         if (!(event.getEntity() instanceof AbstractArrow arrow)) {
             return;
         }
-        if (!(arrow.getOwner() instanceof Player player) || player.level().isClientSide() || !isDwarf(player)) {
+        if (!(arrow.getOwner() instanceof Player player)
+                || player.level().isClientSide()
+                || !isDwarf(player)
+                || !SimpleRPGRacesConfiguration.DWARF_BOW_RESTRICT.get()) {
             return;
         }
 
@@ -136,15 +197,15 @@ public final class DwarfRaceMechanics {
         if (!(event.getEntity() instanceof AbstractArrow arrow)) {
             return;
         }
-        if (!(arrow.getOwner() instanceof Player player) || player.level().isClientSide() || !isDwarf(player)) {
+        if (!(arrow.getOwner() instanceof Player player)
+                || player.level().isClientSide()
+                || !isDwarf(player)
+                || !SimpleRPGRacesConfiguration.DWARF_BOW_RESTRICT.get()
+                || !arrow.shotFromCrossbow()) {
             return;
         }
 
         Vec3 velocity = arrow.getDeltaMovement();
-        if (velocity.length() <= 2.5) {
-            return;
-        }
-
         arrow.setDeltaMovement(velocity.scale(0.3));
         Vec3 motion = arrow.getDeltaMovement();
         double spread = 0.45D;
@@ -160,7 +221,9 @@ public final class DwarfRaceMechanics {
         if (player.level().isClientSide()) {
             return;
         }
-        if (!isDwarf(player) || !player.isUsingItem()) {
+        if (!isDwarf(player)
+                || !SimpleRPGRacesConfiguration.DWARF_BOW_RESTRICT.get()
+                || !player.isUsingItem()) {
             return;
         }
 
@@ -171,10 +234,14 @@ public final class DwarfRaceMechanics {
 
         if (player.tickCount % 5 == 0) {
             player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 80, 0, false, false));
+            player.getPersistentData().putLong(AIM_DEBUFF_UNTIL, player.level().getGameTime() + 80L);
         }
 
         if (player.tickCount % 20 == 0) {
             player.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 60, 1, false, false));
+            player.getPersistentData().putLong(AIM_DEBUFF_UNTIL,
+                    Math.max(player.getPersistentData().getLong(AIM_DEBUFF_UNTIL),
+                            player.level().getGameTime() + 60L));
         }
 
         if (player.tickCount % 3 == 0) {
@@ -186,7 +253,10 @@ public final class DwarfRaceMechanics {
     }
 
     private static boolean isDwarf(Player player) {
-        return SimpleracesModVariables.getPlayerVariables(player).dwarf;
+        SimpleracesModVariables.PlayerVariables vars = SimpleracesModVariables.getPlayerVariables(player);
+        // Old saves could contain both flags. Never let the Dwarf projectile
+        // penalty shorten an Elf's arrows while those saves are normalized.
+        return vars.dwarf && !vars.elf;
     }
 }
 
