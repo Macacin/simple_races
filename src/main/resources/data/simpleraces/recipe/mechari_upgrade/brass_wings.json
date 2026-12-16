@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:and",
+        "values": [
+          { "type": "neoforge:mod_loaded", "modid": "simulated" },
+          { "type": "neoforge:mod_loaded", "modid": "aeronautics" },
+          { "type": "neoforge:mod_loaded", "modid": "aeroworks" },
+          { "type": "neoforge:mod_loaded", "modid": "createaddition" }
+        ]
+      }
+    }
+  ],
+  "type": "simpleraces:mechari_upgrade",
+  "ingredients": [
+    {
+      "ingredient": { "item": "create:brass_sheet" },
+      "count": 4
+    },
+    {
+      "ingredient": { "item": "minecraft:phantom_membrane" },
+      "count": 2
+    },
+    {
+      "ingredient": { "item": "create:propeller" },
+      "count": 2
+    },
+    {
+      "ingredient": { "item": "create:electron_tube" },
+      "count": 4
+    },
+    {
+      "ingredient": { "item": "minecraft:diamond" },
+      "count": 2
+    }
+  ],
+  "sequence": [1, 3, 2, 4],
+  "upgrade_id": "brass_wings",
+  "result": {
+    "count": 1,
+    "id": "simpleraces:first_mechanism"
+  }
+}

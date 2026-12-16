@@ -1,0 +1,76 @@
+{
+  "clip": "merfolk_feat",
+  "fps": 30,
+  "duration": 8.0,
+  "tickRate": 5,
+  "anchor": [0, 64, 0],
+  "dimension": "minecraft:overworld",
+  "time": 13400,
+  "weather": "clear",
+  "race": "merfolk",
+  "gamemode": "survival",
+  "actor": {
+    "pos": [0.5, 3, 0.5], "yaw": -90, "pitch": 5,
+    "mainhand": null,
+    "offhand": null,
+    "armor": { "head": null, "chest": null, "legs": null, "feet": null },
+    "health": 10
+  },
+  "prep": [
+    "/difficulty normal",
+    "/fill @(-1,-10,-1) @(0,1,1) minecraft:stone",
+    "/fill @(-1,2,-1) @(0,2,1) minecraft:mossy_cobblestone",
+    "/setblock @(-1,1,1) minecraft:andesite",
+    "/setblock @(0,0,-1) minecraft:andesite",
+    "/setblock @(0,1,1) minecraft:mossy_cobblestone",
+    "/fill @(-1,3,-1) @(0,5,1) minecraft:air",
+    "/fill @(1,-9,-2) @(32,-1,5) minecraft:water replace #minecraft:coral_blocks",
+    "/fill @(1,-9,-2) @(32,-1,5) minecraft:water replace minecraft:kelp_plant",
+    "/fill @(1,-9,-2) @(32,-1,5) minecraft:water replace minecraft:kelp",
+    "/fill @(1,-9,-2) @(32,-1,5) minecraft:water replace minecraft:tall_seagrass",
+    "/summon minecraft:tropical_fish @(8,-4,-4)",
+    "/summon minecraft:tropical_fish @(14,-6,-5)",
+    "/summon minecraft:tropical_fish @(19,-5,-4)",
+    "/summon minecraft:tropical_fish @(22,-6,-4)",
+    "/summon minecraft:turtle @(23,-9,-3)"
+  ],
+  "warmup": 1.0,
+  "actions": [
+    { "t": 0.0, "type": "look", "yaw": -90, "pitch": 8, "dur": 0.4, "ease": "inOutSine" },
+    { "t": 0.55, "type": "move", "forward": 1, "jump": true, "dur": 0.35 },
+    { "t": 0.9, "type": "move", "forward": 1, "dur": 0.5 },
+    { "t": 1.42, "type": "look", "yaw": -90, "pitch": 40, "dur": 0.25, "ease": "outSine" },
+    { "t": 1.5, "type": "move", "forward": 1, "sprint": true, "dur": 2.7 },
+    { "t": 4.3, "type": "look", "yaw": -48, "pitch": -8, "dur": 0.7, "ease": "inOutSine" }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "keys": [
+      { "t": 0.0, "pos": [5.5, 0.8, 4.5], "lookAt": "actor", "lookOffset": [0, 1.0, 0], "fov": 42 },
+      { "t": 0.9, "pos": [4.6, 0.6, 3.4], "lookAt": "actor", "lookOffset": [0, 0.8, 0], "fov": 46, "ease": "inOutSine" },
+      { "t": 1.5, "pos": [4.4, -1.6, 2.6], "lookAt": [3.2, 0.4, 0.5], "fov": 60, "ease": "inOutSine" },
+      { "t": 2.4, "pos": [4.6, -2.6, 2.2], "lookAt": "actor", "lookOffset": [0, 0.3, 0], "fov": 56 },
+      { "t": 3.3, "pos": { "entity": "actor", "offset": [-1.0, 0.6, 3.2] }, "lookAt": "actor", "lookOffset": [0, 0.3, 0], "fov": 55 },
+      { "t": 4.2, "pos": { "entity": "actor", "offset": [1.6, 0.7, 3.0] }, "lookAt": "actor", "lookOffset": [0, 0.3, 0], "fov": 52 },
+      { "t": 5.2, "pos": { "entity": "actor", "offset": [-2.8, 1.0, 3.4] }, "lookAt": "actor", "lookOffset": [0, 0.4, 0], "fov": 50, "ease": "inOutSine" },
+      { "t": 6.1, "pos": { "entity": "actor", "offset": [2.8, 0.4, 2.6] }, "lookAt": "actor", "lookOffset": [0, 0.8, 0], "fov": 45, "ease": "inOutSine" },
+      { "t": 8.0, "pos": { "entity": "actor", "offset": [2.0, 0.6, 1.8] }, "lookAt": "actor", "lookOffset": [0, 0.9, 0], "fov": 40, "ease": "outSine" }
+    ],
+    "orbit": null,
+    "shake": 0.02
+  },
+  "timeRemap": [
+    { "at": 0.0, "speed": 1.0 },
+    { "at": 1.1, "speed": 0.3 },
+    { "at": 2.3, "speed": 1.0 }
+  ],
+  "stops": [2.55, 4.7, 7.2],
+  "focus": [
+    { "stop": 0, "entity": "actor", "offset": [0, 0.3, 0] },
+    { "stop": 1, "entity": "actor", "offset": [0, 0.3, 0] },
+    { "stop": 2, "entity": "actor", "offset": [0, 1.0, 0] }
+  ],
+  "grade": "cool",
+  "hud": false,
+  "notes": "SET: warm_ocean coral reef 9-10 blocks deep (/locate biome minecraft:warm_ocean), ideally beside an islet. ANCHOR = the air block directly above the sea surface at the dive rock: water fills dy<=-1, reef floor blocks at dy=-10 (standing depth dy=-9). Prep builds a 2x3 mossy sea stack (x -1..0, z -1..1) topped at dy=2 so the actor stands at dy=3, about 3 blocks above the water. Drop those six lines if a natural rock of that height exists, then re-measure. The actor dives EAST (+X) and sprint-swims ~26 blocks along z=0, descending at pitch 40 to the floor (~x 26-28). Prep clears coral blocks/kelp/tall seagrass from the swim lane and the south-side camera lane (x 1..32, z -2..5, dy -9..-1). Remove any other solid block there by hand. Fish and the turtle are background dressing on the north side. Never place dolphins: Dolphin's Grace would fake the swim speed. Dusk is intentional: the frame is dim until the splash, then the merfolk's Night Vision lights up the water (MerfolkRaceMechanics.java:44). Timings assume ~9.8 b/s sprint-swim (swim speed x2.5); after take 1, retime the stops from meta.json. BLOCKER: verify the underwater skin first (AbstractClientPlayerSkinMixin.java:32-34 + Kleiders overlay), and re-enable keepRaceSkin after /classreset."
+}

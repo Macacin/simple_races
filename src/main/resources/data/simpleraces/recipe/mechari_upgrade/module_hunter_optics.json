@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:and",
+        "values": [
+          { "type": "neoforge:mod_loaded", "modid": "aeroworks" },
+          { "type": "neoforge:mod_loaded", "modid": "createaddition" },
+          { "type": "neoforge:mod_loaded", "modid": "alexscaves" }
+        ]
+      }
+    }
+  ],
+  "type": "simpleraces:mechari_upgrade",
+  "ingredients": [
+    { "ingredient": { "item": "create:precision_mechanism" }, "count": 1 },
+    { "ingredient": { "item": "minecraft:spyglass" }, "count": 1 },
+    { "ingredient": { "item": "create:electron_tube" }, "count": 4 },
+    { "ingredient": { "item": "minecraft:amethyst_shard" }, "count": 6 },
+    { "ingredient": { "item": "minecraft:redstone" }, "count": 8 }
+  ],
+  "sequence": [1, 3, 2, 0],
+  "upgrade_id": "module_hunter_optics",
+  "result": { "count": 1, "id": "simpleraces:first_mechanism" }
+}

@@ -1,0 +1,14 @@
+{
+  "clip": "werewolf_pros",
+  "version": 1,
+  "fps": 30,
+  "frames": 122,
+  "duration": 4.067,
+  "renditions": [{"file": "werewolf_pros_720.srv", "width": 1280, "height": 720}, {"file": "werewolf_pros_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [66, 91, 116],
+  "focus": [{"stop": 0, "u": 0.695, "v": 0.47, "r": 0.25}, {"stop": 1, "u": 0.75, "v": 0.59, "r": 0.19}, {"stop": 2, "u": 0.49, "v": 0.6, "r": 0.3}],
+  "loop": {"start": 0, "end": 122},
+  "poster": 66,
+  "hud": false
+}

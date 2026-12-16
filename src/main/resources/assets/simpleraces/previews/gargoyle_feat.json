@@ -1,0 +1,14 @@
+{
+  "clip": "gargoyle_feat",
+  "version": 1,
+  "fps": 30,
+  "frames": 264,
+  "duration": 8.8,
+  "renditions": [{"file": "gargoyle_feat_720.srv", "width": 1280, "height": 720}, {"file": "gargoyle_feat_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [48, 151, 226],
+  "focus": [{"stop": 0, "u": 0.5003, "v": 0.693, "r": 0.3738}, {"stop": 1, "u": 0.1173, "v": 0.4333, "r": 0.3658}, {"stop": 2, "u": 0.4897, "v": 0.4964, "r": 0.2588}],
+  "loop": {"start": 0, "end": 264},
+  "poster": 48,
+  "hud": false
+}

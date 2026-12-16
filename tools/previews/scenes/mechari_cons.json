@@ -1,0 +1,331 @@
+{
+  "clip": "mechari_cons",
+  "fps": 30,
+  "duration": 7.0,
+  "tickRate": 4,
+  "anchor": [
+    0,
+    64,
+    0
+  ],
+  "dimension": "minecraft:overworld",
+  "time": 2500,
+  "weather": "clear",
+  "race": "mechari",
+  "gamemode": "adventure",
+  "actor": {
+    "pos": [
+      0.5,
+      0,
+      0.5
+    ],
+    "yaw": -90,
+    "pitch": 4,
+    "mainhand": null,
+    "offhand": null,
+    "armor": {
+      "head": null,
+      "chest": null,
+      "legs": null,
+      "feet": null
+    },
+    "health": 16
+  },
+  "prep": [
+    "/difficulty normal",
+    "/gamerule doMobLoot false",
+    "/fill @(-10,0,-3) @(8,2,5) minecraft:air replace minecraft:short_grass",
+    "/fill @(-10,0,-3) @(8,2,5) minecraft:air replace minecraft:tall_grass",
+    "/fill @(-10,0,-3) @(8,2,5) minecraft:air replace minecraft:fern",
+    "/fill @(-10,0,-3) @(8,2,5) minecraft:air replace minecraft:large_fern",
+    "/execute positioned @(6,0,0) run summon minecraft:vindicator ~0.5 ~ ~0.5 {Tags:[\"sr_brute\"],PersistenceRequired:1b,Rotation:[90f,0f],HandItems:[{id:\"minecraft:iron_axe\",count:1},{}],HandDropChances:[0f,0f],DeathLootTable:\"minecraft:empty\"}",
+    "/effect give @e[tag=sr_brute] minecraft:slowness infinite 255 true"
+  ],
+  "warmup": 2.0,
+  "actions": [
+    {
+      "t": -1.4,
+      "type": "hotbar",
+      "slot": 0
+    },
+    {
+      "t": -1.0,
+      "type": "look",
+      "lookAt": "tag:sr_brute",
+      "dur": 0.6,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 1.1,
+      "type": "cmd",
+      "cmd": "/effect clear @e[tag=sr_brute] minecraft:slowness"
+    },
+    {
+      "t": 1.6,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_brute] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 1.8,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_brute] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 2.0,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_brute] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 2.2,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_brute] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 2.4,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_brute] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 2.6,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_brute] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 2.8,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_brute] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 2.85,
+      "type": "use",
+      "hand": "main",
+      "dur": 0.1
+    },
+    {
+      "t": 3.0,
+      "type": "look",
+      "yaw": 90,
+      "pitch": 4,
+      "dur": 0.3,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 3.0,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_brute] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 3.2,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_brute] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 3.25,
+      "type": "move",
+      "forward": 1.0,
+      "dur": 1.3
+    },
+    {
+      "t": 3.4,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_brute] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 3.6,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_brute] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 3.8,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_brute] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 4.0,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_brute] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 4.2,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_brute] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 4.4,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_brute] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 4.6,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_brute] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 4.8,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_brute] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 5.0,
+      "type": "cmd",
+      "cmd": "/effect give @e[tag=sr_brute] minecraft:weakness infinite 9 true"
+    }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "keys": [
+      {
+        "t": 0.0,
+        "pos": [
+          -2.6,
+          1.5,
+          2.7
+        ],
+        "lookAt": [
+          2.2,
+          1.0,
+          0.2
+        ],
+        "fov": 46,
+        "roll": 0
+      },
+      {
+        "t": 1.0,
+        "pos": [
+          -2.3,
+          1.4,
+          2.4
+        ],
+        "lookAt": [
+          2.0,
+          1.0,
+          0.3
+        ],
+        "fov": 44,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 2.6,
+        "pos": [
+          -0.6,
+          1.2,
+          3.9
+        ],
+        "lookAt": [
+          1.6,
+          1.0,
+          0.4
+        ],
+        "fov": 44,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 4.1,
+        "pos": [
+          1.0,
+          1.15,
+          4.4
+        ],
+        "lookAt": [
+          1.2,
+          1.0,
+          0.5
+        ],
+        "fov": 44,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 5.8,
+        "pos": [
+          -5.4,
+          1.7,
+          3.4
+        ],
+        "lookAt": [
+          -0.6,
+          0.9,
+          0.3
+        ],
+        "fov": 50,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 7.0,
+        "pos": [
+          -8.4,
+          1.8,
+          3.4
+        ],
+        "lookAt": [
+          -3.2,
+          0.9,
+          0.3
+        ],
+        "fov": 50,
+        "ease": "outSine"
+      }
+    ],
+    "orbit": null,
+    "shake": 0.03
+  },
+  "timeRemap": [
+    {
+      "at": 0.0,
+      "speed": 1.0
+    },
+    {
+      "at": 1.4,
+      "speed": 0.45
+    },
+    {
+      "at": 3.4,
+      "speed": 0.3
+    },
+    {
+      "at": 4.2,
+      "speed": 0.8
+    },
+    {
+      "at": 5.4,
+      "speed": 1.0
+    }
+  ],
+  "stops": [
+    1.0,
+    4.1,
+    5.8
+  ],
+  "focus": [
+    {
+      "stop": 0,
+      "entity": "actor",
+      "offset": [
+        0,
+        0.9,
+        0
+      ]
+    },
+    {
+      "stop": 1,
+      "entity": "actor",
+      "offset": [
+        0,
+        0.9,
+        0
+      ]
+    },
+    {
+      "stop": 2,
+      "entity": "actor",
+      "offset": [
+        0,
+        0.8,
+        0
+      ]
+    }
+  ],
+  "grade": "cool",
+  "hud": true,
+  "notes": "Set: minecraft:windswept_forest, morning (time 2500), cool grade. Flat grass x -10..8, z -3..5 with open ground to the east and west; prep clears grass and ferns. HUD on: the 8 hearts and the First Mechanism's cooldown sweep in hotbar slot 0 are the proof; action-bar and item-name text are not allowed layers and stay hidden. Cast: Catfolk actor (16 HP = 8 hearts) at the anchor facing east, empty main hand (First Mechanism in slot 0); vindicator sr_brute 6 blocks east with an iron axe (5 + 8 = 13 damage on Normal), pinned by hidden Slowness 255 until game 1.1. maledictom_combat brawler: on the first tick the brute is within 4.5 blocks only 'charge' fits (range 2-4.5; chop, kick and overhead_heavy need 3 blocks or less), so the opener is deterministic: 18-tick windup, 2-block lunge, x1.0, then 16 ticks recovery and 30 ticks cooldown. Expected hit at about game 2.4: 16 -> 3 HP (1.5 hearts). 2.85 RMB = the real mouse deploy (tier 0): the mouse lands between them and pulls the brute, and the 30-s cooldown sweep starts on the hotbar; 3.0-4.55 the actor turns and walks off west. The mouse keeps its AI here (it may dart about). Safety: from 1.6 a poll gives the brute hidden Weakness X the moment the actor is hurt (it cannot attack again inside the clip anyway), and 5.0 repeats it unconditionally so nothing kills the actor after the last frame. TUNE AFTER TAKE 1: find the frame where the hearts drop and put stop 1 one or two ticks after it (slow motion 0.3 covers game 2.3-2.54).",
+  "guiScale": 5
+}

@@ -1,0 +1,14 @@
+{
+  "clip": "elf_cons",
+  "version": 1,
+  "fps": 30,
+  "frames": 258,
+  "duration": 8.6,
+  "renditions": [{"file": "elf_cons_720.srv", "width": 1280, "height": 720}, {"file": "elf_cons_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [48, 100, 171],
+  "focus": [{"stop": 0, "u": 0.512, "v": 0.358, "r": 0.274}, {"stop": 1, "u": 0.6, "v": 0.42, "r": 0.3}, {"stop": 2, "u": 0.457, "v": 0.345, "r": 0.3}],
+  "loop": {"start": 0, "end": 258},
+  "poster": 48,
+  "hud": false
+}

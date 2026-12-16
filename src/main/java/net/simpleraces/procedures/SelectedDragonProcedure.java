@@ -15,15 +15,14 @@ public class SelectedDragonProcedure {
 		if (entity instanceof Player _player)
 			_player.closeContainer();
 
-		AttributeInstance maxHealthAttr = ((Player) entity).getAttribute(Attributes.MAX_HEALTH);
-		if (maxHealthAttr != null) {
-			double newMax = 20;
-			maxHealthAttr.setBaseValue(newMax);
-			((Player) entity).setHealth((float) newMax);
-		}
 		if (!SimpleracesModVariables.getPlayerVariables((entity)).selected) {
-			{ SimpleracesModVariables.updatePlayerVariables(entity, capability -> capability.dragon = true); }
-			{ SimpleracesModVariables.updatePlayerVariables(entity, capability -> capability.selected = true); }
+			SimpleracesModVariables.updatePlayerVariables(entity, capability -> capability.selectRace("dragon"));
+			AttributeInstance maxHealthAttr = ((Player) entity).getAttribute(Attributes.MAX_HEALTH);
+			if (maxHealthAttr != null) {
+				double newMax = 20;
+				maxHealthAttr.setBaseValue(newMax);
+				((Player) entity).setHealth((float) newMax);
+			}
 			if (entity instanceof Player _player && !_player.level().isClientSide())
 				_player.displayClientMessage(Component.translatable("message.simpleraces.race_selected.drakonid").withStyle(ChatFormatting.YELLOW), true);
 		} else {

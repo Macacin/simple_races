@@ -1,0 +1,14 @@
+{
+  "clip": "selenite_pros",
+  "version": 1,
+  "fps": 30,
+  "frames": 272,
+  "duration": 9.067,
+  "renditions": [{"file": "selenite_pros_720.srv", "width": 1280, "height": 720}, {"file": "selenite_pros_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [69, 154, 238],
+  "focus": [{"stop": 0, "u": 0.7996, "v": 0.3846, "r": 0.1353}, {"stop": 1, "u": 0.7696, "v": 0.3351, "r": 0.1533}, {"stop": 2, "u": 0.8344, "v": 0.412, "r": 0.1749}],
+  "loop": {"start": 0, "end": 272},
+  "poster": 69,
+  "hud": false
+}

@@ -1,0 +1,222 @@
+{
+  "clip": "dragon_pros",
+  "fps": 30,
+  "duration": 8.2,
+  "tickRate": 5,
+  "anchor": [
+    0,
+    64,
+    0
+  ],
+  "dimension": "minecraft:overworld",
+  "time": 12300,
+  "weather": "clear",
+  "race": "dragon",
+  "gamemode": "survival",
+  "actor": {
+    "pos": [
+      0.5,
+      0,
+      4.5
+    ],
+    "yaw": 180,
+    "pitch": 6,
+    "mainhand": "minecraft:iron_sword",
+    "offhand": null,
+    "armor": {
+      "head": null,
+      "chest": null,
+      "legs": null,
+      "feet": null
+    },
+    "health": 20
+  },
+  "prep": [
+    "/difficulty normal",
+    "/gamerule doFireTick false",
+    "/gamerule doMobLoot false",
+    "/fill @(-4,0,-7) @(4,3,6) minecraft:air",
+    "/fill @(-3,0,0) @(3,0,1) minecraft:fire",
+    "/execute positioned @(0,0,-5) run summon minecraft:vindicator ~0.5 ~ ~0.8 {Tags:[\"sr_vin\"],NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],HandItems:[{id:\"minecraft:iron_axe\",count:1},{}],HandDropChances:[0f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:8d}],Health:8f}"
+  ],
+  "warmup": 1.5,
+  "actions": [
+    {
+      "t": 0.25,
+      "type": "move",
+      "forward": 1.0,
+      "dur": 1.55
+    },
+    {
+      "t": 1.95,
+      "type": "attack",
+      "target": "tag:sr_vin"
+    },
+    {
+      "t": 2.6,
+      "type": "move",
+      "forward": -1.0,
+      "dur": 0.25
+    },
+    {
+      "t": 3.05,
+      "type": "look",
+      "lookAt": "tag:sr_vin",
+      "dur": 0.5,
+      "ease": "inOutSine"
+    }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "shake": 0.05,
+    "keys": [
+      {
+        "t": 0.0,
+        "pos": [
+          2.6,
+          0.45,
+          -1.6
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          1.1,
+          0
+        ],
+        "fov": 40,
+        "roll": 0
+      },
+      {
+        "t": 1.6,
+        "pos": [
+          2.9,
+          0.6,
+          -2.6
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          1.2,
+          0
+        ],
+        "fov": 44,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 2.5,
+        "pos": [
+          3.6,
+          1.0,
+          -3.0
+        ],
+        "lookAt": [
+          0.5,
+          1.1,
+          -3.0
+        ],
+        "fov": 42,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 3.7,
+        "pos": [
+          3.3,
+          1.1,
+          -2.9
+        ],
+        "lookAt": [
+          0.5,
+          1.15,
+          -3.0
+        ],
+        "fov": 38,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 5.3,
+        "pos": [
+          3.3,
+          1.9,
+          -0.5
+        ],
+        "lookAt": "tag:sr_vin",
+        "lookOffset": [
+          0,
+          0.9,
+          0
+        ],
+        "fov": 42,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 8.2,
+        "pos": [
+          2.9,
+          2.3,
+          -0.3
+        ],
+        "lookAt": [
+          0.5,
+          0.6,
+          -4.2
+        ],
+        "fov": 40,
+        "ease": "outSine"
+      }
+    ]
+  },
+  "timeRemap": [
+    {
+      "at": 0.0,
+      "speed": 0.8
+    },
+    {
+      "at": 2.2,
+      "speed": 0.35
+    },
+    {
+      "at": 4.1,
+      "speed": 1.0
+    },
+    {
+      "at": 5.6,
+      "speed": 0.5
+    }
+  ],
+  "stops": [
+    2.03,
+    3.81,
+    6.45
+  ],
+  "focus": [
+    {
+      "stop": 0,
+      "entity": "actor",
+      "offset": [
+        0,
+        1.0,
+        0
+      ]
+    },
+    {
+      "stop": 1,
+      "entity": "tag:sr_vin",
+      "offset": [
+        0,
+        1.1,
+        0
+      ]
+    },
+    {
+      "stop": 2,
+      "pos": [
+        0.5,
+        0.6,
+        -4.2
+      ]
+    }
+  ],
+  "grade": "warm",
+  "hud": false,
+  "notes": "SET: minecraft:savanna_plateau at sunset, flat grass strip 9x14 running north-south, acacias and the low sun in the background of the first shot (camera looks south). Prep lays a 7x2 band of fire at dz 0..1 (doFireTick false keeps it static and stops spread) and a NoAI vindicator sr_vin 8 HP facing the dragon at dz -4.2, behind the opening camera. BEATS: the dragon walks through the fire (catches fire for ~8 s, fire/lava damage halved by Draconic Scales), stops ~2.4 blocks from sr_vin, one iron-sword blow (~6 dmg) sets it ablaze (DRAK_FIRE), it burns down in ~2 s. sr_vin HP must equal blow damage + 2 so the blow does not kill it; if it dies on impact raise HP, if it survives the fire lower it. doMobLoot false: no emerald/XP orbs flying to the dragon. Stop 2 (index 2) follows the death; set it from meta.json on the first frame of the death tilt. Iron sword = maledictom tier 0, plain combo step (windup 6 ticks)."
+}

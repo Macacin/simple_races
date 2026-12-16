@@ -63,7 +63,7 @@ public class HalfdeadSelectButtonMessage {
 		}
 		if (buttonID == 1) {
 
-			OpenHumanProcedure.execute(world, x, y, z, entity);
+			OpenWarlockProcedure.execute(world, x, y, z, entity);
 		}
 		if (buttonID == 2) {
 

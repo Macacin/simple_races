@@ -1,7 +1,6 @@
 package net.simpleraces.procedures.race;
 
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.food.FoodData;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
@@ -18,7 +17,6 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.simpleraces.network.SimpleracesModVariables;
 
 public final class HumanRaceMechanics {
-    private static final String LAST_EXHAUSTION_TAG = "simpleraces_human_last_exhaustion";
     private static final float MAX_MINING_BONUS = 0.03f;
     private static final float MAX_MELEE_BONUS = 0.04f;
     private static final float MAX_RANGED_VELOCITY_BONUS = 0.05f;
@@ -31,16 +29,8 @@ public final class HumanRaceMechanics {
     }
 
     public static void applyTick(Player player) {
-        FoodData foodData = player.getFoodData();
-        float currentExhaustion = foodData.getExhaustionLevel();
-        float previousExhaustion = player.getPersistentData().getFloat(LAST_EXHAUSTION_TAG);
-
-        if (player.isSprinting() && currentExhaustion > previousExhaustion) {
-            foodData.setExhaustion(previousExhaustion);
-            currentExhaustion = previousExhaustion;
-        }
-
-        player.getPersistentData().putFloat(LAST_EXHAUSTION_TAG, currentExhaustion);
+        // Sprint exhaustion is removed at its exact vanilla call sites by the
+        // Player and ServerPlayer mixins, so unrelated exhaustion is untouched.
     }
 
     public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
@@ -56,13 +46,8 @@ public final class HumanRaceMechanics {
     }
 
     public static void onJump(Player player) {
-        if (!isHuman(player) || !player.isSprinting()) {
-            return;
-        }
-
-        FoodData foodData = player.getFoodData();
-        float previousExhaustion = player.getPersistentData().getFloat(LAST_EXHAUSTION_TAG);
-        foodData.setExhaustion(previousExhaustion);
+        // Kept as a compatibility hook; sprint-jump exhaustion is intercepted
+        // directly in Player.jumpFromGround.
     }
 
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
@@ -79,10 +64,9 @@ public final class HumanRaceMechanics {
             return;
         }
 
-        SimpleracesModVariables.updatePlayerVariables(player, vars -> {
-            vars.humanMiningActions++;
-            syncIfNeeded(player, vars.humanMiningActions, vars);
-        });
+        SimpleracesModVariables.PlayerVariables vars = getHumanVariables(player);
+        vars.humanMiningActions++;
+        syncIfNeeded(player, vars.humanMiningActions, vars);
     }
 
     public static float getMeleeDamageBonus(Player player) {
@@ -105,10 +89,9 @@ public final class HumanRaceMechanics {
             return;
         }
 
-        SimpleracesModVariables.updatePlayerVariables(player, vars -> {
-            addWeaponAction(vars, category);
-            syncIfNeeded(player, getWeaponActions(vars, category), vars);
-        });
+        SimpleracesModVariables.PlayerVariables vars = getHumanVariables(player);
+        addWeaponAction(vars, category);
+        syncIfNeeded(player, getWeaponActions(vars, category), vars);
     }
 
     public static void onArrowSpawn(EntityJoinLevelEvent event) {

@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "simulated" },
+    { "type": "neoforge:mod_loaded", "modid": "createaddition" }
+  ],
+  "type": "simpleraces:mechari_upgrade",
+  "ingredients": [
+    {
+      "ingredient": { "item": "simulated:spring" },
+      "count": 2
+    },
+    {
+      "ingredient": { "item": "createaddition:copper_wire" },
+      "count": 16
+    },
+    {
+      "ingredient": { "item": "createaddition:capacitor" },
+      "count": 2
+    },
+    {
+      "ingredient": { "item": "create:copper_sheet" },
+      "count": 6
+    },
+    {
+      "ingredient": { "item": "create:precision_mechanism" },
+      "count": 1
+    }
+  ],
+  "sequence": [0, 1, 3, 2],
+  "upgrade_id": "spring_net",
+  "result": {
+    "count": 1,
+    "id": "simpleraces:first_mechanism"
+  }
+}

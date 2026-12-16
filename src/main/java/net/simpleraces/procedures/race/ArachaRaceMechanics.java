@@ -1,6 +1,5 @@
 package net.simpleraces.procedures.race;
 
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -13,28 +12,30 @@ import java.util.UUID;
 
 public final class ArachaRaceMechanics {
     private static final UUID ARACHA_ATTACK_SPEED_BOOST_UUID = UUID.fromString("76557286-c292-421d-8c2e-f7b7bc77abd9");
+    private static final String OWN_WATER_SLOWDOWN = "simpleraces_aracha_water_slowdown";
+    // The configured slowdown defaults to 2 ticks, which would still mean re-applying it every
+    // tick; shorter values are raised to this and the effect is removed when the swim ends.
+    private static final int MIN_WATER_SLOWDOWN_DURATION = 10;
 
     private ArachaRaceMechanics() {
     }
 
     public static void applyTick(Player player) {
+        int configuredDuration = SimpleRPGRacesConfiguration.ARACHA_WATER_SLOWDOWN_DURATION.get();
+        int slowdownDuration = Math.max(configuredDuration, MIN_WATER_SLOWDOWN_DURATION);
         if (player.isInWater()) {
-            player.addEffect(new MobEffectInstance(
+            RaceEffects.refreshOwned(
+                    player,
                     MobEffects.MOVEMENT_SLOWDOWN,
-                    SimpleRPGRacesConfiguration.ARACHA_WATER_SLOWDOWN_DURATION.get(),
+                    slowdownDuration,
                     SimpleRPGRacesConfiguration.ARACHA_WATER_SLOWDOWN_AMPLIFIER.get(),
-                    false,
-                    false
-            ));
+                    OWN_WATER_SLOWDOWN);
+        } else if (slowdownDuration > configuredDuration) {
+            RaceEffects.clearOwned(player, MobEffects.MOVEMENT_SLOWDOWN, OWN_WATER_SLOWDOWN, slowdownDuration);
         }
 
         AttributeInstance attackSpeedAttr = player.getAttribute(Attributes.ATTACK_SPEED);
-        if (attackSpeedAttr == null) {
-            return;
-        }
-
-        net.simpleraces.util.AttributeCompat.removeModifier(attackSpeedAttr, ARACHA_ATTACK_SPEED_BOOST_UUID);
-        attackSpeedAttr.addTransientModifier(new AttributeModifier(net.simpleraces.util.AttributeCompat.id(ARACHA_ATTACK_SPEED_BOOST_UUID), SimpleRPGRacesConfiguration.ARACHA_ATTACK_SPEED_BONUS.get(), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        net.simpleraces.util.AttributeCompat.setTransientModifier(attackSpeedAttr, ARACHA_ATTACK_SPEED_BOOST_UUID, SimpleRPGRacesConfiguration.ARACHA_ATTACK_SPEED_BONUS.get(), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     }
 
     public static void onArmorWeightCalculation(Object event) {

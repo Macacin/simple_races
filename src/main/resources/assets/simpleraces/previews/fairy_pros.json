@@ -1,0 +1,14 @@
+{
+  "clip": "fairy_pros",
+  "version": 1,
+  "fps": 30,
+  "frames": 285,
+  "duration": 9.5,
+  "renditions": [{"file": "fairy_pros_720.srv", "width": 1280, "height": 720}, {"file": "fairy_pros_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [81, 138, 270],
+  "focus": [{"stop": 0, "u": 0.5, "v": 0.379, "r": 0.2033}, {"stop": 1, "u": 0.763, "v": 0.488, "r": 0.0899}, {"stop": 2, "u": 0.6468, "v": 0.3739, "r": 0.02}],
+  "loop": {"start": 0, "end": 285},
+  "poster": 81,
+  "hud": false
+}

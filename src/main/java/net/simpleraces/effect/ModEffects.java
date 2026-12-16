@@ -20,6 +20,8 @@ public class ModEffects {
     public static final DeferredHolder<MobEffect, MobEffect> WEREWOLF_TRANSFORMATION = MOB_EFFECTS.register("werwolf_transformation", WerewolfTransformationEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> DEATH_MARK = MOB_EFFECTS.register("death_mark", DeathMarkEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> QUARRY_MARK = MOB_EFFECTS.register("quarry_mark", QuarryMarkEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> STAR_SICKNESS = MOB_EFFECTS.register("star_sickness", StarSicknessEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> STAR_LUNACY = MOB_EFFECTS.register("star_lunacy", StarLunacyEffect::new);
 
     // Visible race-state effects. The actual bonuses remain in the race mechanics;
     // these effects provide one consolidated inventory entry for each state.
@@ -31,6 +33,8 @@ public class ModEffects {
     public static final DeferredHolder<MobEffect, MobEffect> FAIRY_FLIGHT = marker("fairy_flight", 0x55D8EA);
     public static final DeferredHolder<MobEffect, MobEffect> DEEP_SLEEP = marker("deep_sleep", 0xAA8BE8);
     public static final DeferredHolder<MobEffect, MobEffect> SOUL_POWER = marker("soul_power", 0xFFB000);
+    public static final DeferredHolder<MobEffect, MobEffect> STAR_RESONANCE = marker("star_resonance", 0xF5D06B);
+    public static final DeferredHolder<MobEffect, MobEffect> CYCLOPS_FOCUS = marker("cyclops_focus", 0xF0A030);
     public static final DeferredHolder<MobEffect, MobEffect> MISSING_SOULS = MOB_EFFECTS.register("missing_souls",
             () -> new MobEffect(MobEffectCategory.HARMFUL, 0x8B1010) {
                 @Override

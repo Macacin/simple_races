@@ -1,0 +1,14 @@
+{
+  "clip": "serpentin_cons",
+  "version": 1,
+  "fps": 30,
+  "frames": 166,
+  "duration": 5.533,
+  "renditions": [{"file": "serpentin_cons_720.srv", "width": 1280, "height": 720}, {"file": "serpentin_cons_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [72, 138, 164],
+  "focus": [{"stop": 0, "u": 0.785, "v": 0.43, "r": 0.29}, {"stop": 1, "u": 0.565, "v": 0.49, "r": 0.27}, {"stop": 2, "u": 0.49, "v": 0.46, "r": 0.3}],
+  "loop": {"start": 0, "end": 166},
+  "poster": 72,
+  "hud": false
+}

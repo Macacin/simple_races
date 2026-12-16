@@ -1,6 +1,13 @@
 # Gradle output and local caches
 .gradle/
 build/
+build-director/
+
+# Preview recording raw frames and temporary review outputs
+tools/previews/frames/
+tools/previews/review/
+tools/previews/build/
+**/__pycache__/
 
 # IDE files
 .idea/

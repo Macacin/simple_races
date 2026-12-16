@@ -1,0 +1,14 @@
+{
+  "clip": "dwarf_feat",
+  "version": 1,
+  "fps": 30,
+  "frames": 270,
+  "duration": 9.0,
+  "renditions": [{"file": "dwarf_feat_720.srv", "width": 1280, "height": 720}, {"file": "dwarf_feat_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [72, 138, 215],
+  "focus": [{"stop": 0, "u": 0.5, "v": 0.3632, "r": 0.3952}, {"stop": 1, "u": 0.6357, "v": 0.2585, "r": 0.0868}, {"stop": 2, "u": 0.3718, "v": 0.4143, "r": 0.3266}],
+  "loop": {"start": 0, "end": 270},
+  "poster": 72,
+  "hud": false
+}

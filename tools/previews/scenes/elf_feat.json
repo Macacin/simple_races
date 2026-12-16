@@ -1,0 +1,257 @@
+{
+  "clip": "elf_feat",
+  "fps": 30,
+  "duration": 8.6,
+  "tickRate": 3,
+  "anchor": [
+    0,
+    64,
+    0
+  ],
+  "dimension": "minecraft:overworld",
+  "time": 11500,
+  "weather": "clear",
+  "race": "elf",
+  "gamemode": "survival",
+  "actor": {
+    "pos": [
+      0.5,
+      0,
+      0.5
+    ],
+    "yaw": 0,
+    "pitch": 6,
+    "mainhand": "minecraft:bow",
+    "offhand": null,
+    "armor": {
+      "head": null,
+      "chest": null,
+      "legs": null,
+      "feet": null
+    },
+    "health": 16,
+    "keepRaceSkin": true
+  },
+  "prep": [
+    "/difficulty normal",
+    "/give @s minecraft:arrow 4",
+    "/fill @(2,1,0) @(8,2,0) minecraft:air replace #minecraft:leaves",
+    "/fill @(-5,0,-1) @(10,9,8) minecraft:air",
+    "/fill @(-5,-1,-1) @(10,-1,8) minecraft:grass_block replace minecraft:dirt",
+    "/fill @(-5,-1,-1) @(10,-1,8) minecraft:grass_block keep",
+    "/summon minecraft:pillager @(9,0,0) {NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,CanJoinRaid:0b,Tags:[\"shooter\"],Rotation:[90.0f,0.0f],HandItems:[{id:\"minecraft:crossbow\",count:1,components:{\"minecraft:charged_projectiles\":[{id:\"minecraft:arrow\",count:1}]}},{}],HandDropChances:[0.0f,0.0f]}"
+  ],
+  "warmup": 3.0,
+  "actions": [
+    {
+      "t": 0.8,
+      "type": "look",
+      "yaw": 12,
+      "pitch": 4,
+      "dur": 1.6,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 3.3,
+      "type": "cmd",
+      "cmd": "/execute at @e[tag=shooter,limit=1] run summon minecraft:arrow ~-0.7 ~1.42 ~ {Motion:[-2.4d,0.06d,0.0d],crit:1b,pickup:0b,damage:2.0d,Tags:[\"bolt\"]}"
+    },
+    {
+      "t": 3.3,
+      "type": "cmd",
+      "cmd": "/item replace entity @e[tag=shooter,limit=1] weapon.mainhand with minecraft:crossbow"
+    },
+    {
+      "t": 3.85,
+      "type": "look",
+      "lookAt": "tag:shooter",
+      "lookOffset": [
+        0,
+        1.4,
+        0
+      ],
+      "dur": 0.6,
+      "ease": "outCubic"
+    },
+    {
+      "t": 4.5,
+      "type": "use",
+      "hand": "main",
+      "dur": 3.0,
+      "target": "tag:shooter"
+    }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "keys": [
+      {
+        "t": 0.0,
+        "pos": [
+          -3.8,
+          1.9,
+          6.6
+        ],
+        "lookAt": [
+          0.5,
+          0.6,
+          0.5
+        ],
+        "fov": 48,
+        "roll": 0
+      },
+      {
+        "t": 2.4,
+        "pos": [
+          -1.4,
+          1.75,
+          4.9
+        ],
+        "lookAt": [
+          0.5,
+          0.65,
+          0.5
+        ],
+        "fov": 42,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3.4,
+        "pos": [
+          1.4,
+          1.7,
+          6.6
+        ],
+        "lookAt": [
+          2.6,
+          0.75,
+          0.5
+        ],
+        "fov": 48,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 4.2,
+        "pos": [
+          3.6,
+          1.7,
+          7.6
+        ],
+        "lookAt": [
+          4.5,
+          0.75,
+          0.5
+        ],
+        "fov": 52,
+        "roll": 0,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 5.2,
+        "pos": [
+          2.0,
+          1.55,
+          3.4
+        ],
+        "lookAt": [
+          0.8,
+          0.9,
+          0.5
+        ],
+        "fov": 40,
+        "roll": 0,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 6.8,
+        "pos": [
+          -0.2,
+          1.8,
+          3.9
+        ],
+        "lookAt": [
+          2.4,
+          0.75,
+          0.5
+        ],
+        "fov": 46,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 8.6,
+        "pos": [
+          -2.6,
+          2.0,
+          2.4
+        ],
+        "lookAt": "tag:shooter",
+        "lookOffset": [
+          0,
+          0.8,
+          0
+        ],
+        "fov": 34,
+        "roll": 0,
+        "ease": "outSine"
+      }
+    ],
+    "orbit": null,
+    "shake": 0.02
+  },
+  "timeRemap": [
+    {
+      "at": 0.0,
+      "speed": 1.0
+    },
+    {
+      "at": 3.2,
+      "speed": 0.2
+    },
+    {
+      "at": 5.6,
+      "speed": 1.0
+    }
+  ],
+  "stops": [
+    2.4,
+    4.2,
+    5.2
+  ],
+  "focus": [
+    {
+      "stop": 0,
+      "entity": "actor",
+      "offset": [
+        0,
+        1.0,
+        0
+      ]
+    },
+    {
+      "stop": 1,
+      "entity": "nearest:minecraft:arrow",
+      "offset": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "stop": 2,
+      "entity": "actor",
+      "offset": [
+        0.3,
+        1.35,
+        0
+      ]
+    }
+  ],
+  "grade": "warm",
+  "hud": false,
+  "notes": "Set: minecraft:birch_forest glade at golden hour (sun low in the west, behind the opening camera). Flat grass x -5..10, z -1..8 with no trees, tall grass or flowers above knee height; birch trunks only as backdrop beyond z -3 and x 11. Bolt lane x 1..9 at z 0 must be clear 1-2 blocks up (prep only removes leaves). Elf at the anchor facing south; a NoAI, invulnerable, silent pillager (tag shooter) 9 blocks east facing west, holding a charged crossbow. At game 3.3 a crit arrow (pickup 0, damage 2) is summoned 0.7 blocks in front of it at chest height and the crossbow is swapped to an empty one, so it reads as the shot. The arrow hits the elf's chest at game 3.5 (tick 4), the dodge cancels the hit (RaceLegacyCombatEvents.java:211-240) and vanilla bounces the arrow back at -0.1x. FILMING CONFIG: simpleraces-common.toml elf_dodge_chance_per_spirit = 1.0 (default 0.15 = 45% with 3 spirits); restore 0.15 afterwards, or keep retakes until the bolt bounces. Director: actor.keepRaceSkin true shows the elf race skin (client/RaceSkins.java:16); applyRace resets all 3 spirits to ready (RaceStateCleanup.java:163-164). The final bow draw also makes the pillager glow (elf_bow_sight, 10 blocks); set elf_bow_sight=false if a pure dodge clip is wanted.",
+  "config": {
+    "elf_dodge_chance_per_spirit": 1.0
+  }
+}

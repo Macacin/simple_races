@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "aeronautics" },
+    { "type": "neoforge:mod_loaded", "modid": "aeroworks" },
+    { "type": "neoforge:mod_loaded", "modid": "alexscaves" },
+    { "type": "neoforge:mod_loaded", "modid": "cataclysm" }
+  ],
+  "type": "simpleraces:mechari_upgrade",
+  "ingredients": [
+    { "ingredient": { "item": "aeronautics:smart_propeller" }, "count": 2 },
+    { "ingredient": { "item": "aeroworks:mechanical_servo" }, "count": 2 },
+    { "ingredient": { "item": "alexscaves:scarlet_neodymium_ingot" }, "count": 2 },
+    { "ingredient": { "item": "cataclysm:black_steel_ingot" }, "count": 2 },
+    { "ingredient": { "item": "create:sturdy_sheet" }, "count": 4 }
+  ],
+  "sequence": [2, 4, 0, 3],
+  "upgrade_id": "module_razor_wings",
+  "result": { "count": 1, "id": "simpleraces:first_mechanism" }
+}

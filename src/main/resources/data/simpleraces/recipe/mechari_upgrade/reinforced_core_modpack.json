@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "moreburners" },
+    { "type": "neoforge:mod_loaded", "modid": "protection_pixel" },
+    { "type": "neoforge:mod_loaded", "modid": "traveloptics" },
+    { "type": "neoforge:mod_loaded", "modid": "alexscaves" },
+    { "type": "neoforge:mod_loaded", "modid": "cataclysm" }
+  ],
+  "type": "simpleraces:mechari_upgrade",
+  "ingredients": [
+    {
+      "ingredient": { "item": "traveloptics:neodymium_infused_mechanized_catalyst" },
+      "count": 1
+    },
+    {
+      "ingredient": { "item": "protection_pixel:heatoverlockingmechanism" },
+      "count": 1
+    },
+    {
+      "ingredient": { "item": "moreburners:heat_upgrade" },
+      "count": 2
+    },
+    {
+      "ingredient": { "item": "alexscaves:telecore" },
+      "count": 1
+    },
+    {
+      "ingredient": { "item": "cataclysm:black_steel_ingot" },
+      "count": 4
+    }
+  ],
+  "sequence": [4, 1, 3, 0],
+  "upgrade_id": "reinforced_core",
+  "result": {
+    "count": 1,
+    "id": "simpleraces:first_mechanism"
+  }
+}

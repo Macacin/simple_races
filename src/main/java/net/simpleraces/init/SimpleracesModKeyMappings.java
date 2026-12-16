@@ -34,7 +34,6 @@ public class SimpleracesModKeyMappings {
 			isDownOld = isDown;
 		}
 	};
-
 	@SubscribeEvent
 	public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
 		event.register(OPEN_SELECT);

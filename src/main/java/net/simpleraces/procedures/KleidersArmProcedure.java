@@ -60,19 +60,21 @@ public class KleidersArmProcedure {
 		playerModel.leftArm.xRot = 0.0F;
 		playerModel.rightArm.xRot = 0.0F;
 		HumanoidArm arm = _evt.getArm();
-		if (SimpleracesModVariables.getPlayerVariables(entity).merfolk && entity.isInWater()) {
+		SimpleracesModVariables.PlayerVariables variables = SimpleracesModVariables.getPlayerVariables(entity);
+		if (variables.merfolk && entity.isInWater()) {
 			{
-				ResourceLocation _texture = ResourceLocation.parse("kleiders_custom_renderer:textures/entities/default.png");
-				if (ResourceLocation.tryParse("simpleraces:textures/entities/merfolk.png") != null) {
-					_texture = ResourceLocation.parse("simpleraces:textures/entities/merfolk.png");
-				}
+				ResourceLocation _texture = ResourceLocation.parse("simpleraces:textures/entities/merfolk.png");
 				PlayerModel<AbstractClientPlayer> newModel = new PlayerModel<>(context.bakeLayer(false ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER), false);
 				newModel.leftArm.copyFrom(playerModel.leftArm);
 				newModel.rightArm.copyFrom(playerModel.rightArm);
+				newModel.leftSleeve.copyFrom(newModel.leftArm);
+				newModel.rightSleeve.copyFrom(newModel.rightArm);
 				if (arm == HumanoidArm.LEFT) {
 					newModel.leftArm.render(_evt.getPoseStack(), bufferSource.getBuffer(RenderType.entityTranslucentCull(_texture)), packedLight, OverlayTexture.NO_OVERLAY);
+					newModel.leftSleeve.render(_evt.getPoseStack(), bufferSource.getBuffer(RenderType.entityTranslucentCull(_texture)), packedLight, OverlayTexture.NO_OVERLAY);
 				} else {
 					newModel.rightArm.render(_evt.getPoseStack(), bufferSource.getBuffer(RenderType.entityTranslucentCull(_texture)), packedLight, OverlayTexture.NO_OVERLAY);
+					newModel.rightSleeve.render(_evt.getPoseStack(), bufferSource.getBuffer(RenderType.entityTranslucentCull(_texture)), packedLight, OverlayTexture.NO_OVERLAY);
 				}
 			}
 			_evt.setCanceled(true);

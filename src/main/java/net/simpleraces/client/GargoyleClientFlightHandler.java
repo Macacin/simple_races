@@ -2,9 +2,10 @@ package net.simpleraces.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.simpleraces.network.ModMessages;
@@ -14,6 +15,8 @@ import net.simpleraces.network.StartGargoyleGlidePacket;
 @EventBusSubscriber(modid = "simpleraces", value = Dist.CLIENT)
 public class GargoyleClientFlightHandler {
     private static final float FOV_TRANSITION_SPEED = 0.18f;
+    private static final float MIN_FOV_MODIFIER = 0.1f;
+    private static final float MAX_FOV_MODIFIER = 1.5f;
     private static boolean jumpWasDown;
     private static int clientTicks;
     private static int lastJumpPressTick = -100;
@@ -32,7 +35,7 @@ public class GargoyleClientFlightHandler {
         if (player == null || mc.options == null) {
             jumpWasDown = false;
             glideActive = false;
-            currentFovScale = approach(currentFovScale, 1.0f, FOV_TRANSITION_SPEED);
+            currentFovScale = 1.0f;
             return;
         }
 
@@ -81,12 +84,29 @@ public class GargoyleClientFlightHandler {
     }
 
     @SubscribeEvent
-    public static void onComputeFov(ViewportEvent.ComputeFov event) {
-        if (Math.abs(currentFovScale - 1.0f) < 0.001f) {
+    public static void onComputeFovModifier(ComputeFovModifierEvent event) {
+        if (event.getPlayer() != Minecraft.getInstance().player) {
             return;
         }
 
-        event.setFOV(event.getFOV() * currentFovScale);
+        float scale = Float.isFinite(currentFovScale) ? currentFovScale : 1.0f;
+        if (Math.abs(scale - 1.0f) < 0.001f) {
+            return;
+        }
+
+        float baseModifier = event.getNewFovModifier();
+        if (!Float.isFinite(baseModifier)) {
+            baseModifier = Float.isFinite(event.getFovModifier()) ? event.getFovModifier() : 1.0f;
+        }
+
+        float scaledModifier = baseModifier * scale;
+        if (!Float.isFinite(scaledModifier)) {
+            scaledModifier = 1.0f;
+        }
+
+        // Keep the final angle inside the same safe range used by GameRenderer. Scaling
+        // the raw angle could push a high configured FOV past 180 degrees while sprinting.
+        event.setNewFovModifier(Mth.clamp(scaledModifier, MIN_FOV_MODIFIER, MAX_FOV_MODIFIER));
     }
 
     private static float getTargetFovScale(boolean gargoyle, int stance) {
@@ -101,6 +121,9 @@ public class GargoyleClientFlightHandler {
     }
 
     private static float approach(float current, float target, float speed) {
+        if (!Float.isFinite(current)) {
+            return target;
+        }
         return current + (target - current) * speed;
     }
 }

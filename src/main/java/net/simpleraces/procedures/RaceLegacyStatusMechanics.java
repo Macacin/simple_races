@@ -5,17 +5,19 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.ThrownPotion;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.item.alchemy.PotionContents;
+import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.simpleraces.SimpleracesMod;
 import net.simpleraces.configuration.SimpleRPGRacesConfiguration;
 import net.simpleraces.entity.WerewolfState;
 import net.simpleraces.network.SimpleracesModVariables;
@@ -23,6 +25,9 @@ import net.simpleraces.network.SimpleracesModVariables;
 import java.util.List;
 
 final class RaceLegacyStatusMechanics {
+    private static final String SERPENTIN_SPLASH_TICK = "simpleraces_serpentin_splash_tick";
+    private static final String SERPENTIN_SPLASH_BOOSTING = "simpleraces_serpentin_splash_boosting";
+
     private RaceLegacyStatusMechanics() {
     }
 
@@ -41,25 +46,69 @@ final class RaceLegacyStatusMechanics {
         List<MobEffectInstance> originalEffects = new java.util.ArrayList<>();
         potionContents.forEachEffect(originalEffects::add);
         for (MobEffectInstance effect : originalEffects) {
-            if (!effect.getEffect().value().isBeneficial()) {
+            if (!effect.getEffect().value().isBeneficial()
+                    || effect.getEffect().value().isInstantenous()) {
                 continue;
             }
 
             var type = effect.getEffect();
-            MobEffect typeValue = type.value();
             int amplifier = effect.getAmplifier();
             int duration = (int) (effect.getDuration() * SimpleRPGRacesConfiguration.SERPENTIN_POTION_DURATION_MULTIPLIER.get());
 
-            if (typeValue == MobEffects.DAMAGE_BOOST) {
+            if (effect.is(MobEffects.DAMAGE_BOOST)) {
                 amplifier += SimpleRPGRacesConfiguration.SERPENTIN_STRENGTH_AMPLIFIER_BONUS.get();
-            } else if (typeValue == MobEffects.MOVEMENT_SPEED) {
+            } else if (effect.is(MobEffects.MOVEMENT_SPEED)) {
                 amplifier += SimpleRPGRacesConfiguration.SERPENTIN_SPEED_AMPLIFIER_BONUS.get();
-            } else if (typeValue == MobEffects.JUMP) {
+            } else if (effect.is(MobEffects.JUMP)) {
                 amplifier += SimpleRPGRacesConfiguration.SERPENTIN_JUMP_AMPLIFIER_BONUS.get();
             }
 
             entity.addEffect(new MobEffectInstance(type, duration, amplifier, effect.isAmbient(), effect.isVisible(), effect.showIcon()));
         }
+    }
+
+    static void onPotionImpact(ProjectileImpactEvent event) {
+        if (!(event.getProjectile() instanceof ThrownPotion potion)
+                || potion.level().isClientSide()
+                || !potion.getItem().is(Items.SPLASH_POTION)
+                || !(potion.getOwner() instanceof Player thrower)
+                || !SimpleracesModVariables.getPlayerVariables(thrower).serpentin) {
+            return;
+        }
+        thrower.getPersistentData().putLong(SERPENTIN_SPLASH_TICK, thrower.level().getGameTime());
+    }
+
+    static void onSplashEffectAdded(MobEffectEvent.Added event) {
+        MobEffectInstance effect = event.getEffectInstance();
+        if (event.getEntity().level().isClientSide()
+                || effect == null
+                || effect.getEffect().value().isInstantenous()
+                || event.getEntity().getPersistentData().getBoolean(SERPENTIN_SPLASH_BOOSTING)
+                || !(event.getEffectSource() instanceof Player thrower)
+                || !SimpleracesModVariables.getPlayerVariables(thrower).serpentin
+                || thrower.getPersistentData().getLong(SERPENTIN_SPLASH_TICK)
+                != thrower.level().getGameTime()) {
+            return;
+        }
+
+        double multiplier = SimpleRPGRacesConfiguration.SERPENTIN_POTION_DURATION_MULTIPLIER.get();
+        int boostedDuration = Math.max(effect.getDuration(), (int) Math.round(effect.getDuration() * multiplier));
+        if (boostedDuration == effect.getDuration()) {
+            return;
+        }
+        MobEffectInstance boosted = new MobEffectInstance(effect.getEffect(), boostedDuration,
+                effect.getAmplifier(), effect.isAmbient(), effect.isVisible(), effect.showIcon());
+        SimpleracesMod.queueServerWork(1, () -> {
+            if (event.getEntity().isAlive()) {
+                CompoundTag targetData = event.getEntity().getPersistentData();
+                targetData.putBoolean(SERPENTIN_SPLASH_BOOSTING, true);
+                try {
+                    event.getEntity().addEffect(boosted, thrower);
+                } finally {
+                    targetData.remove(SERPENTIN_SPLASH_BOOSTING);
+                }
+            }
+        });
     }
 
     static void onLivingUpdate(EntityTickEvent.Post event) {
@@ -119,22 +168,18 @@ final class RaceLegacyStatusMechanics {
         clearShortenedSerpentinEffect(event.getEntity(), event.getEffectInstance());
     }
 
-    static void onClone(PlayerEvent.Clone event) {
-        var oldStore = SimpleracesModVariables.getHeat(event.getOriginal());
-        var newStore = SimpleracesModVariables.getHeat(event.getEntity());
-        newStore.setHeat(oldStore.getHeat());
-        newStore.setOverheated(oldStore.isOverheated());
-        newStore.setOverheatTicks(oldStore.getOverheatTicks());
-        newStore.setPostOverheatExtinguishTicks(oldStore.getPostOverheatExtinguishTicks());
-    }
-
     private static void clearShortenedSerpentinEffect(LivingEntity entity, MobEffectInstance instance) {
         if (!(entity instanceof Player player) || player.level().isClientSide) {
             return;
         }
+        if (player.getPersistentData().getBoolean("simpleraces_serpentin_migrating_effect")) {
+            return;
+        }
 
-        boolean serpentin = SimpleracesModVariables.getPlayerVariables(player).serpentin;
-        if (!serpentin || instance == null) {
+        // The marker belongs to the effect instance, not to the player's current
+        // race. A class reset while the effect is active must not leave a stale
+        // marker that blocks shortening the same effect after a later reselect.
+        if (instance == null) {
             return;
         }
 

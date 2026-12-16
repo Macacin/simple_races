@@ -1,0 +1,14 @@
+{
+  "clip": "halfdead_feat",
+  "version": 1,
+  "fps": 30,
+  "frames": 288,
+  "duration": 9.6,
+  "renditions": [{"file": "halfdead_feat_720.srv", "width": 1280, "height": 720}, {"file": "halfdead_feat_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [30, 59, 261],
+  "focus": [{"stop": 0, "u": 0.5, "v": 0.4569, "r": 0.1606}, {"stop": 1, "u": 0.49, "v": 0.38, "r": 0.35}, {"stop": 2, "u": 0.5, "v": 0.48, "r": 0.25}],
+  "loop": {"start": 0, "end": 288},
+  "poster": 30,
+  "hud": false
+}

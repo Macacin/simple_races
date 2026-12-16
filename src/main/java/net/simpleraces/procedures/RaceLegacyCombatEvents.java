@@ -18,8 +18,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.EvokerFangs;
-import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -27,6 +30,7 @@ import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import net.neoforged.neoforge.common.Tags;
 import net.simpleraces.SimpleracesMod;
 import net.simpleraces.configuration.SimpleRPGRacesConfiguration;
 import net.simpleraces.effect.ModEffects;
@@ -87,32 +91,39 @@ final class RaceLegacyCombatEvents {
                     ? SimpleRPGRacesConfiguration.SERPENTIN_DAMAGE_BONUS_WITH_DEBUFF.get()
                     : SimpleRPGRacesConfiguration.SERPENTIN_DAMAGE_PENALTY_WITHOUT_DEBUFF.get();
             event.setNewDamage(damage);
-        } else if (event.getEntity() instanceof Player player
-                && SimpleracesModVariables.getPlayerVariables(player).aracha) {
-            DamageSource source = event.getSource();
-            if (source.typeHolder().is(DamageTypes.IN_FIRE)) {
+        }
+
+        // Attacker bonuses and defender race traits are independent. In
+        // particular, a Serpentin attacking another race must not suppress
+        // that target's fire vulnerability, transformation or heat logic.
+        if (event.getEntity() instanceof Player player) {
+            SimpleracesModVariables.PlayerVariables targetVars = SimpleracesModVariables.getPlayerVariables(player);
+            if (targetVars.aracha && event.getSource().is(DamageTypeTags.IS_FIRE)) {
                 event.setNewDamage((float) (event.getNewDamage() * SimpleRPGRacesConfiguration.ARACHA_FIRE_DAMAGE_MULTIPLIER.get()));
-            }
-        } else if (event.getEntity() instanceof Player player
-                && SimpleracesModVariables.getPlayerVariables(player).werewolf) {
-            if (player.getRandom().nextInt(20) == 0) {
-                player.addEffect(new MobEffectInstance(
-                        ModEffects.WEREWOLF_TRANSFORMATION,
-                        SimpleRPGRacesConfiguration.WEREWOLF_BEAST_DURATION.get(),
-                        0,
-                        true,
-                        false,
-                        false
-                ));
-            }
-        } else if (event.getEntity() instanceof Player player
-                && SimpleracesModVariables.getPlayerVariables(player).dragon) {
-            if (isDragonFireOrLavaDamage(event.getSource())) {
-                event.setNewDamage(event.getNewDamage() * 0.5f);
-            }
-            var data = SimpleracesModVariables.getHeat(player);
-            if (!data.isOverheated()) {
-                data.setHeat(data.getHeat() + 2);
+            } else if (targetVars.werewolf) {
+                if (WerewolfState.isHuman(player) && player.getRandom().nextInt(20) == 0) {
+                    player.addEffect(new MobEffectInstance(
+                            ModEffects.WEREWOLF_TRANSFORMATION,
+                            SimpleRPGRacesConfiguration.WEREWOLF_BEAST_DURATION.get(),
+                            0,
+                            true,
+                            false,
+                            false
+                    ));
+                }
+            } else if (targetVars.dragon) {
+                if (SimpleRPGRacesConfiguration.DRAK_FIRE_RES.get()
+                        && isDragonFireOrLavaDamage(event.getSource())) {
+                    event.setNewDamage(event.getNewDamage() * 0.5f);
+                }
+                var data = SimpleracesModVariables.getHeat(player);
+                if (data.isOverheated() && event.getSource().getEntity() instanceof LivingEntity attacker
+                        && RaceTargetingHelper.canApplyNegativeRaceEffect(player, attacker)) {
+                    attacker.igniteForSeconds(4.0F);
+                }
+                if (!data.isOverheated()) {
+                    data.setHeat(data.getHeat() + 2);
+                }
             }
         }
 
@@ -133,8 +144,9 @@ final class RaceLegacyCombatEvents {
                 if (debuffTicks > 0) {
                     event.setNewDamage((float) (event.getNewDamage() * SimpleRPGRacesConfiguration.ORC_FERVOR_INCOMING_DAMAGE_MULTIPLIER.get()));
                 }
-                if (event.getSource().typeHolder().is(DamageTypes.MAGIC)) {
-                    float amount = (float) (event.getNewDamage() * SimpleRPGRacesConfiguration.ORC_INCOMING_MAGIC_DAMAGE_PENALTY.get());
+                if (event.getSource().is(Tags.DamageTypes.IS_MAGIC)) {
+                    float amount = (float) (event.getNewDamage()
+                            * (1.0D + SimpleRPGRacesConfiguration.ORC_INCOMING_MAGIC_DAMAGE_PENALTY.get()));
                     long gameTime = player.level().getGameTime();
                     if (persistentData.getLong("pst_orc_shaman_rage_until") >= gameTime) {
                         amount *= 0.7f;
@@ -202,7 +214,7 @@ final class RaceLegacyCombatEvents {
         }
 
         DamageSource source = event.getSource();
-        if (source.typeHolder().is(DamageTypes.FALL) || source.typeHolder().is(DamageTypes.DROWN) || source.typeHolder().is(DamageTypes.IN_FIRE)) {
+        if (source.is(DamageTypeTags.IS_FIRE) || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             return;
         }
 
@@ -213,7 +225,8 @@ final class RaceLegacyCombatEvents {
             RandomSource random = player.getRandom();
             if (random.nextDouble() < dodgeChance) {
                 event.setCanceled(true);
-                for (int i = 0; i < SimpleRPGRacesConfiguration.ELF_MAX_FOREST_SPIRITS.get(); i++) {
+                int spiritSlots = Math.min(SimpleRPGRacesConfiguration.ELF_MAX_FOREST_SPIRITS.get(), vars.spiritCooldowns.length);
+                for (int i = 0; i < spiritSlots; i++) {
                     if (vars.spiritCooldowns[i] == 0) {
                         vars.spiritCooldowns[i] = SimpleRPGRacesConfiguration.ELF_SPIRIT_COOLDOWN_SECONDS.get() * 20;
                         vars.forestSpirits = Math.max(0, vars.forestSpirits - 1);
@@ -261,7 +274,8 @@ final class RaceLegacyCombatEvents {
 
     static void onBleedRemoved(MobEffectEvent.Remove event) {
         if (!event.getEntity().level().isClientSide() && event.getEffectInstance() != null
-                && event.getEffectInstance().getEffect().value() == ModEffects.BLEEDING.get()) {
+                && event.getEffectInstance().getEffect().value() == ModEffects.BLEEDING.get()
+                && !event.getEntity().getPersistentData().getBoolean("simpleraces_serpentin_migrating_effect")) {
             event.getEntity().getPersistentData().remove("simpleraces_bleed_dot");
         }
     }
@@ -278,39 +292,37 @@ final class RaceLegacyCombatEvents {
             return;
         }
 
-        SimpleracesModVariables.updatePlayerVariables(killer, vars -> {
-            if (!vars.halfdead) {
-                return;
-            }
+        if (!SimpleracesModVariables.getPlayerVariables(killer).halfdead) {
+            return;
+        }
 
-            addHealthDirect(killer, event.getEntity().getMaxHealth() * 0.10f);
+        addHealthDirect(killer, event.getEntity().getMaxHealth() * 0.10f);
 
-            Level level = killer.level();
-            double radius = SimpleRPGRacesConfiguration.HALFDEAD_DEATH_MARK_RADIUS.get();
-            List<LivingEntity> nearby = level.getEntitiesOfClass(
-                    LivingEntity.class,
-                    event.getEntity().getBoundingBox().inflate(radius),
-                    e -> e.isAlive() && e != event.getEntity() && e != killer && !(e instanceof Player)
-            );
+        Level level = killer.level();
+        double radius = SimpleRPGRacesConfiguration.HALFDEAD_DEATH_MARK_RADIUS.get();
+        List<LivingEntity> nearby = level.getEntitiesOfClass(
+                LivingEntity.class,
+                event.getEntity().getBoundingBox().inflate(radius),
+                e -> e.isAlive() && e != event.getEntity() && e != killer && !(e instanceof Player)
+        );
 
-            LivingEntity target = nearby.stream()
-                    .filter(entity -> RaceTargetingHelper.canApplyNegativeRaceEffect(killer, entity))
-                    .findFirst()
-                    .orElse(null);
+        LivingEntity target = nearby.stream()
+                .filter(entity -> RaceTargetingHelper.canApplyNegativeRaceEffect(killer, entity))
+                .findFirst()
+                .orElse(null);
 
-            if (target != null) {
-                target.addEffect(new MobEffectInstance(
-                        ModEffects.DEATH_MARK,
-                        SimpleRPGRacesConfiguration.HALFDEAD_DEATH_MARK_DURATION.get()
-                ));
-                level.playSound(null, target.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.PLAYERS, 0.5f, 1f);
-            }
-        });
+        if (target != null) {
+            target.addEffect(new MobEffectInstance(
+                    ModEffects.DEATH_MARK,
+                    SimpleRPGRacesConfiguration.HALFDEAD_DEATH_MARK_DURATION.get()
+            ));
+            level.playSound(null, target.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.PLAYERS, 0.5f, 1f);
+        }
     }
 
     static void onAttack(LivingDamageEvent.Pre event) {
         DamageSource source = event.getSource();
-        if (source.getEntity() instanceof Player player && isRangedDamage(source)) {
+        if (source.getEntity() instanceof Player player && isBowOrCrossbowDamage(source)) {
             float multiplier = getRangedDamageMultiplier(player, event.getEntity());
             if (multiplier != 1.0f) {
                 event.setNewDamage(event.getNewDamage() * multiplier);
@@ -318,12 +330,13 @@ final class RaceLegacyCombatEvents {
         }
 
         if (event.getSource().getEntity() instanceof Player player
+                && event.getSource().getDirectEntity() == player
                 && SimpleracesModVariables.getPlayerVariables(player).dragon) {
             var data = SimpleracesModVariables.getHeat(player);
-            if (data.isOverheated() && event.getSource().getEntity() instanceof LivingEntity attacker) {
-                if (RaceTargetingHelper.canApplyNegativeRaceEffect(player, attacker)) {
-                    attacker.igniteForSeconds(4.0F);
-                }
+            LivingEntity target = event.getEntity();
+            if ((SimpleRPGRacesConfiguration.DRAK_FIRE.get() || data.isOverheated())
+                    && RaceTargetingHelper.canApplyNegativeRaceEffect(player, target)) {
+                target.igniteForSeconds(4.0F);
             }
             applyHeat(player);
         }
@@ -350,12 +363,23 @@ final class RaceLegacyCombatEvents {
         }
     }
 
-    private static boolean isRangedDamage(DamageSource source) {
-        // Damage-type tags cover vanilla and correctly tagged modded ranged
-        // weapons. The Projectile fallback also supports mods whose custom
-        // projectile forgot to add that tag.
-        return source.is(DamageTypeTags.IS_PROJECTILE)
-                || source.getDirectEntity() instanceof Projectile;
+    private static boolean isBowOrCrossbowDamage(DamageSource source) {
+        // A melee hit while merely holding a bow exposes that bow through
+        // DamageSource#getWeaponItem as well. Require a separate direct entity
+        // before classifying the damage as a shot.
+        if (source.getDirectEntity() == null || source.getDirectEntity() == source.getEntity()) {
+            return false;
+        }
+
+        ItemStack weapon = source.getWeaponItem();
+        if (weapon != null && !weapon.isEmpty()) {
+            return weapon.getItem() instanceof BowItem || weapon.getItem() instanceof CrossbowItem;
+        }
+
+        // AbstractArrow is the compatibility fallback for modded bows which do
+        // not retain the weapon stack on their projectile. It deliberately
+        // excludes spell projectiles, tridents, snowballs and fireballs.
+        return source.getDirectEntity() instanceof AbstractArrow;
     }
 
     private static float getRangedDamageMultiplier(Player player, LivingEntity target) {
@@ -366,6 +390,9 @@ final class RaceLegacyCombatEvents {
         SimpleracesModVariables.PlayerVariables vars = SimpleracesModVariables.getPlayerVariables(player);
 
         if (vars.elf) {
+            return (float) (1.0D + SimpleRPGRacesConfiguration.ELF_BOW_BONUS_DAMAGE.get());
+        }
+        if (vars.cyclops) {
             return 1.0f;
         }
 
@@ -432,10 +459,7 @@ final class RaceLegacyCombatEvents {
     }
 
     private static boolean isDragonFireOrLavaDamage(DamageSource source) {
-        return source.typeHolder().is(DamageTypes.IN_FIRE)
-                || source.typeHolder().is(DamageTypes.ON_FIRE)
-                || source.typeHolder().is(DamageTypes.LAVA)
-                || source.typeHolder().is(DamageTypes.HOT_FLOOR);
+        return source.is(DamageTypeTags.IS_FIRE);
     }
 
     private static void handleOrcAttack(Player player, LivingEntity target, SimpleracesModVariables.PlayerVariables vars) {
@@ -453,19 +477,19 @@ final class RaceLegacyCombatEvents {
         }
 
         UUID currentTarget = target.getUUID();
+        CompoundTag persistentData = player.getPersistentData();
+        long gameTime = player.level().getGameTime();
+        int maxFervor = persistentData.getLong("pst_orc_berserk_power_until") >= gameTime ? 13 : 10;
         if (vars.lastTarget == null || !vars.lastTarget.equals(currentTarget)) {
-            vars.fervorStacks = 0;
+            vars.fervorStacks = 1;
             player.removeEffect(ModEffects.FERVOR);
         } else {
-            CompoundTag persistentData = player.getPersistentData();
-            long gameTime = player.level().getGameTime();
-            int maxFervor = persistentData.getLong("pst_orc_berserk_power_until") >= gameTime ? 13 : 10;
             vars.fervorStacks = Math.min(maxFervor, vars.fervorStacks + 1);
         }
         vars.lastTarget = currentTarget;
 
         if (vars.fervorStacks > 0) {
-            player.addEffect(new MobEffectInstance(ModEffects.FERVOR, 200, Math.min(vars.fervorStacks - 1, 9), false, false));
+            player.addEffect(new MobEffectInstance(ModEffects.FERVOR, 200, vars.fervorStacks - 1, false, false));
         }
         vars.syncPlayerVariables(player);
     }
@@ -484,6 +508,10 @@ final class RaceLegacyCombatEvents {
     }
 
     private static void applyHeat(Player player) {
+        if (player.level().isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
+            return;
+        }
+
         var data = SimpleracesModVariables.getHeat(player);
         if (data.isOverheated()) {
             return;
@@ -499,8 +527,11 @@ final class RaceLegacyCombatEvents {
 
             int maxHeat = SimpleRPGRacesConfiguration.DRAKONID_MAX_HEAT.get();
             int maxOverheatTicks = SimpleRPGRacesConfiguration.DRAKONID_OVERHEAT_TIME.get() * 20;
-            ModMessages.sendToPlayer((ServerPlayer) player,
-                    new SyncHeatPacket(player.getUUID(), data.getHeat(), maxHeat, data.isOverheated(), data.getOverheatTicks(), maxOverheatTicks));
+            int waterExposureTicks = DragonRaceMechanics.getWaterExposureTicks(player, player.level());
+            ModMessages.sendToPlayer(serverPlayer,
+                    new SyncHeatPacket(player.getUUID(), data.getHeat(), maxHeat, data.isOverheated(),
+                            data.getOverheatTicks(), maxOverheatTicks, waterExposureTicks,
+                            DragonRaceMechanics.WATER_DAMAGE_GRACE_TICKS));
         }
     }
 

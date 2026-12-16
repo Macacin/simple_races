@@ -97,16 +97,14 @@ public final class KleidersTestingProcedure {
                 return;
             }
 
-            renderWith(renderer(player.getSkin().model() == PlayerSkin.Model.SLIM, EMPTY_TEXTURE), event, player);
-
             SimpleracesModVariables.PlayerVariables vars =
                     SimpleracesModVariables.getPlayerVariables(player);
             ResourceLocation overlayTexture = null;
             boolean replaceVanillaPlayer = false;
 
-            if (vars.orc && SimpleRPGRacesConfiguration.ORC_TUSKS.get()) {
+            if (vars.orc && SimpleRPGRacesConfiguration.ORC_TUSKS.get() && !vars.keepRaceSkin) {
                 overlayTexture = ORC_TEXTURE;
-            } else if (vars.elf && SimpleRPGRacesConfiguration.ELF_EARS.get()) {
+            } else if (vars.elf && SimpleRPGRacesConfiguration.ELF_EARS.get() && !vars.keepRaceSkin) {
                 overlayTexture = ELF_TEXTURE;
             } else if (vars.merfolk && player.isInWater()
                     && SimpleRPGRacesConfiguration.MERFOLK_FORM.get()) {

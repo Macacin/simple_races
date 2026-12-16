@@ -1,0 +1,14 @@
+{
+  "clip": "cyclops_pros",
+  "version": 1,
+  "fps": 30,
+  "frames": 270,
+  "duration": 9.0,
+  "renditions": [{"file": "cyclops_pros_720.srv", "width": 1280, "height": 720}, {"file": "cyclops_pros_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [60, 150, 223],
+  "focus": [{"stop": 0, "u": 0.5108, "v": 0.5485, "r": 0.3478}, {"stop": 1, "u": 0.4393, "v": 0.4434, "r": 0.4004}, {"stop": 2, "u": 0.7078, "v": 0.416, "r": 0.0979}],
+  "loop": {"start": 0, "end": 270},
+  "poster": 60,
+  "hud": false
+}

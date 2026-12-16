@@ -1,0 +1,556 @@
+{
+ "aracha_feat": "frames/aracha_feat/take_1",
+ "aracha_pros": {
+  "focus": [
+   {
+    "r": 0.14,
+    "stop": 1,
+    "u": 0.548,
+    "v": 0.41
+   },
+   {
+    "r": 0.095,
+    "stop": 2,
+    "u": 0.426,
+    "v": 0.9
+   }
+  ],
+  "outFrame": 186,
+  "stops": [
+   73,
+   132,
+   166
+  ],
+  "take": "frames/aracha_pros/take_1"
+ },
+ "cyclops_cons": {
+  "focus": [
+   {
+    "r": 0.2,
+    "stop": 0,
+    "u": 0.657,
+    "v": 0.48
+   },
+   {
+    "r": 0.24,
+    "stop": 1,
+    "u": 0.55,
+    "v": 0.53
+   },
+   {
+    "r": 0.29,
+    "stop": 2,
+    "u": 0.29,
+    "v": 0.38
+   }
+  ],
+  "outFrame": 221,
+  "poster": 67,
+  "stops": [
+   69,
+   131,
+   154
+  ],
+  "take": "frames/cyclops_cons/take_4"
+ },
+ "cyclops_feat": {
+  "focus": [
+   {
+    "r": 0.25,
+    "stop": 0,
+    "u": 0.334,
+    "v": 0.644
+   },
+   {
+    "r": 0.13,
+    "stop": 1,
+    "u": 0.41,
+    "v": 0.45
+   }
+  ],
+  "outFrame": 226,
+  "poster": 9,
+  "stops": [
+   111,
+   152,
+   182
+  ],
+  "take": "frames/cyclops_feat/take_2"
+ },
+ "cyclops_pros": {
+  "stops": [
+   60,
+   150,
+   223
+  ],
+  "take": "frames/cyclops_pros/take_2"
+ },
+ "dragon_cons": {
+  "exposure": 1.75,
+  "outFrame": 241,
+  "take": "frames/dragon_cons/take_1"
+ },
+ "dragon_pros": {
+  "focus": [
+   {
+    "r": 0.33,
+    "stop": 1,
+    "u": 0.7,
+    "v": 0.52
+   },
+   {
+    "r": 0.29,
+    "stop": 2,
+    "u": 0.5,
+    "v": 0.4
+   }
+  ],
+  "stops": [
+   61,
+   119,
+   177
+  ],
+  "take": "frames/dragon_pros/take_1"
+ },
+ "dwarf_cons": {
+  "outFrame": 196,
+  "take": "frames/dwarf_cons/take_4"
+ },
+ "dwarf_feat": "frames/dwarf_feat/take_2",
+ "dwarf_pros": "frames/dwarf_pros/take_2",
+ "elf_cons": {
+  "focus": [
+   {
+    "r": 0.274,
+    "stop": 0,
+    "u": 0.512,
+    "v": 0.358
+   },
+   {
+    "r": 0.3,
+    "stop": 1,
+    "u": 0.6,
+    "v": 0.42
+   },
+   {
+    "r": 0.3,
+    "stop": 2,
+    "u": 0.457,
+    "v": 0.345
+   }
+  ],
+  "stops": [
+   48,
+   100,
+   171
+  ],
+  "take": "frames/elf_cons/take_1"
+ },
+ "elf_feat": {
+  "focus": [
+   {
+    "r": 0.28,
+    "stop": 1,
+    "u": 0.243,
+    "v": 0.496
+   },
+   {
+    "r": 0.3,
+    "stop": 2,
+    "u": 0.41,
+    "v": 0.36
+   }
+  ],
+  "stops": [
+   72,
+   117,
+   156
+  ],
+  "take": "frames/elf_feat/take_1"
+ },
+ "elf_pros": "frames/elf_pros/take_1",
+ "fairy_cons": {
+  "exposure": 1.6,
+  "focus": [
+   {
+    "r": 0.13,
+    "stop": 0,
+    "u": 0.14,
+    "v": 0.49
+   },
+   {
+    "r": 0.14,
+    "stop": 1,
+    "u": 0.17,
+    "v": 0.555
+   }
+  ],
+  "in": 80,
+  "stops": [
+   96,
+   121,
+   198
+  ],
+  "take": "frames/fairy_cons/take_1"
+ },
+ "fairy_feat": {
+  "focus": [
+   {
+    "r": 0.12,
+    "stop": 1,
+    "u": 0.46,
+    "v": 0.22
+   },
+   {
+    "r": 0.26,
+    "stop": 2,
+    "u": 0.5,
+    "v": 0.41
+   }
+  ],
+  "stops": [
+   45,
+   137,
+   206
+  ],
+  "take": "frames/fairy_feat/take_1"
+ },
+ "fairy_pros": "frames/fairy_pros/take_1",
+ "gargoyle_feat": "frames/gargoyle_feat/take_1",
+ "halfdead_feat": {
+  "focus": [
+   {
+    "r": 0.35,
+    "stop": 1,
+    "u": 0.49,
+    "v": 0.38
+   },
+   {
+    "r": 0.25,
+    "stop": 2,
+    "u": 0.5,
+    "v": 0.48
+   }
+  ],
+  "stops": [
+   30,
+   59,
+   261
+  ],
+  "take": "frames/halfdead_feat/take_1"
+ },
+ "halfdead_pros": "frames/halfdead_pros/take_1",
+ "human_cons": {
+  "focus": [
+   {
+    "r": 0.32,
+    "stop": 0,
+    "u": 0.63,
+    "v": 0.38
+   },
+   {
+    "r": 0.22,
+    "stop": 1,
+    "u": 0.59,
+    "v": 0.45
+   },
+   {
+    "r": 0.24,
+    "stop": 2,
+    "u": 0.65,
+    "v": 0.45
+   }
+  ],
+  "outFrame": 229,
+  "stops": [
+   30,
+   113,
+   154
+  ],
+  "take": "frames/human_cons/take_1"
+ },
+ "human_feat": "frames/human_feat/take_1",
+ "mechari_cons": {
+  "focus": [
+   {
+    "r": 0.25,
+    "stop": 1,
+    "u": 0.859,
+    "v": 0.639
+   },
+   {
+    "r": 0.28,
+    "stop": 2,
+    "u": 0.6,
+    "v": 0.61
+   }
+  ],
+  "outFrame": 175,
+  "stops": [
+   30,
+   92,
+   147
+  ],
+  "take": "frames/mechari_cons/take_1"
+ },
+ "mechari_feat": "frames/mechari_feat/take_1",
+ "mechari_pros": "frames/mechari_pros/take_2",
+ "merfolk_feat": "frames/merfolk_feat/take_1",
+ "merfolk_pros": {
+  "focus": [
+   {
+    "r": 0.29,
+    "stop": 0,
+    "u": 0.67,
+    "v": 0.46
+   },
+   {
+    "r": 0.3,
+    "stop": 1,
+    "u": 0.56,
+    "v": 0.7
+   },
+   {
+    "r": 0.33,
+    "stop": 2,
+    "u": 0.63,
+    "v": 0.52
+   }
+  ],
+  "outFrame": 150,
+  "stops": [
+   64,
+   99,
+   141
+  ],
+  "take": "frames/merfolk_pros/take_1"
+ },
+ "orc_cons": "frames/orc_cons/take_4",
+ "orc_feat": "frames/orc_feat/take_4",
+ "orc_pros": {
+  "focus": [
+   {
+    "r": 0.2,
+    "stop": 0,
+    "u": 0.574,
+    "v": 0.56
+   },
+   {
+    "r": 0.29,
+    "stop": 1,
+    "u": 0.4,
+    "v": 0.29
+   },
+   {
+    "r": 0.26,
+    "stop": 2,
+    "u": 0.547,
+    "v": 0.25
+   }
+  ],
+  "stops": [
+   86,
+   132,
+   190
+  ],
+  "take": "frames/orc_pros/take_1"
+ },
+ "selenite_cons": {
+  "exposure": 1.8,
+  "focus": [
+   {
+    "r": 0.19,
+    "stop": 0,
+    "u": 0.38,
+    "v": 0.43
+   },
+   {
+    "r": 0.25,
+    "stop": 1,
+    "u": 0.55,
+    "v": 0.49
+   },
+   {
+    "r": 0.14,
+    "stop": 2,
+    "u": 0.5,
+    "v": 0.79
+   }
+  ],
+  "stops": [
+   54,
+   96,
+   181
+  ],
+  "take": "frames/selenite_cons/take_2"
+ },
+ "selenite_feat": {
+  "exposure": 1.51,
+  "focus": [
+   {
+    "r": 0.17,
+    "stop": 0,
+    "u": 0.33,
+    "v": 0.48
+   }
+  ],
+  "stops": [
+   91,
+   132,
+   162
+  ],
+  "take": "frames/selenite_feat/take_2"
+ },
+ "selenite_pros": {
+  "exposure": 1.47,
+  "take": "frames/selenite_pros/take_2"
+ },
+ "serpentin_cons": {
+  "focus": [
+   {
+    "r": 0.29,
+    "stop": 0,
+    "u": 0.785,
+    "v": 0.43
+   },
+   {
+    "r": 0.27,
+    "stop": 1,
+    "u": 0.565,
+    "v": 0.49
+   },
+   {
+    "r": 0.3,
+    "stop": 2,
+    "u": 0.49,
+    "v": 0.46
+   }
+  ],
+  "outFrame": 166,
+  "stops": [
+   72,
+   138,
+   164
+  ],
+  "take": "frames/serpentin_cons/take_1"
+ },
+ "serpentin_feat": "frames/serpentin_feat/take_1",
+ "warlock_cons": {
+  "exposure": 2.05,
+  "focus": [
+   {
+    "r": 0.32,
+    "stop": 0,
+    "u": 0.47,
+    "v": 0.5
+   },
+   {
+    "r": 0.35,
+    "stop": 1,
+    "u": 0.51,
+    "v": 0.5
+   },
+   {
+    "r": 0.15,
+    "stop": 2,
+    "u": 0.46,
+    "v": 0.38
+   }
+  ],
+  "stops": [
+   53,
+   194,
+   227
+  ],
+  "take": "frames/warlock_cons/take_2"
+ },
+ "warlock_feat": {
+  "exposure": 1.22,
+  "focus": [
+   {
+    "r": 0.33,
+    "stop": 0,
+    "u": 0.44,
+    "v": 0.49
+   },
+   {
+    "r": 0.18,
+    "stop": 1,
+    "u": 0.46,
+    "v": 0.5
+   },
+   {
+    "r": 0.24,
+    "stop": 2,
+    "u": 0.54,
+    "v": 0.53
+   }
+  ],
+  "stops": [
+   54,
+   127,
+   194
+  ],
+  "take": "frames/warlock_feat/take_5"
+ },
+ "warlock_pros": {
+  "exposure": 1.55,
+  "focus": [
+   {
+    "r": 0.14,
+    "stop": 0,
+    "u": 0.5,
+    "v": 0.796
+   },
+   {
+    "r": 0.14,
+    "stop": 1,
+    "u": 0.5,
+    "v": 0.796
+   },
+   {
+    "r": 0.21,
+    "stop": 2,
+    "u": 0.24,
+    "v": 0.49
+   }
+  ],
+  "stops": [
+   32,
+   76,
+   188
+  ],
+  "take": "frames/warlock_pros/take_4"
+ },
+ "werewolf_cons": "frames/werewolf_cons/take_1",
+ "werewolf_feat": "frames/werewolf_feat/take_1",
+ "werewolf_pros": {
+  "focus": [
+   {
+    "r": 0.25,
+    "stop": 0,
+    "u": 0.695,
+    "v": 0.47
+   },
+   {
+    "r": 0.19,
+    "stop": 1,
+    "u": 0.75,
+    "v": 0.59
+   },
+   {
+    "r": 0.3,
+    "stop": 2,
+    "u": 0.49,
+    "v": 0.6
+   }
+  ],
+  "outFrame": 122,
+  "stops": [
+   66,
+   91,
+   116
+  ],
+  "take": "frames/werewolf_pros/take_1"
+ }
+}

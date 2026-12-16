@@ -1,0 +1,283 @@
+{
+  "clip": "selenite_cons",
+  "fps": 30,
+  "duration": 7.35,
+  "tickRate": 4,
+  "anchor": [
+    0,
+    64,
+    0
+  ],
+  "dimension": "minecraft:overworld",
+  "time": 13800,
+  "weather": "clear",
+  "race": "selenite",
+  "gamemode": "adventure",
+  "actor": {
+    "pos": [
+      0.5,
+      0,
+      0.5
+    ],
+    "yaw": -85.6,
+    "pitch": 0,
+    "mainhand": "irons_spellbooks:ice_staff",
+    "offhand": null,
+    "armor": {
+      "head": null,
+      "chest": null,
+      "legs": null,
+      "feet": null
+    }
+  },
+  "prep": [
+    "/difficulty normal",
+    "/gamerule doMobLoot false",
+    "/effect give @s minecraft:resistance infinite 3 true",
+    "/fill @(-4,0,-4) @(12,2,4) minecraft:air replace minecraft:fern",
+    "/fill @(-4,0,-4) @(12,2,4) minecraft:air replace minecraft:large_fern",
+    "/fill @(-4,0,-4) @(12,2,4) minecraft:air replace minecraft:sweet_berry_bush",
+    "/setblock @(1,2,3) minecraft:light[level=12]",
+    "/setblock @(-2,2,2) minecraft:light[level=10]",
+    "/setblock @(8,2,-1) minecraft:light[level=10]",
+    "/execute positioned @(8,0,-3) run summon minecraft:vindicator ~0.5 ~ ~0.5 {Tags:[\"brute\"],PersistenceRequired:1b,Rotation:[69f,0f],Health:60f,HandItems:[{id:\"minecraft:iron_axe\",count:1,components:{\"minecraft:attribute_modifiers\":{modifiers:[]}}},{}],attributes:[{id:\"minecraft:generic.max_health\",base:60.0d},{id:\"minecraft:generic.movement_speed\",base:0.0d},{id:\"minecraft:generic.attack_damage\",base:0.0d},{id:\"minecraft:generic.knockback_resistance\",base:1.0d},{id:\"minecraft:generic.follow_range\",base:24.0d}]}",
+    "/execute positioned @(-2,0,0) run summon minecraft:zombie ~0.1 ~ ~0.5 {Tags:[\"lurker\"],PersistenceRequired:1b,Rotation:[-90f,0f],attributes:[{id:\"minecraft:generic.movement_speed\",base:0.0d}]}"
+  ],
+  "warmup": 30.0,
+  "actions": [
+    {
+      "t": -1.0,
+      "type": "cmd",
+      "cmd": "/kill @e[type=simpleraces:selenite_star]"
+    },
+    {
+      "t": 0.6,
+      "type": "cmd",
+      "cmd": "/cast @s irons_spellbooks:icicle 1"
+    },
+    {
+      "t": 1.6,
+      "type": "move",
+      "forward": -1.0,
+      "strafe": 0.0,
+      "sprint": false,
+      "sneak": false,
+      "jump": false,
+      "dur": 0.35
+    },
+    {
+      "t": 2.3,
+      "type": "move",
+      "forward": 1.0,
+      "strafe": 0.0,
+      "sprint": false,
+      "sneak": false,
+      "jump": false,
+      "dur": 0.35
+    },
+    {
+      "t": 2.9,
+      "type": "look",
+      "yaw": -86.8,
+      "pitch": 0,
+      "dur": 0.35,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 3.4,
+      "type": "cmd",
+      "cmd": "/cast @s irons_spellbooks:icicle 1"
+    }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "keys": [
+      {
+        "t": 0.0,
+        "pos": [
+          1.4,
+          1.8,
+          6.6
+        ],
+        "lookAt": [
+          3.4,
+          0.9,
+          -0.6
+        ],
+        "fov": 50,
+        "roll": 0
+      },
+      {
+        "t": 1.79,
+        "pos": [
+          -1.0,
+          1.5,
+          5.0
+        ],
+        "lookAt": [
+          1.0,
+          0.5,
+          0.0
+        ],
+        "fov": 48,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 2.6,
+        "pos": [
+          0.0,
+          1.7,
+          4.6
+        ],
+        "lookAt": [
+          -0.5,
+          0.9,
+          0.5
+        ],
+        "fov": 47,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3.47,
+        "pos": [
+          0.2,
+          1.9,
+          4.4
+        ],
+        "lookAt": [
+          -0.7,
+          0.75,
+          0.5
+        ],
+        "fov": 46,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 5.0,
+        "pos": [
+          -0.4,
+          1.9,
+          3.6
+        ],
+        "lookAt": [
+          2.0,
+          0.7,
+          0.3
+        ],
+        "fov": 47,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 6.41,
+        "pos": [
+          -0.8,
+          1.8,
+          3.0
+        ],
+        "lookAt": [
+          3.0,
+          0.4,
+          0.5
+        ],
+        "fov": 46,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 7.35,
+        "pos": [
+          -0.9,
+          1.85,
+          2.9
+        ],
+        "lookAt": [
+          3.4,
+          0.45,
+          0.3
+        ],
+        "fov": 46,
+        "roll": 0,
+        "ease": "outSine"
+      }
+    ],
+    "orbit": null,
+    "shake": 0.0
+  },
+  "timeRemap": [
+    {
+      "at": 0.0,
+      "speed": 1.0
+    },
+    {
+      "at": 0.5,
+      "speed": 0.35,
+      "ramp": 0.15
+    },
+    {
+      "at": 1.933,
+      "speed": 1.0,
+      "ramp": 0.2
+    },
+    {
+      "at": 2.648,
+      "speed": 0.3,
+      "ramp": 0.15
+    },
+    {
+      "at": 4.473,
+      "speed": 1.0,
+      "ramp": 0.2
+    },
+    {
+      "at": 5.643,
+      "speed": 0.4,
+      "ramp": 0.15
+    },
+    {
+      "at": 6.781,
+      "speed": 1.0,
+      "ramp": 0.2
+    }
+  ],
+  "stops": [
+    1.79,
+    3.47,
+    6.41
+  ],
+  "focus": [
+    {
+      "stop": 0,
+      "entity": "tag:lurker",
+      "offset": [
+        0,
+        1.2,
+        0
+      ]
+    },
+    {
+      "stop": 1,
+      "pos": [
+        -0.05,
+        1.2,
+        0.46
+      ]
+    },
+    {
+      "stop": 2,
+      "entity": "tag:brute",
+      "offset": [
+        0,
+        1.2,
+        0
+      ]
+    }
+  ],
+  "grade": "night",
+  "hud": true,
+  "notes": "HUD CLIP: the star pill (pips, gold border near a star, cooldown bar; OverlayRenderer.java:326-367, drawn after the hotbar layer, :91-97) and the 7-heart row are on screen. Film at GUI scale 5 (the scene sets guiScale 5, read by Scene.java:110; SCENE_FORMAT.md does not document the field yet); keep AppleSkin, the minimap and stamina overlays off. At scale 5 the pill sits at y -0.47..-0.58 in the middle of the frame, so subjects stay above it or off-centre. SET: minecraft:snowy_taiga clearing at night (time 13800, night grade): flat snow x -4..12, z -5..4. No trees on the line z 0..2 out to x 16, because the missed icicle flies on; spruces around the edges for depth. prep clears ferns and berry bushes. CAST: selenite actor with irons_spellbooks:ice_staff at x 0.5, yaw -85.6. Vindicator 'brute' at (8.5, -2.5) facing her (60 HP, pinned, 0 attack, knockback_resistance 1). Zombie 'lurker' 2.4 blocks behind her at x -1.9, facing her back: pinned at speed 0, default 3 damage, AI on so its arms are raised. Three light blocks for fill. TIMER: warmup 30 s lets the star timer reach 'ready' again. '/kill' at -1.0 removes star #1, so the next tick drops a fresh star right behind her (0.55 back, y+1.05) and resets the timer: no new star can drop before game ~14. ACTION: 0.6: icicle cast ~25 deg off the brute; star-tagged, it curves into the brute (~0.98). 1.6: she backs ~1.5 blocks into the lurker's reach. Its hit (~1.9-1.95, 3 dmg) lands next to the star, which shatters (SeleniteRaceMechanics.java:527-573; SeleniteStarEntity.java:103-111: amethyst crack + chime, 24 END_ROD + 18 ENCHANT); the pill loses its pip and gold border. 2.3: she steps forward out of reach (the zombie's next swing is 20 ticks later). 2.9: she re-aims the same ~25 deg off. 3.4: icicle with no star and no tag, so it flies straight and passes ~3.3 blocks wide of the brute (~3.65). Natural regeneration is left on (fair), so the hearts recover ~1.5 HP by the end. The filming account must have no Enigmatic Legacy selenite mutation stones (astral_ward, starlight_step and fourth_star change shatter and timing). Filming: take 1 died at frame 156 (the lurker keeps hitting the 7-heart actor), so prep gives hidden Resistance IV: hits still land, so the Star still shatters and the hearts still drop.",
+  "guiScale": 5
+}

@@ -1,0 +1,379 @@
+{
+  "clip": "gargoyle_pros",
+  "fps": 30,
+  "duration": 9.0,
+  "tickRate": 5,
+  "anchor": [
+    0,
+    64,
+    0
+  ],
+  "dimension": "minecraft:overworld",
+  "time": 11800,
+  "weather": "clear",
+  "race": "gargoyle",
+  "gamemode": "survival",
+  "actor": {
+    "pos": [
+      0.5,
+      0,
+      -1.9
+    ],
+    "yaw": 0,
+    "pitch": 10,
+    "mainhand": "minecraft:trident",
+    "offhand": null,
+    "armor": {
+      "head": null,
+      "chest": null,
+      "legs": null,
+      "feet": null
+    },
+    "health": 20
+  },
+  "prep": [
+    "/difficulty normal",
+    "/fill @(-6,0,-10) @(6,12,0) minecraft:air",
+    "/fill @(-6,-8,-10) @(6,-4,0) minecraft:stone",
+    "/fill @(-6,-3,-10) @(6,-2,0) minecraft:dirt",
+    "/fill @(-6,-1,-10) @(6,-1,0) minecraft:grass_block",
+    "/fill @(-6,-8,0) @(6,-4,0) minecraft:andesite",
+    "/fill @(-3,-7,0) @(0,-5,0) minecraft:tuff",
+    "/fill @(2,-6,0) @(4,-4,0) minecraft:mossy_cobblestone",
+    "/fill @(-6,-8,-10) @(-6,-4,-1) minecraft:andesite",
+    "/fill @(6,-8,-10) @(6,-4,-1) minecraft:andesite",
+    "/setblock @(-4,0,-3) minecraft:poppy",
+    "/setblock @(4,0,-7) minecraft:oxeye_daisy",
+    "/setblock @(-5,0,-8) minecraft:cornflower",
+    "/fill @(-2,0,-4) @(2,3,0) minecraft:air",
+    "/execute positioned @(0,0,-1) run summon minecraft:cow ~0.5 ~ ~0.6 {Tags:[\"sr_perch\"],NoAI:1b,Silent:1b,PersistenceRequired:1b,attributes:[{id:\"minecraft:generic.max_health\",base:200d}],Health:200f}",
+    "/execute positioned @(0,-8,29) positioned over motion_blocking_no_leaves run summon minecraft:vindicator ~0.5 ~ ~0.5 {Tags:[\"sr_brute\"],PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:\"minecraft:iron_axe\",count:1},{}],HandDropChances:[0f,0f],attributes:[{id:\"minecraft:generic.attack_damage\",base:0d}]}",
+    "/effect give @e[tag=sr_brute] minecraft:slowness 120 9 true"
+  ],
+  "warmup": 7.5,
+  "actions": [
+    {
+      "t": -7.0,
+      "type": "tp",
+      "pos": [
+        0.5,
+        0,
+        -1.5
+      ],
+      "yaw": 0,
+      "pitch": 10
+    },
+    {
+      "t": -3.6,
+      "type": "jump"
+    },
+    {
+      "t": -3.5,
+      "type": "attack",
+      "target": "tag:sr_perch"
+    },
+    {
+      "t": -2.6,
+      "type": "cmd",
+      "cmd": "/tp @e[tag=sr_perch] @(0,-200,0)"
+    },
+    {
+      "t": -2.2,
+      "type": "tp",
+      "pos": [
+        0.5,
+        0,
+        -1.5
+      ],
+      "yaw": 0,
+      "pitch": 10
+    },
+    {
+      "t": 0.3,
+      "type": "move",
+      "forward": 1.0,
+      "dur": 0.45
+    },
+    {
+      "t": 0.62,
+      "type": "key",
+      "key": "key.jump",
+      "dur": 0.1
+    },
+    {
+      "t": 0.82,
+      "type": "key",
+      "key": "key.jump",
+      "dur": 0.1
+    },
+    {
+      "t": 0.9,
+      "type": "look",
+      "yaw": 0,
+      "pitch": 24,
+      "dur": 0.35,
+      "ease": "outSine"
+    },
+    {
+      "t": 1.35,
+      "type": "look",
+      "yaw": 0,
+      "pitch": 32,
+      "dur": 0.5,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 2.45,
+      "type": "look",
+      "yaw": 0,
+      "pitch": 12,
+      "dur": 0.4,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 3.05,
+      "type": "look",
+      "lookAt": "tag:sr_brute",
+      "dur": 0.4,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 3.1,
+      "type": "move",
+      "forward": 1.0,
+      "sneak": true,
+      "dur": 1.2
+    },
+    {
+      "t": 4.3,
+      "type": "move",
+      "sneak": true,
+      "dur": 1.0
+    },
+    {
+      "t": 5.5,
+      "type": "attack",
+      "target": "tag:sr_brute"
+    }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "shake": 0.05,
+    "keys": [
+      {
+        "t": 0.0,
+        "pos": [
+          2.0,
+          1.9,
+          -4.6
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          0.6,
+          3.0
+        ],
+        "fov": 52,
+        "roll": 0
+      },
+      {
+        "t": 0.9,
+        "pos": [
+          2.8,
+          1.4,
+          -1.6
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          1.0,
+          0
+        ],
+        "fov": 50,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 1.6,
+        "pos": {
+          "entity": "actor",
+          "offset": [
+            2.4,
+            0.9,
+            -3.0
+          ]
+        },
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          0.4,
+          1.0
+        ],
+        "fov": 56,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 2.1,
+        "pos": {
+          "entity": "actor",
+          "offset": [
+            3.2,
+            0.4,
+            -1.2
+          ]
+        },
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          0.2,
+          0.6
+        ],
+        "fov": 50,
+        "roll": -4,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3.2,
+        "pos": {
+          "entity": "actor",
+          "offset": [
+            3.4,
+            0.8,
+            1.4
+          ]
+        },
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          0.5,
+          0
+        ],
+        "fov": 50,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 4.3,
+        "pos": [
+          4.3,
+          -6.6,
+          27.0
+        ],
+        "lookAt": [
+          0.5,
+          -7.0,
+          26.4
+        ],
+        "fov": 50,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 6.5,
+        "pos": [
+          3.7,
+          -6.7,
+          26.2
+        ],
+        "lookAt": [
+          0.5,
+          -7.1,
+          26.4
+        ],
+        "fov": 44,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 8.2,
+        "pos": [
+          3.3,
+          -6.5,
+          25.6
+        ],
+        "lookAt": [
+          0.5,
+          -7.0,
+          26.6
+        ],
+        "fov": 42,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 9.0,
+        "pos": [
+          3.1,
+          -6.3,
+          25.2
+        ],
+        "lookAt": [
+          0.5,
+          -7.0,
+          26.8
+        ],
+        "fov": 42,
+        "ease": "outSine"
+      }
+    ]
+  },
+  "timeRemap": [
+    {
+      "at": 0.0,
+      "speed": 1.0
+    },
+    {
+      "at": 0.9,
+      "speed": 0.55
+    },
+    {
+      "at": 2.4,
+      "speed": 1.0
+    },
+    {
+      "at": 4.9,
+      "speed": 0.6
+    },
+    {
+      "at": 5.9,
+      "speed": 0.3
+    },
+    {
+      "at": 6.8,
+      "speed": 0.6
+    }
+  ],
+  "stops": [
+    2.08,
+    6.62,
+    8.14
+  ],
+  "focus": [
+    {
+      "stop": 0,
+      "entity": "actor",
+      "offset": [
+        0,
+        0.4,
+        0
+      ]
+    },
+    {
+      "stop": 1,
+      "entity": "actor",
+      "offset": [
+        0,
+        0.8,
+        0
+      ]
+    },
+    {
+      "stop": 2,
+      "entity": "tag:sr_brute",
+      "offset": [
+        0,
+        1.2,
+        0
+      ]
+    }
+  ],
+  "grade": "warm",
+  "hud": false,
+  "notes": "SET: cliff edge above minecraft:cherry_grove at golden hour. Ledge top at dy 0 ending at dz 1.0, a clean 8-block drop, then a flat grassy floor at dy -8 from about dz 14 to dz 32 (no trees on the glide line x -2..3). CAST: sr_perch = NoAI cow used only in the warm-up; sr_brute = vindicator with AI, iron axe, attack_damage base 0 (8 total, so the parried charge cannot kill a 10-HP Spirewing gargoyle), hidden Slowness X so it plants and telegraphs instead of walking, placed >12 blocks from the ledge so it only notices the gargoyle after landing. STANCES: t=-7 teleport starts the Stoneguard break (Talon at -3.95); the standing jump + airborne trident hit on sr_perch at -3.5 switches to Spirewing (must not be a sprint jump). GLIDE: key.jump on the ground at the edge (t 0.62) then again airborne 4 ticks later (<=7) = Spirewing glide; pitch is steered with look actions; simulated vanilla elytra physics land it ~21-23 blocks out at about game 2.95. PARRY: crouch-walk (sneak, no attacks for >30 ticks) until the brute is inside 4.5 blocks; only maledictom 'charge' fits at 3-4.5 blocks, so the provoking blow is deterministic (18-tick windup, 2-block lunge), expected at about game 5.0 = Grotesque + 1-s riposte window. RIPOSTE: the trident click at T_hit+0.5 strikes at T_hit+0.8 (on the ground again after the charge knockback) = Stone Maw: Quarry Mark II swirl, shove, gargoyle back to Talon. TUNE AFTER TAKE 1 (critical): read the landing point and the brute's hit tick from meta.json; move sr_brute so it stands ~6.5 blocks past the landing point, set the riposte attack to exactly T_hit + 0.50 s and the sneak hold to end at T_hit + 0.30 s, then re-time stops 1-2 and the ground camera keys (4.3-9.0). SET BUILT (after scouting found no natural south-facing cliff): flat plains, prep raises a 13x8x11 grass-topped rock block (x -6..6, z -10..0) so the ledge is at dy 0 and the plains floor at dy -8; the brute is summoned over the surface heightmap."
+}

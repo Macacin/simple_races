@@ -1,0 +1,14 @@
+{
+  "clip": "halfdead_pros",
+  "version": 1,
+  "fps": 30,
+  "frames": 270,
+  "duration": 9.0,
+  "renditions": [{"file": "halfdead_pros_720.srv", "width": 1280, "height": 720}, {"file": "halfdead_pros_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [63, 123, 219],
+  "focus": [{"stop": 0, "u": 0.3578, "v": 0.5279, "r": 0.4616}, {"stop": 1, "u": 0.499, "v": 0.441, "r": 0.363}, {"stop": 2, "u": 0.6542, "v": 0.4755, "r": 0.4424}],
+  "loop": {"start": 0, "end": 270},
+  "poster": 63,
+  "hud": false
+}

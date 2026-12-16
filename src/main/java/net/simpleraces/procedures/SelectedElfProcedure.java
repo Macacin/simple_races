@@ -16,8 +16,7 @@ public class SelectedElfProcedure {
 		if (entity instanceof Player _player)
 			_player.closeContainer();
 		if (!SimpleracesModVariables.getPlayerVariables((entity)).selected) {
-			{ SimpleracesModVariables.updatePlayerVariables(entity, capability -> capability.elf = true); }
-			{ SimpleracesModVariables.updatePlayerVariables(entity, capability -> capability.selected = true); }
+			SimpleracesModVariables.updatePlayerVariables(entity, capability -> capability.selectRace("elf"));
 			AttributeInstance maxHealthAttr = ((Player) entity).getAttribute(Attributes.MAX_HEALTH);
 			if (maxHealthAttr != null) {
 				double newMax = SimpleRPGRacesConfiguration.ELF_MAX_HEALTH.get();

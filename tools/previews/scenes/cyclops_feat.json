@@ -1,0 +1,235 @@
+{
+  "clip": "cyclops_feat",
+  "fps": 30,
+  "duration": 9.0,
+  "tickRate": 3,
+  "anchor": [
+    0,
+    64,
+    0
+  ],
+  "dimension": "minecraft:overworld",
+  "time": 11800,
+  "weather": "clear",
+  "race": "cyclops",
+  "gamemode": "adventure",
+  "actor": {
+    "pos": [
+      0.5,
+      0,
+      0.5
+    ],
+    "yaw": 180,
+    "pitch": 2,
+    "mainhand": "minecraft:crossbow[charged_projectiles=[{id:\"minecraft:arrow\",count:1}]]",
+    "offhand": null,
+    "armor": {
+      "head": null,
+      "chest": null,
+      "legs": null,
+      "feet": null
+    },
+    "health": 22
+  },
+  "prep": [
+    "/difficulty normal",
+    "/gamerule doMobLoot false",
+    "/fill @(-4,0,-28) @(5,3,6) minecraft:air replace minecraft:cactus",
+    "/fill @(-4,0,-28) @(5,3,6) minecraft:air replace minecraft:dead_bush",
+    "/fill @(-4,-1,-28) @(5,-1,6) minecraft:sand keep",
+    "/execute positioned @(0,0,-24) run summon minecraft:ravager ~0.5 ~ ~0.5 {Tags:[\"sr_beast\"],PersistenceRequired:1b,Rotation:[0f,0f],DeathLootTable:\"minecraft:empty\",attributes:[{id:\"minecraft:generic.attack_damage\",base:0.0d}]}",
+    "/effect give @e[tag=sr_beast] minecraft:slowness infinite 255 true"
+  ],
+  "warmup": 2.0,
+  "actions": [
+    {
+      "t": -1.0,
+      "type": "look",
+      "lookAt": [
+        3.1,
+        1.0,
+        -14.3
+      ],
+      "dur": 0.6,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 0.4,
+      "type": "cmd",
+      "cmd": "/effect clear @e[tag=sr_beast] minecraft:slowness"
+    },
+    {
+      "t": 0.6,
+      "type": "use",
+      "hand": "main",
+      "dur": 3.0
+    }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "keys": [
+      {
+        "t": 0.0,
+        "pos": [
+          2.7,
+          1.4,
+          -1.6
+        ],
+        "lookAt": [
+          0.5,
+          1.55,
+          0.4
+        ],
+        "fov": 44,
+        "roll": 0
+      },
+      {
+        "t": 1.5,
+        "pos": [
+          2.9,
+          1.9,
+          1.4
+        ],
+        "lookAt": [
+          0.6,
+          1.6,
+          -0.8
+        ],
+        "fov": 46,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3.9,
+        "pos": [
+          1.6,
+          3.0,
+          3.8
+        ],
+        "lookAt": [
+          0.7,
+          1.1,
+          -7.5
+        ],
+        "fov": 42,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 5.35,
+        "pos": [
+          1.7,
+          2.6,
+          3.0
+        ],
+        "lookAt": [
+          0.5,
+          1.2,
+          -7.5
+        ],
+        "fov": 38,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 6.4,
+        "pos": [
+          2.2,
+          2.6,
+          -3.0
+        ],
+        "lookAt": [
+          0.5,
+          1.6,
+          -11.4
+        ],
+        "fov": 30,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 8.0,
+        "pos": [
+          3.0,
+          1.9,
+          -6.6
+        ],
+        "lookAt": [
+          0.5,
+          1.5,
+          -11.0
+        ],
+        "fov": 40,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 9.0,
+        "pos": [
+          3.4,
+          2.0,
+          -6.0
+        ],
+        "lookAt": [
+          0.5,
+          1.4,
+          -10.8
+        ],
+        "fov": 44,
+        "ease": "outSine"
+      }
+    ],
+    "orbit": null,
+    "shake": 0.02
+  },
+  "timeRemap": [
+    {
+      "at": 0.0,
+      "speed": 1.0
+    },
+    {
+      "at": 2.4,
+      "speed": 0.5
+    },
+    {
+      "at": 4.8,
+      "speed": 0.2
+    },
+    {
+      "at": 6.6,
+      "speed": 0.5
+    }
+  ],
+  "stops": [
+    3.9,
+    5.35,
+    6.4
+  ],
+  "focus": [
+    {
+      "stop": 0,
+      "entity": "tag:sr_beast",
+      "offset": [
+        0,
+        1.3,
+        0
+      ]
+    },
+    {
+      "stop": 1,
+      "entity": "nearest:minecraft:arrow",
+      "offset": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "stop": 2,
+      "entity": "tag:sr_beast",
+      "offset": [
+        0,
+        1.6,
+        0
+      ]
+    }
+  ],
+  "grade": "warm",
+  "hud": false,
+  "notes": "Set: minecraft:beach at golden hour (time 11800, sun low in the west, sea on one side). A straight, flat sand lane x -3..4, z -27..5 with no water, boats or sugar cane on it; the camera works x 1.5..3.4 and later flies along the lane to z -6.6. Cast: Cyclops actor at the anchor facing north with a loaded crossbow (charged_projectiles), 22 HP; ravager sr_beast 24 blocks north facing him, attack_damage 0, pinned by hidden Slowness 255 until game 0.4 (Ravager.aiStep rewrites its speed base, so only an effect holds it); it then charges at about 3.9 blocks/s. Beats: the actor aims 10 degrees east of the lane (look point (3.1,1.0,-14.3)), still inside the 20.8-degree lock cone, so the focused bolt visibly bends onto the beast. 0.6 RMB down on the charged crossbow: the Cyclops client handler cancels the vanilla shot and starts the aim; focus fills in 2.5 s (about game 3.1-3.15). 3.6 RMB up fires through handleClientAimPacket: x1.75 speed (capped at 5.4 blocks/tick), homing with a crit trail, 3-4 ticks to the ravager about 12.5 blocks away, then x1.45 damage and the stun (crit burst + flash at its eyes, Slowness VI for 35 ticks, navigation stop). HUD off: the aim reticle is drawn at screen centre. TUNE AFTER TAKE 1: stop 1 (game 3.71) must still show the bolt in the air and stop 2 (game 3.92) must be 1-3 ticks after the hit; slide both inside the 0.2 slow motion (game 3.6-3.96) as needed. FILMING: moved to a desert (beach scouting found no 33-block dry lane); prep clears cacti/dead bushes and patches holes in the lane."
+}

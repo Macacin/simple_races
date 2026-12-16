@@ -106,5 +106,39 @@
     "sounds": [
       {"name": "simpleraces:orc_exhaustion", "stream": false}
     ]
+  },
+  "warlock_whispers": {
+    "category": "player",
+    "sounds": [
+      {"name": "simpleraces:warlock_whispers", "stream": true}
+    ]
+  },
+  "mechari_deploy": {
+    "category": "player",
+    "sounds": [{"name": "simpleraces:mechari_deploy", "stream": false}]
+  },
+  "mechari_mouse": {
+    "category": "player",
+    "sounds": [{"name": "simpleraces:mechari_mouse", "stream": false}]
+  },
+  "mechari_net": {
+    "category": "player",
+    "sounds": [{"name": "simpleraces:mechari_net", "stream": false}]
+  },
+  "mechari_strizh": {
+    "category": "player",
+    "sounds": [{"name": "simpleraces:mechari_strizh", "stream": false}]
+  },
+  "mechari_dive": {
+    "category": "player",
+    "sounds": [{"name": "simpleraces:mechari_dive", "stream": false}]
+  },
+  "mechari_station_click": {
+    "category": "block",
+    "sounds": [{"name": "simpleraces:mechari_station_click", "stream": false}]
+  },
+  "mechari_station_success": {
+    "category": "block",
+    "sounds": [{"name": "simpleraces:mechari_station_success", "stream": false}]
   }
 }

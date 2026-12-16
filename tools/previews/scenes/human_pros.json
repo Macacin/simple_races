@@ -1,0 +1,335 @@
+{
+  "clip": "human_pros",
+  "fps": 30,
+  "duration": 9.6,
+  "tickRate": 6,
+  "anchor": [
+    0,
+    64,
+    0
+  ],
+  "dimension": "minecraft:overworld",
+  "time": 12000,
+  "weather": "clear",
+  "race": "human",
+  "gamemode": "survival",
+  "actor": {
+    "pos": [
+      0.5,
+      0,
+      0.5
+    ],
+    "yaw": 90,
+    "pitch": 0,
+    "mainhand": null,
+    "offhand": null,
+    "armor": {
+      "head": null,
+      "chest": null,
+      "legs": null,
+      "feet": null
+    },
+    "health": 20
+  },
+  "prep": [
+    "/difficulty normal",
+    "/fill @(-64,0,-3) @(2,6,7) minecraft:air",
+    "/fill @(-64,-1,-3) @(2,-1,7) minecraft:grass_block replace minecraft:dirt",
+    "/fill @(-64,-1,-3) @(2,-1,7) minecraft:grass_block keep",
+    "/xp set @s 0 levels",
+    "/xp set @s 0 points"
+  ],
+  "warmup": 7.0,
+  "actions": [
+    {
+      "t": -6.9,
+      "type": "cmd",
+      "cmd": "/effect give @s minecraft:saturation 1 20 true"
+    },
+    {
+      "t": -5.8,
+      "type": "cmd",
+      "cmd": "/effect give @s minecraft:hunger 4 255 true"
+    },
+    {
+      "t": -1.7,
+      "type": "cmd",
+      "cmd": "/effect clear @s minecraft:hunger"
+    },
+    {
+      "t": -1.5,
+      "type": "cmd",
+      "cmd": "/give @s minecraft:bread[minecraft:food={nutrition:20,saturation:0.0f,can_always_eat:true,eat_seconds:0.05f}] 1"
+    },
+    {
+      "t": -1.4,
+      "type": "hotbar",
+      "slot": 0
+    },
+    {
+      "t": -1.3,
+      "type": "use",
+      "hand": "main",
+      "dur": 0.3
+    },
+    {
+      "t": -0.5,
+      "type": "look",
+      "yaw": 90,
+      "pitch": 0,
+      "dur": 0.3
+    },
+    {
+      "t": 0.25,
+      "type": "move",
+      "forward": 1.0,
+      "sprint": true,
+      "dur": 3.15
+    },
+    {
+      "t": 3.4,
+      "type": "move",
+      "forward": 1.0,
+      "sprint": true,
+      "jump": true,
+      "dur": 3.0
+    },
+    {
+      "t": 6.4,
+      "type": "move",
+      "forward": 1.0,
+      "sprint": true,
+      "dur": 2.4
+    }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "keys": [
+      {
+        "t": 0.0,
+        "pos": {
+          "entity": "actor",
+          "offset": [
+            -4.2,
+            1.0,
+            2.2
+          ]
+        },
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          1.0,
+          0
+        ],
+        "fov": 44,
+        "roll": 0
+      },
+      {
+        "t": 2.2,
+        "pos": {
+          "entity": "actor",
+          "offset": [
+            -3.6,
+            0.95,
+            1.9
+          ]
+        },
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          1.0,
+          0
+        ],
+        "fov": 42,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3.3,
+        "pos": {
+          "entity": "actor",
+          "offset": [
+            -1.5,
+            1.2,
+            4.2
+          ]
+        },
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          1.0,
+          0
+        ],
+        "fov": 42,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 4.3,
+        "pos": [
+          -22.1,
+          1.7,
+          6.2
+        ],
+        "lookAt": [
+          -22.6,
+          1.5,
+          0.5
+        ],
+        "fov": 40,
+        "roll": 0,
+        "ease": "linear"
+      },
+      {
+        "t": 5.4,
+        "pos": [
+          -26.0,
+          1.7,
+          6.2
+        ],
+        "lookAt": [
+          -26.6,
+          1.4,
+          0.5
+        ],
+        "fov": 40,
+        "roll": 0,
+        "ease": "linear"
+      },
+      {
+        "t": 6.5,
+        "pos": [
+          -31.8,
+          1.8,
+          5.4
+        ],
+        "lookAt": [
+          -34.6,
+          1.4,
+          0.5
+        ],
+        "fov": 41,
+        "roll": 0,
+        "ease": "linear"
+      },
+      {
+        "t": 7.6,
+        "pos": {
+          "entity": "actor",
+          "offset": [
+            2.6,
+            1.8,
+            2.6
+          ]
+        },
+        "lookAt": "actor",
+        "lookOffset": [
+          -1.5,
+          1.0,
+          0
+        ],
+        "fov": 42,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 9.0,
+        "pos": {
+          "entity": "actor",
+          "offset": [
+            4.4,
+            3.0,
+            1.4
+          ]
+        },
+        "lookAt": "actor",
+        "lookOffset": [
+          -3.0,
+          0.8,
+          0
+        ],
+        "fov": 46,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 9.6,
+        "pos": {
+          "entity": "actor",
+          "offset": [
+            4.8,
+            3.3,
+            1.2
+          ]
+        },
+        "lookAt": "actor",
+        "lookOffset": [
+          -3.4,
+          0.8,
+          0
+        ],
+        "fov": 47,
+        "roll": 0,
+        "ease": "linear"
+      }
+    ],
+    "orbit": null,
+    "shake": 0.0
+  },
+  "timeRemap": [
+    {
+      "at": 0.0,
+      "speed": 1.0
+    },
+    {
+      "at": 4.2,
+      "speed": 0.5
+    },
+    {
+      "at": 5.4,
+      "speed": 1.0
+    },
+    {
+      "at": 8.4,
+      "speed": 0.6
+    }
+  ],
+  "stops": [
+    2.2,
+    4.3,
+    9.0
+  ],
+  "focus": [
+    {
+      "stop": 0,
+      "entity": "actor",
+      "offset": [
+        0,
+        1.0,
+        0
+      ]
+    },
+    {
+      "stop": 1,
+      "entity": "actor",
+      "offset": [
+        0,
+        0.9,
+        0
+      ]
+    },
+    {
+      "stop": 2,
+      "entity": "actor",
+      "offset": [
+        0,
+        1.0,
+        0
+      ]
+    }
+  ],
+  "grade": "warm",
+  "hud": true,
+  "notes": "Set: minecraft:meadow or minecraft:plains at sunset (time 12000). A straight, flat run of at least 60 blocks going WEST from the anchor (-X, the actor's yaw 90 faces the setting sun) with no solid obstacles and no 1-block steps in the first 17 and the last 15 blocks (no jump key there); flowers and grass may stay, they have no collision. The HUD is the proof, so the warm-up builds a fair start: Saturation fills food to 20, Hunger 255 for 4 s burns all 20 saturation points (and some food), then a one-off bread with nutrition 20 / saturation 0 (eat_seconds 0.05) refills food to 20 while saturation stays 0. From that state any sprint exhaustion would show up at once as lost drumsticks; for a human it is 0 (ServerPlayerMixin.java:11-20, PlayerMixin.java:91-101). Health must stay at max (no regen exhaustion), difficulty normal (peaceful never drains food), XP 0 so no level number is drawn. Before filming, check once with /data get entity @s foodSaturationLevel and foodLevel at t=0 (expect 0.0f and 20). Beat 2 uses absolute camera keys predicted from 5.6 b/s sprint and 7.1 b/s sprint-jump (actor x about -16.4 at game 3.4, -22.4 at 4.25, -26.3 at 4.8, -37.7 at 6.4); shift them by the real offset after a test take. Director: race human with keepRaceSkin=true; with hud=true hide the crosshair, the first-person hand and the actor's own name tag, and wait for the race-selected action-bar text to expire (warm-up 7 s). The viewer callout currently covers the bottom of the frame where the food bar is drawn (RaceSelectionScreen.java:698-703): this clip needs the callout at the top.",
+  "guiScale": 5
+}

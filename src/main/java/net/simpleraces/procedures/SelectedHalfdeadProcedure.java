@@ -16,11 +16,10 @@ public class SelectedHalfdeadProcedure {
 		if (entity instanceof Player _player)
 			_player.closeContainer();
 		if (!SimpleracesModVariables.getPlayerVariables((entity)).selected) {
-			{ SimpleracesModVariables.updatePlayerVariables(entity, capability -> capability.halfdead = true); }
-			{ SimpleracesModVariables.updatePlayerVariables(entity, capability -> capability.selected = true); }
+			SimpleracesModVariables.updatePlayerVariables(entity, capability -> capability.selectRace("halfdead"));
 			AttributeInstance maxHealthAttr = ((Player) entity).getAttribute(Attributes.MAX_HEALTH);
 			if (maxHealthAttr != null) {
-				double newMax = SimpleRPGRacesConfiguration.HALFDEAD_MAX_HEALTH.get().intValue();
+				double newMax = SimpleRPGRacesConfiguration.HALFDEAD_MAX_HEALTH.get();
 				maxHealthAttr.setBaseValue(newMax);
 				((Player) entity).setHealth((float) newMax);
 			}

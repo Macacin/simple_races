@@ -16,8 +16,7 @@ public class SelectedGargoyleProcedure {
 			player.closeContainer();
 		if (!SimpleracesModVariables.getPlayerVariables((entity)).selected) {
 			SimpleracesModVariables.updatePlayerVariables(entity, capability -> {
-				capability.gargoyle = true;
-				capability.selected = true;
+				capability.selectRace("gargoyle");
 			});
 			if (entity instanceof Player player) {
 				AttributeInstance maxHealthAttr = player.getAttribute(Attributes.MAX_HEALTH);

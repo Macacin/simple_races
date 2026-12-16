@@ -17,8 +17,7 @@ public class SelectedFairyProcedure {
 			_player.closeContainer();
 		if (!SimpleracesModVariables.getPlayerVariables((entity)).selected) {
 			SimpleracesModVariables.updatePlayerVariables(entity, capability -> {
-				capability.fairy = true;
-				capability.selected = true;
+				capability.selectRace("fairy");
 			});
 			entity.getPersistentData().putInt("fairy_flight_ticks", 0);
 			AttributeInstance maxHealthAttr = ((Player) entity).getAttribute(Attributes.MAX_HEALTH);

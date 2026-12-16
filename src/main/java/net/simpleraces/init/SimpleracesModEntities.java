@@ -7,6 +7,9 @@ package net.simpleraces.init;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.monster.Monster;
 import net.simpleraces.entity.*;
+import net.simpleraces.entity.mechari.ClockworkMouseEntity;
+import net.simpleraces.entity.mechari.SwiftOrnithopterEntity;
+import net.simpleraces.entity.selenite.SeleniteStarEntity;
 import net.simpleraces.SimpleracesMod;
 
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -47,6 +50,20 @@ public class SimpleracesModEntities {
 			EntityType.Builder.<Monster>of(GargoyleModelEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).sized(0.6f, 1.8f));
 	public static final DeferredHolder<EntityType<?>, EntityType<Monster>> HUMAN_MODEL = register("human_model",
 			EntityType.Builder.<Monster>of(HumanModelEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).sized(0.6f, 1.8f));
+	public static final DeferredHolder<EntityType<?>, EntityType<Monster>> WARLOCK_MODEL = register("warlock_model",
+			EntityType.Builder.<Monster>of(HumanModelEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).sized(0.6f, 1.8f));
+	public static final DeferredHolder<EntityType<?>, EntityType<Monster>> MECHARI_MODEL = register("mechari_model",
+			EntityType.Builder.<Monster>of(HumanModelEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).sized(0.6f, 1.8f));
+	public static final DeferredHolder<EntityType<?>, EntityType<Monster>> SELENITE_MODEL = register("selenite_model",
+			EntityType.Builder.<Monster>of(HumanModelEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).sized(0.54f, 1.62f));
+	public static final DeferredHolder<EntityType<?>, EntityType<Monster>> CYCLOPS_MODEL = register("cyclops_model",
+			EntityType.Builder.<Monster>of(HumanModelEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).sized(0.68f, 1.98f));
+	public static final DeferredHolder<EntityType<?>, EntityType<SeleniteStarEntity>> SELENITE_STAR = register("selenite_star",
+			EntityType.Builder.<SeleniteStarEntity>of(SeleniteStarEntity::new, MobCategory.MISC).setShouldReceiveVelocityUpdates(false).setTrackingRange(48).setUpdateInterval(5).sized(0.5f, 0.5f));
+	public static final DeferredHolder<EntityType<?>, EntityType<ClockworkMouseEntity>> CLOCKWORK_MOUSE = register("clockwork_mouse",
+			EntityType.Builder.of(ClockworkMouseEntity::new, MobCategory.MISC).setShouldReceiveVelocityUpdates(true).setTrackingRange(48).setUpdateInterval(2).sized(0.45f, 0.3f));
+	public static final DeferredHolder<EntityType<?>, EntityType<SwiftOrnithopterEntity>> SWIFT_ORNITHOPTER = register("swift_ornithopter",
+			EntityType.Builder.of(SwiftOrnithopterEntity::new, MobCategory.MISC).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(1).sized(0.65f, 0.4f));
 
 	private static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> register(String registryname, EntityType.Builder<T> entityTypeBuilder) {
 		return REGISTRY.register(registryname, () -> entityTypeBuilder.build(registryname));
@@ -84,6 +101,12 @@ public class SimpleracesModEntities {
 		event.put(ARACHA_MODEL.get(), ArachaModelEntity.createAttributes().build());
 		event.put(GARGOYLE_MODEL.get(), GargoyleModelEntity.createAttributes().build());
 		event.put(HUMAN_MODEL.get(), HumanModelEntity.createAttributes().build());
+		event.put(WARLOCK_MODEL.get(), HumanModelEntity.createAttributes().build());
+		event.put(MECHARI_MODEL.get(), HumanModelEntity.createAttributes().build());
+		event.put(SELENITE_MODEL.get(), HumanModelEntity.createAttributes().build());
+		event.put(CYCLOPS_MODEL.get(), HumanModelEntity.createAttributes().build());
+		event.put(CLOCKWORK_MOUSE.get(), ClockworkMouseEntity.createAttributes().build());
+		event.put(SWIFT_ORNITHOPTER.get(), SwiftOrnithopterEntity.createAttributes().build());
 	}
 
 	public static EntityType<Monster> getByName(String name) {
@@ -100,6 +123,10 @@ public class SimpleracesModEntities {
 			case "halfdead" -> HALFDEAD_MODEL.get();
 			case "gargoyle" -> GARGOYLE_MODEL.get();
 			case "human" -> HUMAN_MODEL.get();
+			case "mechari" -> MECHARI_MODEL.get(); // temporary copied preview; replace its texture later
+			case "warlock" -> WARLOCK_MODEL.get();
+			case "selenite" -> SELENITE_MODEL.get();
+			case "cyclops" -> CYCLOPS_MODEL.get();
 			default -> null;
 		};
 	}

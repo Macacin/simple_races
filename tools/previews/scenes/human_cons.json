@@ -1,0 +1,66 @@
+{
+  "clip": "human_cons",
+  "fps": 30,
+  "duration": 9.0,
+  "tickRate": 3,
+  "anchor": [0, 64, 0],
+  "dimension": "minecraft:overworld",
+  "time": 12300,
+  "weather": "clear",
+  "race": "human",
+  "gamemode": "survival",
+  "actor": {
+    "pos": [0.5, 0, 0.5],
+    "yaw": 0,
+    "pitch": 8,
+    "mainhand": "minecraft:iron_sword[minecraft:damage=248]",
+    "offhand": null,
+    "armor": {"head": null, "chest": "minecraft:iron_chestplate", "legs": "minecraft:iron_leggings", "feet": "minecraft:iron_boots"},
+    "health": 20
+  },
+  "prep": [
+    "/difficulty normal",
+    "/fill @(-3,0,-2) @(3,3,4) minecraft:air replace #minecraft:replaceable",
+    "/execute positioned @(0,0,1) run summon minecraft:zombie ~0.5 ~ ~0.75 {Tags:[\"foe\"],NoAI:1b,PersistenceRequired:1b,CanPickUpLoot:0b,CanBreakDoors:0b,IsBaby:0b,Rotation:[180f,0f],ArmorItems:[{},{},{},{id:\"minecraft:chainmail_helmet\",count:1}],ArmorDropChances:[0f,0f,0f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:40.0d},{id:\"minecraft:generic.knockback_resistance\",base:1.0d},{id:\"minecraft:zombie.spawn_reinforcements\",base:0.0d}],Health:40f}"
+  ],
+  "warmup": 1.5,
+  "actions": [
+    {"t": 0.3, "type": "look", "lookAt": "tag:foe", "dur": 0.3, "ease": "inOutSine"},
+    {"t": 0.9, "type": "attack", "target": "tag:foe"},
+    {"t": 1.75, "type": "attack", "target": "tag:foe"},
+    {"t": 2.35, "type": "attack", "target": "tag:foe"},
+    {"t": 2.4, "type": "cmd", "cmd": "/data merge entity @e[tag=foe,limit=1] {NoAI:0b}"},
+    {"t": 3.2, "type": "move", "forward": -1.0, "dur": 0.6}
+  ],
+  "camera": {
+    "interp": "catmull",
+    "keys": [
+      {"t": 0.0, "pos": [3.8, 1.6, 0.4], "lookAt": [0.5, 1.15, 0.9], "fov": 46, "roll": 0},
+      {"t": 1.0, "pos": [3.3, 1.5, 0.7], "lookAt": [0.5, 1.15, 0.9], "fov": 42, "roll": 0, "ease": "inOutSine"},
+      {"t": 2.2, "pos": [2.4, 1.55, 3.6], "lookAt": [0.5, 1.2, 1.0], "fov": 40, "roll": 0, "ease": "inOutSine"},
+      {"t": 3.3, "pos": [-1.7, 1.35, 3.0], "lookAt": [0.6, 1.25, 1.0], "fov": 36, "roll": 0, "ease": "inOutSine"},
+      {"t": 5.0, "pos": [-2.6, 1.55, 1.6], "lookAt": [0.5, 1.15, 1.0], "fov": 44, "roll": 0, "ease": "inOutSine"},
+      {"t": 5.65, "pos": [-2.5, 1.5, 1.3], "lookAt": [0.5, 1.1, 0.9], "fov": 42, "roll": 0, "ease": "outSine"},
+      {"t": 9.0, "pos": [-3.6, 1.7, 0.6], "lookAt": "actor", "lookOffset": [0, 1.0, 0], "fov": 46, "roll": 0, "ease": "inOutSine"}
+    ],
+    "orbit": null,
+    "shake": 0.02
+  },
+  "timeRemap": [
+    {"at": 0.0, "speed": 1.0},
+    {"at": 1.2, "speed": 0.3},
+    {"at": 3.0, "speed": 0.25},
+    {"at": 4.6, "speed": 0.6},
+    {"at": 5.2, "speed": 0.35},
+    {"at": 6.6, "speed": 1.0}
+  ],
+  "stops": [1.0, 3.3, 5.65],
+  "focus": [
+    {"stop": 0, "entity": "actor", "offset": [0, 1.2, 0]},
+    {"stop": 1, "entity": "actor", "offset": [-0.35, 1.1, 0.45]},
+    {"stop": 2, "entity": "actor", "offset": [0, 1.0, 0]}
+  ],
+  "grade": "dramatic",
+  "hud": false,
+  "notes": "Set: a small clearing at the western edge of a minecraft:dark_forest (alt: old_growth_spruce_taiga), flat 7x7 around the anchor, open to the west so the last sunlight (time 12300) rims the fighters; prep only removes grass/ferns/flowers (#minecraft:replaceable) in the fight box. Human in iron chest/legs/boots (no helmet, face visible) holds an iron sword with damage 248 of 250: hit 1 (game 0.9) leaves 1 use, hit 2 (1.75) breaks it in a burst of fragments. The zombie (tag foe, 40 HP, chainmail helmet against the sun, knockback-proof, no reinforcements) waits with NoAI so the human's hits land cleanly. The zombie stands 1.25 blocks in front of the human, already inside its melee reach (its box inflated by 0.83 sideways touches the human's box), so it never needs to walk. The bare-fist punch at 2.35 lands BEFORE the AI is switched on at 2.4: HurtByTargetGoal picks the human on the first AI tick, MeleeAttackGoal's first canUse check passes at once (its 20-tick check cooldown starts at 0) and it attacks in the same tick, so the counter-hit lands at game 2.40-2.45 (out 5.03-5.12). Stop 3 (game 2.66) catches the human 4-5 ticks later, still red (the hurt tint lasts 10 ticks) and recoiling; retime it from meta.json if a take differs. A second zombie hit follows ~1 s later as the human backs off. Director: race human with keepRaceSkin=true. Check once that maledictom_combat leaves vanilla durability per hit (1) and the attack cooldown untouched; if the sword breaks on hit 1, use damage 247."
+}

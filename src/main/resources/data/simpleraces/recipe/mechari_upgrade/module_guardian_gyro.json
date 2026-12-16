@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:and",
+        "values": [
+          { "type": "neoforge:mod_loaded", "modid": "simulated" },
+          { "type": "neoforge:mod_loaded", "modid": "aeroworks" },
+          { "type": "neoforge:mod_loaded", "modid": "createaddition" },
+          { "type": "neoforge:mod_loaded", "modid": "cataclysm" }
+        ]
+      }
+    }
+  ],
+  "type": "simpleraces:mechari_upgrade",
+  "ingredients": [
+    { "ingredient": { "item": "create:precision_mechanism" }, "count": 2 },
+    { "ingredient": { "item": "create:sturdy_sheet" }, "count": 2 },
+    { "ingredient": { "item": "minecraft:iron_block" }, "count": 4 },
+    { "ingredient": { "item": "minecraft:golden_apple" }, "count": 2 },
+    { "ingredient": { "item": "minecraft:comparator" }, "count": 4 }
+  ],
+  "sequence": [2, 0, 4, 1],
+  "upgrade_id": "module_guardian_gyro",
+  "result": { "count": 1, "id": "simpleraces:first_mechanism" }
+}

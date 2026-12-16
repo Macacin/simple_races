@@ -1,3 +1,13 @@
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        // Used by relocateJcodec below.
+        classpath 'org.ow2.asm:asm-commons:9.9'
+    }
+}
+
 plugins {
     id 'java-library'
     id 'maven-publish'
@@ -22,6 +32,14 @@ sourceSets.main.resources {
     srcDir 'src/main/resources'
 }
 
+// Dev-only "Preview Director" used to film the race ability preview videos (see tools/previews).
+// It is compiled in only with -PpreviewDirector and is never part of a release jar.
+if (project.hasProperty('previewDirector')) {
+    sourceSets.main.java.srcDir 'src/director/java'
+    layout.buildDirectory = file('build-director')
+    version = "${mod_version}-director"
+}
+
 repositories {
     maven {
         url = 'https://cursemaven.com'
@@ -29,9 +47,28 @@ repositories {
             includeGroup 'curse.maven'
         }
     }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'RyanHCode Releases'
+                url = 'https://maven.ryanhcode.dev/releases'
+            }
+        }
+        filter {
+            includeGroup 'dev.ryanhcode.sable-companion'
+        }
+    }
     maven {
         name = 'NeoForged Releases'
         url = 'https://maven.neoforged.net/releases'
+    }
+    maven {
+        name = 'Create'
+        url = 'https://maven.createmod.net'
+    }
+    maven {
+        name = 'JEI'
+        url = 'https://maven.blamejared.com'
     }
     flatDir {
         dirs 'run/libs'
@@ -80,32 +117,108 @@ neoForge {
     }
 }
 
+configurations {
+    jcodecRaw
+}
+
+def relocatedJcodec = layout.buildDirectory.file('relocated/jcodec-h264-0.2.5-simpleraces.jar')
+def relocateJcodec = tasks.register('relocateJcodec') {
+    inputs.files(configurations.jcodecRaw)
+    outputs.file(relocatedJcodec)
+    doLast {
+        def classes = [:]
+        new java.util.zip.ZipFile(configurations.jcodecRaw.singleFile).withCloseable { zip ->
+            zip.entries().each { e ->
+                if (!e.directory && e.name.endsWith('.class')) {
+                    classes[e.name.substring(0, e.name.length() - 6)] = zip.getInputStream(e).bytes
+                }
+            }
+        }
+        // Keep only what the H.264 decoder can reach.
+        def needed = new LinkedHashSet<String>()
+        def queue = new ArrayDeque<String>(['org/jcodec/codecs/h264/H264Decoder', 'org/jcodec/common/model/Picture',
+                                            'org/jcodec/common/model/ColorSpace', 'org/jcodec/codecs/h264/H264Utils'])
+        while (!queue.isEmpty()) {
+            String name = queue.poll()
+            if (!classes.containsKey(name) || !needed.add(name)) continue
+            def refs = new HashSet<String>()
+            def recorder = new org.objectweb.asm.commons.Remapper() {
+                @Override
+                String map(String internalName) {
+                    refs.add(internalName)
+                    return internalName
+                }
+            }
+            new org.objectweb.asm.ClassReader(classes[name]).accept(
+                    new org.objectweb.asm.commons.ClassRemapper(new org.objectweb.asm.ClassWriter(0), recorder), 0)
+            refs.each { if (classes.containsKey(it) && !needed.contains(it)) queue.add(it) }
+        }
+        def mapping = [:]
+        needed.each {
+            mapping[it] = 'net/simpleraces/shadow/jcodec/' + (it.startsWith('org/jcodec/') ? it.substring(11) : 'ext/' + it)
+        }
+        def remapper = new org.objectweb.asm.commons.SimpleRemapper(mapping)
+        def out = relocatedJcodec.get().asFile
+        out.parentFile.mkdirs()
+        new java.util.zip.ZipOutputStream(new FileOutputStream(out)).withCloseable { zos ->
+            needed.each { name ->
+                def writer = new org.objectweb.asm.ClassWriter(0)
+                new org.objectweb.asm.ClassReader(classes[name]).accept(new org.objectweb.asm.commons.ClassRemapper(writer, remapper), 0)
+                zos.putNextEntry(new java.util.zip.ZipEntry(mapping[name] + '.class'))
+                zos.write(writer.toByteArray())
+                zos.closeEntry()
+            }
+        }
+        logger.lifecycle("relocateJcodec: kept ${needed.size()} of ${classes.size()} classes")
+    }
+}
+
 dependencies {
+    // Create 6.0.10-280 is the Maven build of the 6.0.10 release. The full jar
+    // carries its pinned Ponder/Flywheel/Registrate jars and avoids POM extras.
+    implementation("com.simibubi.create:create-${minecraft_version}:${create_version}") {
+        transitive = false
+    }
+
+    // JEI is an optional runtime integration. Only its API is required to compile.
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+
     // TODO: Replace these coordinates with 1.21.1-compatible versions during the API port.
     compileOnly "curse.maven:kleiders-custom-renderer-api-682065:6475112"
-    runtimeOnly "curse.maven:kleiders-custom-renderer-api-682065:6475112"
 
-    compileOnly "curse.maven:pehkui-319596:4641059"
-    runtimeOnly "curse.maven:pehkui-319596:4641059"
+    jarJar(api("dev.ryanhcode.sable-companion:sable-companion-common-${minecraft_version}:[${sable_companion_version},)")) {
+        version {
+            prefer sable_companion_version
+        }
+    }
 
-    compileOnly "curse.maven:curios-309927:6418456"
-    runtimeOnly "curse.maven:curios-309927:6418456"
+    // Pure-Java H.264 decoder for the race ability preview videos (JCodec, BSD-2-Clause). It is relocated into our
+    // own package by relocateJcodec: Citadel and other mods shade unrelocated org.jcodec classes, and two modules
+    // exporting the same package make the game crash on startup.
+    jcodecRaw 'org.jcodec:jcodec:0.2.5'
+    implementation files(relocatedJcodec).builtBy(relocateJcodec)
+    additionalRuntimeClasspath files(relocatedJcodec).builtBy(relocateJcodec)
 
-    compileOnly "curse.maven:geckolib-388172:6789487"
-    runtimeOnly "curse.maven:geckolib-388172:6789487"
+    compileOnly "curse.maven:curios-309927:6529130"
+    runtimeOnly "curse.maven:curios-309927:6529130"
 
-    compileOnly "curse.maven:playeranimator-658587:4587214"
-    runtimeOnly "curse.maven:playeranimator-658587:4587214"
+    compileOnly "curse.maven:geckolib-388172:6304958"
+    runtimeOnly "curse.maven:geckolib-388172:6304958"
 
-    compileOnly "curse.maven:caelus-308989:5281700"
-    runtimeOnly "curse.maven:caelus-308989:5281700"
+    compileOnly "curse.maven:playeranimator-658587:6024462"
+    runtimeOnly "curse.maven:playeranimator-658587:6024462"
 
-    compileOnly "curse.maven:irons-spells-n-spellbooks-855414:6833927"
-    runtimeOnly "curse.maven:irons-spells-n-spellbooks-855414:6833927"
-
-    implementation name: 'weightmod-1.0.0-deobf'
+    compileOnly "curse.maven:irons-spells-n-spellbooks-855414:8364935"
+    runtimeOnly "curse.maven:irons-spells-n-spellbooks-855414:8364935"
+    runtimeOnly "curse.maven:irons-lib-1492763:8364894"
 
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -130,7 +243,14 @@ tasks.named('processResources', ProcessResources).configure {
     }
 }
 
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
 tasks.named('jar', Jar).configure {
+    dependsOn relocateJcodec
+    from({ zipTree(relocatedJcodec.get().asFile) })
     manifest {
         attributes([
                 'Specification-Title'     : mod_id,
@@ -139,7 +259,7 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Title'    : project.name,
                 'Implementation-Version'  : project.version,
                 'Implementation-Vendor'   : mod_authors,
-                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+                'Implementation-Timestamp': (findProperty('buildTimestamp') ?: '2026-12-12T15:00:00+0000')
         ])
     }
 }
@@ -159,4 +279,42 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+sourceSets {
+    test {
+        compileClasspath += sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.runtimeClasspath
+    }
+}
+
+tasks.register('raceListMigrationTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'net.simpleraces.configuration.RaceListMigrationTest'
+}
+
+tasks.register('simpleChannelTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'net.simpleraces.compat.neoforge.network.simple.SimpleChannelTest'
+}
+
+tasks.register('raceSelectionPreloaderTest', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'net.simpleraces.client.RaceSelectionPreloaderTest'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    dependsOn tasks.named('raceListMigrationTest')
+    dependsOn tasks.named('simpleChannelTest')
+    dependsOn tasks.named('raceSelectionPreloaderTest')
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('raceListMigrationTest')
+    dependsOn tasks.named('simpleChannelTest')
+    dependsOn tasks.named('raceSelectionPreloaderTest')
 }

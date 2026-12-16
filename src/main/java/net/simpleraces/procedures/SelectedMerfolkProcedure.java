@@ -6,6 +6,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.simpleraces.configuration.SimpleRPGRacesConfiguration;
 import net.simpleraces.network.SimpleracesModVariables;
 
 public class SelectedMerfolkProcedure {
@@ -16,11 +17,10 @@ public class SelectedMerfolkProcedure {
 			_player.closeContainer();
 
 		if (!SimpleracesModVariables.getPlayerVariables((entity)).selected) {
-			{ SimpleracesModVariables.updatePlayerVariables(entity, capability -> capability.merfolk = true); }
-			{ SimpleracesModVariables.updatePlayerVariables(entity, capability -> capability.selected = true); }
+			SimpleracesModVariables.updatePlayerVariables(entity, capability -> capability.selectRace("merfolk"));
 			AttributeInstance maxHealthAttr = ((Player) entity).getAttribute(Attributes.MAX_HEALTH);
 			if (maxHealthAttr != null) {
-				double newMax = 10;
+				double newMax = SimpleRPGRacesConfiguration.MERFOLK_SURFACE_HEALTH.get();
 				maxHealthAttr.setBaseValue(newMax);
 				((Player) entity).setHealth((float) newMax);
 			}

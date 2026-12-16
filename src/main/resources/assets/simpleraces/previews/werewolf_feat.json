@@ -1,0 +1,14 @@
+{
+  "clip": "werewolf_feat",
+  "version": 1,
+  "fps": 30,
+  "frames": 285,
+  "duration": 9.5,
+  "renditions": [{"file": "werewolf_feat_720.srv", "width": 1280, "height": 720}, {"file": "werewolf_feat_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [27, 111, 254],
+  "focus": [{"stop": 0, "u": 0.5, "v": 0.4894, "r": 0.2588}, {"stop": 1, "u": 0.5, "v": 0.5, "r": 0.3974}, {"stop": 2, "u": 0.8491, "v": 0.4968, "r": 0.355}],
+  "loop": {"start": 0, "end": 285},
+  "poster": 27,
+  "hud": false
+}

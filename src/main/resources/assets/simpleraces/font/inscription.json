@@ -1,0 +1,24 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "simpleraces:font/inscription.png",
+      "height": 10,
+      "ascent": 9,
+      "chars": [
+        "АAБВBГДЕEЁЖЗИЙКK",
+        "ЛМMНHОOПРPСCТTУФ",
+        "ХXЦЧШЩЪЫЬЭЮЯDFGI",
+        "JLNQRSUVWYZаaбвг",
+        "деeёжзийклмноoпр",
+        "pсcтуyфхxцчшщъыь",
+        "эюяbdfghijklmnqr",
+        "stuvwz\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+      ]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:default"
+    }
+  ]
+}

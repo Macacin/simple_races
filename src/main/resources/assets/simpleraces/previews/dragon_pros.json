@@ -1,0 +1,14 @@
+{
+  "clip": "dragon_pros",
+  "version": 1,
+  "fps": 30,
+  "frames": 246,
+  "duration": 8.2,
+  "renditions": [{"file": "dragon_pros_720.srv", "width": 1280, "height": 720}, {"file": "dragon_pros_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [61, 119, 177],
+  "focus": [{"stop": 0, "u": 0.3107, "v": 0.5792, "r": 0.4038}, {"stop": 1, "u": 0.7, "v": 0.52, "r": 0.33}, {"stop": 2, "u": 0.5, "v": 0.4, "r": 0.29}],
+  "loop": {"start": 0, "end": 246},
+  "poster": 61,
+  "hud": false
+}

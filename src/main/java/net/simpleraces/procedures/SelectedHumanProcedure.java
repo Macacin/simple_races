@@ -18,8 +18,7 @@ public class SelectedHumanProcedure {
         }
         if (!SimpleracesModVariables.getPlayerVariables(entity).selected) {
             SimpleracesModVariables.updatePlayerVariables(entity, capability -> {
-                capability.human = true;
-                capability.selected = true;
+                capability.selectRace("human");
             });
             if (entity instanceof Player player) {
                 AttributeInstance maxHealthAttr = player.getAttribute(Attributes.MAX_HEALTH);

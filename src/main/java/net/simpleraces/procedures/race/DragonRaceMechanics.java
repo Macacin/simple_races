@@ -16,7 +16,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
@@ -29,8 +28,10 @@ import net.simpleraces.network.SimpleracesModVariables;
 import net.simpleraces.network.SyncHeatPacket;
 
 public final class DragonRaceMechanics {
-    private static final int POST_OVERHEAT_EXTINGUISH_TICKS = 5;
     private static final String WATER_DAMAGE_UNTIL_TAG = "simpleraces_dragon_water_damage_until";
+    private static final String WATER_DAMAGE_ACTIVE_TAG = "simpleraces_dragon_water_damage_active";
+    public static final int WATER_DAMAGE_GRACE_TICKS = 5 * 20;
+    private static final int WATER_DAMAGE_INTERVAL_TICKS = 20;
     private static final String IAF_ATTACKER_TAG = "simpleraces_dragon_iaf_attacker";
     private static final String IAF_ATTACKER_UNTIL_TAG = "simpleraces_dragon_iaf_attacker_until";
     private static final int IAF_RETALIATION_MEMORY_TICKS = 20 * 15;
@@ -39,23 +40,15 @@ public final class DragonRaceMechanics {
     }
 
     public static void applyTick(Player player, Level level) {
-        if (player.isInWater() && SimpleRPGRacesConfiguration.DRAKONID_WATER_HURT.get()) {
-            long gameTime = level.getGameTime();
-            long waterDamageUntil = player.getPersistentData().getLong(WATER_DAMAGE_UNTIL_TAG);
-            if (gameTime >= waterDamageUntil) {
-                player.hurt(player.damageSources().generic(), 1.0F);
-                player.getPersistentData().putLong(WATER_DAMAGE_UNTIL_TAG, gameTime + 20L);
-            }
-        } else {
-            player.getPersistentData().remove(WATER_DAMAGE_UNTIL_TAG);
-        }
+        int waterExposureTicks = updateWaterDamage(player, level);
 
         var data = SimpleracesModVariables.getHeat(player);
         int maxHeat = SimpleRPGRacesConfiguration.DRAKONID_MAX_HEAT.get();
         int maxOverheatTicks = SimpleRPGRacesConfiguration.DRAKONID_OVERHEAT_TIME.get() * 20;
 
         ModMessages.sendToPlayer((ServerPlayer) player,
-                new SyncHeatPacket(player.getUUID(), data.getHeat(), maxHeat, data.isOverheated(), data.getOverheatTicks(), maxOverheatTicks));
+                new SyncHeatPacket(player.getUUID(), data.getHeat(), maxHeat, data.isOverheated(),
+                        data.getOverheatTicks(), maxOverheatTicks, waterExposureTicks, WATER_DAMAGE_GRACE_TICKS));
 
         if (!data.isOverheated()) {
             return;
@@ -74,7 +67,8 @@ public final class DragonRaceMechanics {
 
         if (ticks % 10 == 0 || ticks <= 0) {
             ModMessages.sendToPlayer((ServerPlayer) player,
-                    new SyncHeatPacket(player.getUUID(), data.getHeat(), maxHeat, data.isOverheated(), data.getOverheatTicks(), maxOverheatTicks));
+                    new SyncHeatPacket(player.getUUID(), data.getHeat(), maxHeat, data.isOverheated(),
+                            data.getOverheatTicks(), maxOverheatTicks, waterExposureTicks, WATER_DAMAGE_GRACE_TICKS));
         }
 
         if (ticks % 100 == 0) {
@@ -83,11 +77,63 @@ public final class DragonRaceMechanics {
         if (ticks <= 0) {
             data.setOverheated(false);
             data.setHeat(0);
-            data.setPostOverheatExtinguishTicks(POST_OVERHEAT_EXTINGUISH_TICKS);
+            int postOverheatTicks = Math.max(0,
+                    SimpleRPGRacesConfiguration.DRAKONID_OVERHEAT_FIRE_TIME.get() * 20);
+            data.setPostOverheatExtinguishTicks(postOverheatTicks);
             player.clearFire();
             ModMessages.sendToPlayer((ServerPlayer) player,
-                    new SyncHeatPacket(player.getUUID(), data.getHeat(), maxHeat, data.isOverheated(), data.getOverheatTicks(), maxOverheatTicks));
+                    new SyncHeatPacket(player.getUUID(), data.getHeat(), maxHeat, data.isOverheated(),
+                            data.getOverheatTicks(), maxOverheatTicks, waterExposureTicks, WATER_DAMAGE_GRACE_TICKS));
         }
+    }
+
+    private static int updateWaterDamage(Player player, Level level) {
+        var persistentData = player.getPersistentData();
+        if (!player.isInWater() || !SimpleRPGRacesConfiguration.DRAKONID_WATER_HURT.get()) {
+            persistentData.remove(WATER_DAMAGE_UNTIL_TAG);
+            persistentData.remove(WATER_DAMAGE_ACTIVE_TAG);
+            return 0;
+        }
+
+        long gameTime = level.getGameTime();
+        if (!persistentData.contains(WATER_DAMAGE_UNTIL_TAG)) {
+            persistentData.putLong(WATER_DAMAGE_UNTIL_TAG, gameTime + WATER_DAMAGE_GRACE_TICKS);
+            persistentData.remove(WATER_DAMAGE_ACTIVE_TAG);
+            return 0;
+        }
+
+        long nextWaterDamageTick = persistentData.getLong(WATER_DAMAGE_UNTIL_TAG);
+        if (gameTime >= nextWaterDamageTick) {
+            player.hurt(player.damageSources().generic(), 1.0F);
+            persistentData.putBoolean(WATER_DAMAGE_ACTIVE_TAG, true);
+            persistentData.putLong(WATER_DAMAGE_UNTIL_TAG, gameTime + WATER_DAMAGE_INTERVAL_TICKS);
+            return WATER_DAMAGE_GRACE_TICKS;
+        }
+
+        if (persistentData.getBoolean(WATER_DAMAGE_ACTIVE_TAG)) {
+            return WATER_DAMAGE_GRACE_TICKS;
+        }
+
+        long remainingGraceTicks = Math.max(0L, nextWaterDamageTick - gameTime);
+        return (int) Math.max(0L, WATER_DAMAGE_GRACE_TICKS - remainingGraceTicks);
+    }
+
+    public static int getWaterExposureTicks(Player player, Level level) {
+        if (!player.isInWater() || !SimpleRPGRacesConfiguration.DRAKONID_WATER_HURT.get()) {
+            return 0;
+        }
+
+        var persistentData = player.getPersistentData();
+        if (persistentData.getBoolean(WATER_DAMAGE_ACTIVE_TAG)) {
+            return WATER_DAMAGE_GRACE_TICKS;
+        }
+        if (!persistentData.contains(WATER_DAMAGE_UNTIL_TAG)) {
+            return 0;
+        }
+
+        long remainingGraceTicks = Math.max(0L,
+                persistentData.getLong(WATER_DAMAGE_UNTIL_TAG) - level.getGameTime());
+        return (int) Math.max(0L, WATER_DAMAGE_GRACE_TICKS - remainingGraceTicks);
     }
 
     public static void executeArmorMelt(LevelAccessor world, double x, double y, double z, Entity entity) {
@@ -183,10 +229,15 @@ public final class DragonRaceMechanics {
 
         SimpleracesMod.queueServerWork(3, () -> {
             if (entity instanceof Player player) {
-                player.getInventory().armor.set(armorIndex, new ItemStack(Blocks.AIR));
-                player.getInventory().setChanged();
+                ItemStack current = player.getInventory().armor.get(armorIndex);
+                if (current.is(SimpleracesModItems.ITEMPOPEFFECT.get())) {
+                    player.getInventory().armor.set(armorIndex, ItemStack.EMPTY);
+                    player.getInventory().setChanged();
+                }
             } else if (entity instanceof LivingEntity living) {
-                living.setItemSlot(slot, new ItemStack(Blocks.AIR));
+                if (living.getItemBySlot(slot).is(SimpleracesModItems.ITEMPOPEFFECT.get())) {
+                    living.setItemSlot(slot, ItemStack.EMPTY);
+                }
             }
         });
     }
@@ -213,8 +264,4 @@ public final class DragonRaceMechanics {
         return className.contains("iceandfire") && className.contains("dragon");
     }
 }
-
-
-
-
 

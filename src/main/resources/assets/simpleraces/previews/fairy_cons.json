@@ -1,0 +1,14 @@
+{
+  "clip": "fairy_cons",
+  "version": 1,
+  "fps": 30,
+  "frames": 154,
+  "duration": 5.133,
+  "renditions": [{"file": "fairy_cons_720.srv", "width": 1280, "height": 720}, {"file": "fairy_cons_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [16, 41, 118],
+  "focus": [{"stop": 0, "u": 0.14, "v": 0.49, "r": 0.13}, {"stop": 1, "u": 0.17, "v": 0.555, "r": 0.14}, {"stop": 2, "u": 0.2673, "v": 0.2671, "r": 0.1222}],
+  "loop": {"start": 0, "end": 154},
+  "poster": 16,
+  "hud": false
+}

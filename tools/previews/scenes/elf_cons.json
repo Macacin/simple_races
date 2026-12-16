@@ -1,0 +1,234 @@
+{
+  "clip": "elf_cons",
+  "fps": 30,
+  "duration": 8.6,
+  "tickRate": 5,
+  "anchor": [
+    0,
+    64,
+    0
+  ],
+  "dimension": "minecraft:overworld",
+  "time": 12600,
+  "weather": "clear",
+  "race": "elf",
+  "gamemode": "survival",
+  "actor": {
+    "pos": [
+      0.5,
+      0,
+      0.5
+    ],
+    "yaw": 0,
+    "pitch": 12,
+    "mainhand": "minecraft:cooked_beef",
+    "offhand": null,
+    "armor": {
+      "head": null,
+      "chest": null,
+      "legs": null,
+      "feet": null
+    },
+    "health": 16,
+    "keepRaceSkin": true
+  },
+  "prep": [
+    "/difficulty normal",
+    "/effect give @s minecraft:hunger 3 255 true",
+    "/damage @s 1 minecraft:generic",
+    "/damage @s 1 minecraft:generic",
+    "/damage @s 1 minecraft:generic",
+    "/setblock @(0,0,2) minecraft:campfire[lit=true,facing=north]",
+    "/data merge block @(0,0,2) {Items:[{Slot:0b,id:\"minecraft:beef\",count:1},{Slot:2b,id:\"minecraft:mutton\",count:1}],CookingTimes:[I;0,0,0,0],CookingTotalTimes:[I;600,600,600,600]}",
+    "/setblock @(-2,0,2) minecraft:spruce_log[axis=z]"
+  ],
+  "warmup": 4.0,
+  "actions": [
+    {
+      "t": 0.9,
+      "type": "look",
+      "yaw": 0,
+      "pitch": 40,
+      "dur": 0.7,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 2.0,
+      "type": "use",
+      "hand": "main",
+      "dur": 1.9
+    },
+    {
+      "t": 4.1,
+      "type": "look",
+      "yaw": -10,
+      "pitch": 55,
+      "dur": 0.5,
+      "ease": "outCubic"
+    },
+    {
+      "t": 5.4,
+      "type": "look",
+      "yaw": 10,
+      "pitch": 30,
+      "dur": 1.2,
+      "ease": "inOutSine"
+    }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "keys": [
+      {
+        "t": 0.0,
+        "pos": [
+          2.8,
+          1.0,
+          5.8
+        ],
+        "lookAt": [
+          0.5,
+          0.55,
+          0.8
+        ],
+        "fov": 44,
+        "roll": 0
+      },
+      {
+        "t": 1.6,
+        "pos": [
+          2.6,
+          1.1,
+          4.9
+        ],
+        "lookAt": [
+          0.5,
+          0.42,
+          1.4
+        ],
+        "fov": 44,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 2.9,
+        "pos": [
+          -1.9,
+          1.55,
+          2.5
+        ],
+        "lookAt": [
+          0.4,
+          1.0,
+          0.6
+        ],
+        "fov": 36,
+        "roll": 0,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 4.3,
+        "pos": [
+          -1.8,
+          1.6,
+          1.9
+        ],
+        "lookAt": [
+          0.45,
+          1.05,
+          0.5
+        ],
+        "fov": 36,
+        "roll": 0,
+        "ease": "outSine"
+      },
+      {
+        "t": 6.4,
+        "pos": [
+          -2.6,
+          2.0,
+          3.8
+        ],
+        "lookAt": [
+          0.5,
+          0.55,
+          0.9
+        ],
+        "fov": 40,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 8.6,
+        "pos": [
+          -3.4,
+          2.7,
+          5.4
+        ],
+        "lookAt": [
+          0.5,
+          0.45,
+          1.4
+        ],
+        "fov": 44,
+        "roll": 0,
+        "ease": "inOutSine"
+      }
+    ],
+    "orbit": null,
+    "shake": 0.0
+  },
+  "timeRemap": [
+    {
+      "at": 0.0,
+      "speed": 1.0
+    },
+    {
+      "at": 3.45,
+      "speed": 0.4
+    },
+    {
+      "at": 4.25,
+      "speed": 1.0
+    }
+  ],
+  "stops": [
+    1.6,
+    2.9,
+    4.3
+  ],
+  "focus": [
+    {
+      "stop": 0,
+      "entity": "actor",
+      "offset": [
+        -0.35,
+        0.85,
+        0.15
+      ]
+    },
+    {
+      "stop": 1,
+      "entity": "actor",
+      "offset": [
+        0,
+        1.5,
+        0.2
+      ]
+    },
+    {
+      "stop": 2,
+      "entity": "actor",
+      "offset": [
+        0,
+        1.1,
+        0
+      ]
+    }
+  ],
+  "grade": "warm",
+  "hud": false,
+  "notes": "Set: open plains or meadow at dusk (time 12600), with no trees within 12 blocks (forest buffs must stay off, otherwise spirits recharge 2x and night vision lights the scene). Flat grass x -5..4, z -2..7. Elf at the anchor facing south holding one cooked steak; a lit campfire 1.5 blocks in front (2 blocks south) with raw beef and mutton on the grill (cooking 600 ticks, never finishes in the take) and a spruce log as a seat at (-2,0,2). Prep drains hunger to ~6 food (Hunger 255 for 3 s, expires in warm-up) so the steak can be eaten and food stays below 18 (no regeneration masking the poison). The three /damage commands spend all Forest Spirits so no poison tick is dodged. FILMING CONFIG: elf_dodge_chance_per_spirit = 1.0 for this clip too (each /damage is then dodged and costs one spirit; the elf stays at 16 HP); restore 0.15 afterwards. Eating 1.6 s ends at game 3.6; ElfEatsMeatProcedure.java:38-40 applies Poison I for 100 ticks without particles or icon; ticks at game ~3.65, 4.9, 6.15, 7.4 (red hurt flash each time). actor.keepRaceSkin true (elf race skin).",
+  "config": {
+    "elf_dodge_chance_per_spirit": 1.0
+  }
+}

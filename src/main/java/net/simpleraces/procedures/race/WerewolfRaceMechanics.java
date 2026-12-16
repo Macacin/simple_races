@@ -1,6 +1,5 @@
 package net.simpleraces.procedures.race;
 
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -18,6 +17,10 @@ public final class WerewolfRaceMechanics {
     private static final UUID WEREWOLF_HUMAN_SPEED_UUID = UUID.fromString("99044fb5-f130-41ea-9124-dc3d9a773586");
     private static final UUID WEREWOLF_BEAST_HEALTH_UUID = UUID.fromString("9809562a-faa3-45f9-83a7-4eb9228b9c5b");
     private static final UUID WEREWOLF_HUMAN_HEALTH_UUID = UUID.fromString("c561d21a-47fd-40ed-ab8b-8d457f4c6557");
+    private static final String OWN_BEAST_HASTE = "simpleraces_werewolf_beast_haste";
+    // Was a 2-tick effect re-applied every tick; it is now topped up every few ticks and
+    // removed explicitly when the beast form ends.
+    private static final int BEAST_HASTE_DURATION = 10;
 
     private WerewolfRaceMechanics() {
     }
@@ -28,7 +31,7 @@ public final class WerewolfRaceMechanics {
         AttributeInstance healthAttr = player.getAttribute(Attributes.MAX_HEALTH);
 
         if (WerewolfState.isBeast(player)) {
-            player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 2, 0, false, true));
+            RaceEffects.refreshOwned(player, MobEffects.DIG_SPEED, BEAST_HASTE_DURATION, 0, OWN_BEAST_HASTE);
 
             if (dmgAttr != null) {
                 net.simpleraces.util.AttributeCompat.removeModifier(dmgAttr, WEREWOLF_HUMAN_DAMAGE_UUID);
@@ -53,6 +56,8 @@ public final class WerewolfRaceMechanics {
             }
             return;
         }
+
+        RaceEffects.clearOwned(player, MobEffects.DIG_SPEED, OWN_BEAST_HASTE, BEAST_HASTE_DURATION);
 
         if (dmgAttr != null) {
             net.simpleraces.util.AttributeCompat.removeModifier(dmgAttr, WEREWOLF_BEAST_DAMAGE_UUID);

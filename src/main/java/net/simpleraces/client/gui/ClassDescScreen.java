@@ -48,8 +48,12 @@ public class ClassDescScreen extends AbstractContainerScreen<ClassDescMenu> {
 	private static final ResourceLocation texture = ResourceLocation.parse("simpleraces:textures/screens/class_desc.png");
 
 	@Override
+	public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		this.renderTransparentBackground(guiGraphics);
+	}
+
+	@Override
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
-		this.renderBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		super.render(guiGraphics, mouseX, mouseY, partialTicks);
 		if (DwarfReturnProcedure.execute(world) instanceof LivingEntity livingEntity) {
 			InventoryScreen.renderEntityInInventoryFollowsAngle(guiGraphics, this.leftPos - 57, this.topPos + 12, this.leftPos - 17, this.topPos + 52, 20, 0.0f, 0f + (float) Math.atan((this.leftPos + -37 - mouseX) / 40.0), (float) Math.atan((this.topPos + -17 - mouseY) / 40.0),
@@ -76,6 +80,7 @@ public class ClassDescScreen extends AbstractContainerScreen<ClassDescMenu> {
 		guiGraphics.blit(texture, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
 
 		guiGraphics.blit(ResourceLocation.parse("simpleraces:textures/screens/dwarf.png"), this.leftPos + -89, this.topPos + -84, 0, 0, 256, 256, 256, 256);
+		RaceUi.cardFrame(guiGraphics, this.leftPos - 89, this.topPos - 84);
 
 		RenderSystem.disableBlend();
 	}

@@ -1,0 +1,79 @@
+{
+  "clip": "orc_pros",
+  "fps": 30,
+  "duration": 7.5,
+  "tickRate": 4,
+  "anchor": [0, 64, 0],
+  "dimension": "minecraft:overworld",
+  "time": 13200,
+  "weather": "clear",
+  "race": "orc",
+  "gamemode": "adventure",
+  "actor": {
+    "pos": [0.5, 0, 0.5],
+    "yaw": 180,
+    "pitch": -2,
+    "mainhand": "minecraft:netherite_axe",
+    "offhand": "minecraft:cooked_porkchop",
+    "armor": {"head": null, "chest": null, "legs": null, "feet": null},
+    "health": 20
+  },
+  "prep": [
+    "/difficulty normal",
+    "/gamerule doMobLoot false",
+    "/effect give @s minecraft:saturation 1 255 true",
+    "/fill @(-3,0,-12) @(4,2,-1) minecraft:air replace #minecraft:replaceable",
+    "/fill @(-3,0,-12) @(4,2,-1) minecraft:air replace minecraft:sweet_berry_bush",
+    "/setblock @(-2,0,2) minecraft:campfire[lit=true]",
+    "/setblock @(-4,0,2) minecraft:stripped_spruce_log[axis=z]",
+    "/setblock @(-2,0,4) minecraft:stripped_spruce_log[axis=x]",
+    "/setblock @(1,0,3) minecraft:barrel[facing=up]",
+    "/setblock @(2,0,3) minecraft:barrel[facing=north]",
+    "/setblock @(-1,2,-3) minecraft:light[level=12]",
+    "/setblock @(-1,2,1) minecraft:light[level=11]",
+    "/setblock @(0,2,-8) minecraft:light[level=9]",
+    "/execute positioned @(0,0,-10) run summon minecraft:vindicator ~0.5 ~ ~0.5 {Tags:[\"horde\",\"mid\"],PersistenceRequired:1b,NoAI:1b,Rotation:[0f,0f],Health:14f,HandItems:[{id:\"minecraft:iron_axe\",count:1,components:{\"minecraft:attribute_modifiers\":{modifiers:[]}}},{}],attributes:[{id:\"minecraft:generic.movement_speed\",base:0.26d},{id:\"minecraft:generic.attack_damage\",base:0.0d}]}",
+    "/execute positioned @(-2,0,-10) run summon minecraft:vindicator ~0.6 ~ ~0.9 {Tags:[\"horde\"],PersistenceRequired:1b,NoAI:1b,Rotation:[0f,0f],Health:14f,HandItems:[{id:\"minecraft:iron_axe\",count:1,components:{\"minecraft:attribute_modifiers\":{modifiers:[]}}},{}],attributes:[{id:\"minecraft:generic.movement_speed\",base:0.26d},{id:\"minecraft:generic.attack_damage\",base:0.0d}]}",
+    "/execute positioned @(2,0,-10) run summon minecraft:vindicator ~0.4 ~ ~0.9 {Tags:[\"horde\"],PersistenceRequired:1b,NoAI:1b,Rotation:[0f,0f],Health:14f,HandItems:[{id:\"minecraft:iron_axe\",count:1,components:{\"minecraft:attribute_modifiers\":{modifiers:[]}}},{}],attributes:[{id:\"minecraft:generic.movement_speed\",base:0.26d},{id:\"minecraft:generic.attack_damage\",base:0.0d}]}"
+  ],
+  "warmup": 7.5,
+  "actions": [
+    {"t": -6.0, "type": "cmd", "cmd": "/effect give @s minecraft:hunger 4 255 true"},
+    {"t": -0.6, "type": "cmd", "cmd": "/execute as @e[tag=horde] run damage @s 0.01 minecraft:player_attack by @p"},
+    {"t": 0.0, "type": "cmd", "cmd": "/execute as @e[tag=horde] run data merge entity @s {NoAI:0b}"},
+    {"t": 0.6, "type": "use", "hand": "off", "dur": 1.75},
+    {"t": 2.3, "type": "look", "yaw": 180, "pitch": -28, "dur": 0.25, "ease": "outCubic"},
+    {"t": 2.8, "type": "look", "lookAt": "tag:mid", "dur": 0.3, "ease": "inOutSine"},
+    {"t": 3.05, "type": "move", "forward": 1.0, "strafe": 0.0, "sprint": false, "sneak": false, "jump": false, "dur": 0.35},
+    {"t": 3.45, "type": "attack", "target": "tag:mid"},
+    {"t": 4.2, "type": "look", "yaw": 180, "pitch": 14, "dur": 0.8, "ease": "inOutSine"}
+  ],
+  "camera": {
+    "interp": "catmull",
+    "keys": [
+      {"t": 0.0, "pos": [-6.6, 2.0, -1.4], "lookAt": [0.3, 1.4, -2.8], "fov": 52, "roll": 0},
+      {"t": 2.0, "pos": [-5.6, 1.9, -1.8], "lookAt": [0.5, 1.7, -0.4], "fov": 48, "roll": 0, "ease": "inOutSine"},
+      {"t": 3.9, "pos": [-3.9, 1.75, -3.4], "lookAt": [0.5, 1.8, -1.0], "fov": 44, "roll": 0, "ease": "inOutSine"},
+      {"t": 5.4, "pos": [-3.7, 1.2, -4.5], "lookAt": [0.4, 1.0, -3.2], "fov": 42, "roll": 0, "ease": "inOutSine"},
+      {"t": 7.5, "pos": [-4.3, 1.5, -4.0], "lookAt": [0.5, 1.2, -2.2], "fov": 46, "roll": 0, "ease": "outSine"}
+    ],
+    "orbit": null,
+    "shake": 0.03
+  },
+  "timeRemap": [
+    {"at": 0.0, "speed": 1.0},
+    {"at": 2.0, "speed": 0.5},
+    {"at": 3.0, "speed": 1.0},
+    {"at": 3.9, "speed": 0.3},
+    {"at": 5.4, "speed": 1.0}
+  ],
+  "stops": [1.6, 3.6, 4.25],
+  "focus": [
+    {"stop": 0, "entity": "actor", "offset": [0, 1.9, 0]},
+    {"stop": 1, "entity": "tag:mid", "offset": [0, 1.2, 0]},
+    {"stop": 2, "entity": "tag:mid", "offset": [0, 1.0, 0]}
+  ],
+  "grade": "dramatic",
+  "hud": false,
+  "notes": "Set: minecraft:old_growth_spruce_taiga clearing at blue hour; an orc camp at the anchor. Need >= 9x14 open podzol floor (x -4..4, z -12..4) with a clear 10-block lane north of the anchor (no trunks, boulders or berry bushes: berries slow the charge) and giant spruce trunks framing the lane at z -11. Prep builds a lit campfire SW of the orc, two log benches, two barrels and three hidden light blocks (lane, horde stop zone, orc fill). Orc faces north with a netherite axe and a cooked porkchop in the off hand. Hunger 255 in warm-up drops food to ~14 so the porkchop (+8) fills it to 20 -> war cry (Slowness 255 on everything within 10 blocks for 3 s). Horde: 3 vindicators (14 HP, 0 damage, dull axes) 10 blocks north; the tiny /damage in warm-up makes their charge start deterministically when NoAI is lifted at t=0; speed 0.26 (~3 b/s) puts them ~4 blocks away when they freeze. The step-in + hit on tag:mid triggers the x3 cleave (15 dmg) on all three. Director: keepRaceSkin=true."
+}

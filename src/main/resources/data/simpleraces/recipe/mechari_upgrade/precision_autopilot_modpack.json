@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "simulated" },
+    { "type": "neoforge:mod_loaded", "modid": "aeroworks" },
+    { "type": "neoforge:mod_loaded", "modid": "createaddition" },
+    { "type": "neoforge:mod_loaded", "modid": "alexscaves" }
+  ],
+  "type": "simpleraces:mechari_upgrade",
+  "ingredients": [
+    {
+      "ingredient": { "item": "simulated:gyroscopic_mechanism" },
+      "count": 2
+    },
+    {
+      "ingredient": { "item": "aeroworks:mechanical_servo" },
+      "count": 4
+    },
+    {
+      "ingredient": { "item": "createaddition:capacitor" },
+      "count": 8
+    },
+    {
+      "ingredient": { "item": "alexscaves:azure_neodymium_ingot" },
+      "count": 2
+    },
+    {
+      "ingredient": { "item": "create:precision_mechanism" },
+      "count": 4
+    }
+  ],
+  "sequence": [3, 0, 2, 1],
+  "upgrade_id": "precision_autopilot",
+  "result": {
+    "count": 1,
+    "id": "simpleraces:first_mechanism"
+  }
+}

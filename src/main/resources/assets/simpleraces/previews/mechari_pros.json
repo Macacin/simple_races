@@ -1,0 +1,14 @@
+{
+  "clip": "mechari_pros",
+  "version": 1,
+  "fps": 30,
+  "frames": 300,
+  "duration": 10.0,
+  "renditions": [{"file": "mechari_pros_720.srv", "width": 1280, "height": 720}, {"file": "mechari_pros_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [33, 121, 191],
+  "focus": [{"stop": 0, "u": 0.4989, "v": 0.4847, "r": 0.2822}, {"stop": 1, "u": 0.2396, "v": 0.3931, "r": 0.1221}, {"stop": 2, "u": 0.3081, "v": 0.3656, "r": 0.0711}],
+  "loop": {"start": 0, "end": 300},
+  "poster": 33,
+  "hud": false
+}

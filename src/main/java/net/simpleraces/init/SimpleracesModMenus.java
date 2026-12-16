@@ -29,6 +29,7 @@ public class SimpleracesModMenus {
 	public static final DeferredHolder<MenuType<?>, MenuType<ArachaSelectMenu>> ARACHNA_SELECT = REGISTRY.register("arachna_select", () -> IMenuTypeExtension.create(ArachaSelectMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<GargoyleSelectMenu>> GARGOYLE_SELECT = REGISTRY.register("gargoyle_select", () -> IMenuTypeExtension.create(GargoyleSelectMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<HumanSelectMenu>> HUMAN_SELECT = REGISTRY.register("human_select", () -> IMenuTypeExtension.create(HumanSelectMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<WarlockSelectMenu>> WARLOCK_SELECT = REGISTRY.register("warlock_select", () -> IMenuTypeExtension.create(WarlockSelectMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<ClassDescMenu>> CLASS_DESC = REGISTRY.register("class_desc", () -> IMenuTypeExtension.create(ClassDescMenu::new));
 }
 

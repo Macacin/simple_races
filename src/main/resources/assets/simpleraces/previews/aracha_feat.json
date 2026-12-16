@@ -1,0 +1,14 @@
+{
+  "clip": "aracha_feat",
+  "version": 1,
+  "fps": 30,
+  "frames": 219,
+  "duration": 7.3,
+  "renditions": [{"file": "aracha_feat_720.srv", "width": 1280, "height": 720}, {"file": "aracha_feat_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [65, 140, 203],
+  "focus": [{"stop": 0, "u": 0.4541, "v": 0.5184, "r": 0.2381}, {"stop": 1, "u": 0.7001, "v": 0.6053, "r": 0.4096}, {"stop": 2, "u": 0.7619, "v": 0.3921, "r": 0.4233}],
+  "loop": {"start": 0, "end": 219},
+  "poster": 65,
+  "hud": false
+}

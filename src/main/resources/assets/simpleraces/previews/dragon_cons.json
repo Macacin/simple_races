@@ -1,0 +1,14 @@
+{
+  "clip": "dragon_cons",
+  "version": 1,
+  "fps": 30,
+  "frames": 241,
+  "duration": 8.033,
+  "renditions": [{"file": "dragon_cons_720.srv", "width": 1280, "height": 720}, {"file": "dragon_cons_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [53, 169, 236],
+  "focus": [{"stop": 0, "u": 0.5011, "v": 0.6731, "r": 0.3831}, {"stop": 1, "u": 0.4994, "v": 0.5012, "r": 0.3828}, {"stop": 2, "u": 0.5, "v": 0.5005, "r": 0.2437}],
+  "loop": {"start": 0, "end": 241},
+  "poster": 53,
+  "hud": false
+}

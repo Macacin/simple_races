@@ -8,6 +8,7 @@ import net.simpleraces.compat.neoforge.network.NetworkRegistry;
 import net.simpleraces.compat.neoforge.network.simple.SimpleChannel;
 
 public class ModMessages {
+	private static final String PROTOCOL_VERSION = "7";
 	private static int id = 0;
 	public static SimpleChannel INSTANCE;
 
@@ -18,35 +19,33 @@ public class ModMessages {
 	public static void register(IEventBus modBus) {
 		INSTANCE = NetworkRegistry.newSimpleChannel(
 				ResourceLocation.fromNamespaceAndPath("simpleraces", "main"),
-				() -> "1.0",
-				s -> true,
-				s -> true
+				() -> PROTOCOL_VERSION,
+				PROTOCOL_VERSION::equals,
+				PROTOCOL_VERSION::equals
 		);
 
-		INSTANCE.registerMessage(nextId(), FairySelectButtonMessage.class, FairySelectButtonMessage::buffer, FairySelectButtonMessage::new, FairySelectButtonMessage::handler);
-		INSTANCE.registerMessage(nextId(), OrcSelectButtonMessage.class, OrcSelectButtonMessage::buffer, OrcSelectButtonMessage::new, OrcSelectButtonMessage::handler);
-		INSTANCE.registerMessage(nextId(), DwarfSelectButtonMessage.class, DwarfSelectButtonMessage::buffer, DwarfSelectButtonMessage::new, DwarfSelectButtonMessage::handler);
-		INSTANCE.registerMessage(nextId(), DragonSelectButtonMessage.class, DragonSelectButtonMessage::buffer, DragonSelectButtonMessage::new, DragonSelectButtonMessage::handler);
-		INSTANCE.registerMessage(nextId(), ElfSelectButtonMessage.class, ElfSelectButtonMessage::buffer, ElfSelectButtonMessage::new, ElfSelectButtonMessage::handler);
-		INSTANCE.registerMessage(nextId(), HalfdeadSelectButtonMessage.class, HalfdeadSelectButtonMessage::buffer, HalfdeadSelectButtonMessage::new, HalfdeadSelectButtonMessage::handler);
-		INSTANCE.registerMessage(nextId(), MerfolkSelectButtonMessage.class, MerfolkSelectButtonMessage::buffer, MerfolkSelectButtonMessage::new, MerfolkSelectButtonMessage::handler);
-		INSTANCE.registerMessage(nextId(), SerpentinSelectButtonMessage.class, SerpentinSelectButtonMessage::buffer, SerpentinSelectButtonMessage::new, SerpentinSelectButtonMessage::handler);
-		INSTANCE.registerMessage(nextId(), WerewolfSelectButtonMessage.class, WerewolfSelectButtonMessage::buffer, WerewolfSelectButtonMessage::new, WerewolfSelectButtonMessage::handler);
-		INSTANCE.registerMessage(nextId(), ClassDescButtonMessage.class, ClassDescButtonMessage::buffer, ClassDescButtonMessage::new, ClassDescButtonMessage::handler);
-		INSTANCE.registerMessage(nextId(), OpenSelectMessage.class, OpenSelectMessage::buffer, OpenSelectMessage::new, OpenSelectMessage::handler);
-		INSTANCE.registerMessage(nextId(), SyncHeatPacket.class, SyncHeatPacket::encode, SyncHeatPacket::decode, SyncHeatPacket::handle);
-		INSTANCE.registerMessage(nextId(), SyncWerewolfPacket.class, SyncWerewolfPacket::encode, buf -> new SyncWerewolfPacket(buf.readBoolean()), SyncWerewolfPacket::handle);
-		INSTANCE.registerMessage(nextId(), SimpleracesModVariables.PlayerVariablesSyncMessage.class, SimpleracesModVariables.PlayerVariablesSyncMessage::buffer,
+		INSTANCE.registerServerboundMessage(nextId(), OpenSelectMessage.class, OpenSelectMessage::buffer, OpenSelectMessage::new, OpenSelectMessage::handler);
+		INSTANCE.registerClientboundMessage(nextId(), SyncHeatPacket.class, SyncHeatPacket::encode, SyncHeatPacket::decode, SyncHeatPacket::handle);
+		INSTANCE.registerClientboundMessage(nextId(), SyncWerewolfPacket.class, SyncWerewolfPacket::encode, SyncWerewolfPacket::decode, SyncWerewolfPacket::handle);
+		INSTANCE.registerClientboundMessage(nextId(), SimpleracesModVariables.PlayerVariablesSyncMessage.class, SimpleracesModVariables.PlayerVariablesSyncMessage::buffer,
 				SimpleracesModVariables.PlayerVariablesSyncMessage::new, SimpleracesModVariables.PlayerVariablesSyncMessage::handler);
-		INSTANCE.registerMessage(nextId(), ArachaSelectButtonMessage.class, ArachaSelectButtonMessage::buffer, ArachaSelectButtonMessage::new, ArachaSelectButtonMessage::handler);
-		INSTANCE.registerMessage(nextId(), SyncFairyFlightPacket.class, SyncFairyFlightPacket::encode, SyncFairyFlightPacket::decode, SyncFairyFlightPacket::handle);
-		INSTANCE.registerMessage(nextId(), SyncAmbientEffectsPacket.class, SyncAmbientEffectsPacket::encode, SyncAmbientEffectsPacket::decode, SyncAmbientEffectsPacket::handle);
-		INSTANCE.registerMessage(nextId(), SyncGargoyleStancePacket.class, SyncGargoyleStancePacket::encode, SyncGargoyleStancePacket::decode, SyncGargoyleStancePacket::handle);
-		INSTANCE.registerMessage(nextId(), StartGargoyleGlidePacket.class, StartGargoyleGlidePacket::encode, StartGargoyleGlidePacket::decode, StartGargoyleGlidePacket::handle);
-		INSTANCE.registerMessage(nextId(), GargoyleSelectButtonMessage.class, GargoyleSelectButtonMessage::buffer, GargoyleSelectButtonMessage::new, GargoyleSelectButtonMessage::handler);
-		INSTANCE.registerMessage(nextId(), HumanSelectButtonMessage.class, HumanSelectButtonMessage::buffer, HumanSelectButtonMessage::new, HumanSelectButtonMessage::handler);
-		INSTANCE.registerMessage(nextId(), RandomRaceButtonMessage.class, RandomRaceButtonMessage::buffer, RandomRaceButtonMessage::new, RandomRaceButtonMessage::handler);
-		INSTANCE.registerMessage(nextId(), StopEatingPacket.class, StopEatingPacket::encode, StopEatingPacket::decode, StopEatingPacket::handle);
+		INSTANCE.registerClientboundMessage(nextId(), SyncFairyFlightPacket.class, SyncFairyFlightPacket::encode, SyncFairyFlightPacket::decode, SyncFairyFlightPacket::handle);
+		INSTANCE.registerClientboundMessage(nextId(), SyncAmbientEffectsPacket.class, SyncAmbientEffectsPacket::encode, SyncAmbientEffectsPacket::decode, SyncAmbientEffectsPacket::handle);
+		INSTANCE.registerClientboundMessage(nextId(), SyncGargoyleStancePacket.class, SyncGargoyleStancePacket::encode, SyncGargoyleStancePacket::decode, SyncGargoyleStancePacket::handle);
+		INSTANCE.registerServerboundMessage(nextId(), StartGargoyleGlidePacket.class, StartGargoyleGlidePacket::encode, StartGargoyleGlidePacket::decode, StartGargoyleGlidePacket::handle);
+		INSTANCE.registerClientboundMessage(nextId(), StopEatingPacket.class, StopEatingPacket::encode, StopEatingPacket::decode, StopEatingPacket::handle);
+		INSTANCE.registerClientboundMessage(nextId(), OpenRaceSelectionMessage.class, OpenRaceSelectionMessage::buffer, OpenRaceSelectionMessage::new, OpenRaceSelectionMessage::handler);
+		INSTANCE.registerServerboundMessage(nextId(), SelectRacePayload.class, SelectRacePayload::buffer, SelectRacePayload::new, SelectRacePayload::handler);
+		INSTANCE.registerServerboundMessage(nextId(), CloseRaceSelectionMessage.class, CloseRaceSelectionMessage::buffer, CloseRaceSelectionMessage::new, CloseRaceSelectionMessage::handler);
+		INSTANCE.registerClientboundMessage(nextId(), RaceSelectionResultMessage.class, RaceSelectionResultMessage::buffer, RaceSelectionResultMessage::new, RaceSelectionResultMessage::handler);
+		INSTANCE.registerClientboundMessage(nextId(), StoreRaceHandoffMessage.class, StoreRaceHandoffMessage::buffer, StoreRaceHandoffMessage::new, StoreRaceHandoffMessage::handler);
+		INSTANCE.registerClientboundMessage(nextId(), RequestRaceHandoffMessage.class, RequestRaceHandoffMessage::buffer, RequestRaceHandoffMessage::new, RequestRaceHandoffMessage::handler);
+		INSTANCE.registerServerboundMessage(nextId(), RaceHandoffClaimMessage.class, RaceHandoffClaimMessage::buffer, RaceHandoffClaimMessage::new, RaceHandoffClaimMessage::handler);
+		INSTANCE.registerClientboundMessage(nextId(), ClearRaceHandoffMessage.class, ClearRaceHandoffMessage::buffer, ClearRaceHandoffMessage::new, ClearRaceHandoffMessage::handler);
+		INSTANCE.registerServerboundMessage(nextId(), SetRaceSkinPreferenceMessage.class, SetRaceSkinPreferenceMessage::buffer, SetRaceSkinPreferenceMessage::new, SetRaceSkinPreferenceMessage::handler);
+		INSTANCE.registerClientboundMessage(nextId(), SyncSeleniteStatePacket.class, SyncSeleniteStatePacket::encode, SyncSeleniteStatePacket::decode, SyncSeleniteStatePacket::handle);
+		INSTANCE.registerServerboundMessage(nextId(), CyclopsAimPacket.class, CyclopsAimPacket::encode, CyclopsAimPacket::decode, CyclopsAimPacket::handle);
+		INSTANCE.registerClientboundMessage(nextId(), SyncCyclopsFocusPacket.class, SyncCyclopsFocusPacket::encode, SyncCyclopsFocusPacket::decode, SyncCyclopsFocusPacket::handle);
 		INSTANCE.register(modBus);
 	}
 

@@ -2,10 +2,18 @@
   "required": true,
   "minVersion": "0.8",
   "package": "net.simpleraces.mixin",
-  "refmap": "mixins.simpleraces.refmap.json",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "PlayerMixin"
+    "FoodDataMixin",
+    "PlayerMixin",
+    "ServerPlayerMixin",
+    "IronsSpellHarvestMixin"
+  ],
+  "client": [
+    "client.IronsClientManaMixin",
+    "client.IronsClientCooldownMixin",
+    "client.AbstractClientPlayerSkinMixin",
+    "client.PlayerRendererScaleMixin"
   ],
   "injectors": {
     "defaultRequire": 1

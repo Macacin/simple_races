@@ -1,0 +1,14 @@
+{
+  "clip": "gargoyle_cons",
+  "version": 1,
+  "fps": 30,
+  "frames": 96,
+  "duration": 3.2,
+  "renditions": [{"file": "gargoyle_cons_720.srv", "width": 1280, "height": 720}, {"file": "gargoyle_cons_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [12, 48, 78],
+  "focus": [],
+  "loop": {"start": 0, "end": 96},
+  "poster": 12,
+  "hud": false
+}

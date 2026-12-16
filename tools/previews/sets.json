@@ -1,0 +1,256 @@
+{
+  "_doc": "Location recipe per clip for film.py/scout.py: biome or structure to /locate, scout mode (land|water|cave), extra scout options, anchorY (water mode: floor|surface). manual=true means: scout by hand (special geometry).",
+  "dragon_cons": {
+    "biome": "minecraft:frozen_river",
+    "mode": "land",
+    "allowWet": 0.4
+  },
+  "dragon_feat": {
+    "biome": "minecraft:eroded_badlands",
+    "mode": "land"
+  },
+  "dragon_pros": {
+    "biome": "minecraft:savanna_plateau",
+    "mode": "land"
+  },
+  "dwarf_cons": {
+    "biome": "minecraft:windswept_hills",
+    "mode": "land"
+  },
+  "dwarf_feat": {
+    "biome": "minecraft:dripstone_caves",
+    "mode": "cave",
+    "headroom": 5,
+    "note": "anchor set by hand: solid rock at Y=0 (prep carves the whole set)"
+  },
+  "dwarf_pros": {
+    "biome": "minecraft:deep_dark",
+    "mode": "cave",
+    "note": "geode placed by hand (/place feature at 14800,-38,2760), anchor = tunnel into its hollow"
+  },
+  "gargoyle_cons": {
+    "biome": "minecraft:dripstone_caves",
+    "mode": "cave",
+    "headroom": 5,
+    "from": [
+      14200,
+      0,
+      3300
+    ],
+    "radius": 56,
+    "note": "Searched from 700 blocks away: from the player's spot it found only the dwarf_feat cave (14675,0,2657), closer than film.py's 24-block separation."
+  },
+  "gargoyle_feat": {
+    "biome": "minecraft:stony_peaks",
+    "mode": "land"
+  },
+  "gargoyle_pros": {
+    "biome": "minecraft:plains",
+    "mode": "land",
+    "note": "built cliff on flat plains (prep); anchor 8 above the scouted floor [13952,64,3516]"
+  },
+  "halfdead_cons": {
+    "biome": "minecraft:old_growth_spruce_taiga",
+    "mode": "land"
+  },
+  "halfdead_feat": {
+    "biome": "minecraft:swamp",
+    "mode": "land",
+    "allowWet": 0.2
+  },
+  "halfdead_pros": {
+    "biome": "minecraft:snowy_slopes",
+    "mode": "land"
+  },
+  "human_cons": {
+    "biome": "minecraft:dark_forest",
+    "mode": "land"
+  },
+  "human_feat": {
+    "biome": "minecraft:meadow",
+    "mode": "land"
+  },
+  "human_pros": {
+    "biome": "minecraft:plains",
+    "mode": "land",
+    "skip": 1,
+    "radius": 64,
+    "allowWet": 0.03,
+    "note": "The first plains hit (11922,65,6850) gave 0 flat dry candidates for the 60-block run."
+  },
+  "merfolk_cons": {
+    "biome": "minecraft:beach",
+    "mode": "land",
+    "allowWet": 0.6
+  },
+  "merfolk_feat": {
+    "biome": "minecraft:warm_ocean",
+    "mode": "water",
+    "depth": [
+      8,
+      12
+    ],
+    "anchorY": "surface"
+  },
+  "merfolk_pros": {
+    "structure": "minecraft:ocean_ruin_warm",
+    "mode": "water",
+    "depth": [
+      5,
+      18
+    ],
+    "radius": 48
+  },
+  "orc_cons": {
+    "biome": "minecraft:dark_forest",
+    "mode": "land"
+  },
+  "orc_feat": {
+    "biome": "minecraft:eroded_badlands",
+    "mode": "land"
+  },
+  "orc_pros": {
+    "biome": "minecraft:old_growth_spruce_taiga",
+    "mode": "land"
+  },
+  "serpentin_cons": {
+    "biome": "minecraft:plains",
+    "mode": "land",
+    "note": "pillager_outpost structure search returns nothing in this world (structure mods?); open plains instead",
+    "skip": 1,
+    "radius": 64
+  },
+  "serpentin_feat": {
+    "biome": "minecraft:swamp",
+    "mode": "land",
+    "allowWet": 0.2
+  },
+  "serpentin_pros": {
+    "biome": "minecraft:dark_forest",
+    "mode": "land",
+    "radius": 60,
+    "note": "take 1: dark-oak trunks hid the actor at the start and the end; re-scouted with camera->actor sight lines"
+  },
+  "warlock_cons": {
+    "biome": "minecraft:dark_forest",
+    "mode": "land"
+  },
+  "warlock_feat": {
+    "biome": "minecraft:badlands",
+    "mode": "land"
+  },
+  "warlock_pros": {
+    "biome": "minecraft:soul_sand_valley",
+    "mode": "cave",
+    "headroom": 6,
+    "from": [
+      11346,
+      40,
+      7506
+    ],
+    "note": "from y=40: the 3D biome search samples y outward from 'from' in 64-block steps, and from the player's overworld height it returned y=2 (the bedrock floor, no caves)."
+  },
+  "werewolf_cons": {
+    "biome": "minecraft:sunflower_plains",
+    "mode": "land"
+  },
+  "werewolf_feat": {
+    "biome": "minecraft:snowy_taiga",
+    "mode": "land"
+  },
+  "werewolf_pros": {
+    "biome": "minecraft:meadow",
+    "mode": "land"
+  },
+  "elf_cons": {
+    "biome": "minecraft:plains",
+    "mode": "land",
+    "skip": 1,
+    "radius": 60
+  },
+  "elf_feat": {
+    "biome": "minecraft:birch_forest",
+    "mode": "land",
+    "skip": 1
+  },
+  "elf_pros": {
+    "biome": "minecraft:meadow",
+    "mode": "land"
+  },
+  "fairy_cons": {
+    "biome": "minecraft:plains",
+    "mode": "land"
+  },
+  "fairy_feat": {
+    "biome": "minecraft:flower_forest",
+    "mode": "land"
+  },
+  "fairy_pros": {
+    "biome": "minecraft:sunflower_plains",
+    "mode": "land",
+    "radius": 60
+  },
+  "aracha_cons": {
+    "biome": "minecraft:nether_wastes",
+    "mode": "cave",
+    "headroom": 6,
+    "from": [
+      11346,
+      40,
+      7506
+    ],
+    "note": "from y=40: the 3D biome search samples y outward from 'from' in 64-block steps, and from the player's overworld height it returned y=2 (the bedrock floor, no caves)."
+  },
+  "aracha_feat": {
+    "biome": "minecraft:savanna",
+    "mode": "land"
+  },
+  "aracha_pros": {
+    "biome": "minecraft:badlands",
+    "mode": "land",
+    "note": "the climbable mesa face is built in prep (banded terracotta block x 2..10, y 0..7)"
+  },
+  "selenite_cons": {
+    "biome": "minecraft:snowy_taiga",
+    "mode": "land",
+    "radius": 60
+  },
+  "selenite_feat": {
+    "biome": "minecraft:ice_spikes",
+    "mode": "land"
+  },
+  "selenite_pros": {
+    "biome": "minecraft:snowy_plains",
+    "mode": "land"
+  },
+  "cyclops_cons": {
+    "biome": "minecraft:sparse_jungle",
+    "mode": "land",
+    "radius": 60
+  },
+  "cyclops_feat": {
+    "biome": "minecraft:desert",
+    "mode": "land",
+    "skip": 1,
+    "radius": 60,
+    "note": "Beach gave 0 candidates: the 33-block dry sand lane does not fit a beach strip (70% in-biome, <=15% wet). Desert golden hour instead; prep clears cacti and dead bushes on the lane."
+  },
+  "cyclops_pros": {
+    "biome": "minecraft:savanna_plateau",
+    "mode": "land",
+    "note": "windswept_savanna is rarely flat enough for an 22-block lane"
+  },
+  "mechari_cons": {
+    "biome": "minecraft:windswept_forest",
+    "mode": "land",
+    "radius": 60
+  },
+  "mechari_feat": {
+    "biome": "minecraft:desert",
+    "mode": "land"
+  },
+  "mechari_pros": {
+    "biome": "minecraft:taiga",
+    "mode": "land"
+  }
+}

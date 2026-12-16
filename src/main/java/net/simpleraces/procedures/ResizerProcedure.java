@@ -1,10 +1,9 @@
 package net.simpleraces.procedures;
 
 import net.minecraft.world.entity.player.Player;
-import net.simpleraces.client.SyncVars;
+import net.simpleraces.compat.PehkuiCompat;
+import net.simpleraces.effect.ModEffects;
 import net.simpleraces.entity.WerewolfState;
-import virtuoel.pehkui.api.ScaleTypes;
-import virtuoel.pehkui.api.ScaleOperations;
 
 import net.simpleraces.network.SimpleracesModVariables;
 import net.simpleraces.configuration.SimpleRPGRacesConfiguration;
@@ -32,28 +31,34 @@ public class ResizerProcedure {
 	private static void execute(@Nullable Event event, Entity entity) {
 		if (entity == null)
 			return;
-		if (SimpleracesModVariables.getPlayerVariables(entity).orc && SimpleRPGRacesConfiguration.ORC_RESIZE.get()) {
-			ScaleTypes.HEIGHT.getScaleData(entity).setTargetScale((float) ScaleOperations.SET.applyAsDouble(ScaleTypes.HEIGHT.getScaleData(entity).getTargetScale(), 1.2));
-			ScaleTypes.WIDTH.getScaleData(entity).setTargetScale((float) ScaleOperations.SET.applyAsDouble(ScaleTypes.WIDTH.getScaleData(entity).getTargetScale(), 1.1));
-		} else if (SimpleracesModVariables.getPlayerVariables(entity).elf && SimpleRPGRacesConfiguration.ELF_RESIZE.get()) {
-			ScaleTypes.WIDTH.getScaleData(entity).setTargetScale((float) ScaleOperations.SET.applyAsDouble(ScaleTypes.WIDTH.getScaleData(entity).getTargetScale(), 0.9));
-		} else if (SimpleracesModVariables.getPlayerVariables(entity).dwarf && SimpleRPGRacesConfiguration.DWARF_RESIZE.get()) {
-			ScaleTypes.HEIGHT.getScaleData(entity).setTargetScale((float) ScaleOperations.SET.applyAsDouble(ScaleTypes.HEIGHT.getScaleData(entity).getTargetScale(), 0.8));
-			ScaleTypes.WIDTH.getScaleData(entity).setTargetScale((float) ScaleOperations.SET.applyAsDouble(ScaleTypes.WIDTH.getScaleData(entity).getTargetScale(), 0.8));
-		} else if (SimpleracesModVariables.getPlayerVariables(entity).fairy){
-			ScaleTypes.HEIGHT.getScaleData(entity).setTargetScale((float) ScaleOperations.SET.applyAsDouble(ScaleTypes.HEIGHT.getScaleData(entity).getTargetScale(), 0.5));
-			ScaleTypes.WIDTH.getScaleData(entity).setTargetScale((float) ScaleOperations.SET.applyAsDouble(ScaleTypes.WIDTH.getScaleData(entity).getTargetScale(), 0.5));
-		} else if (SimpleracesModVariables.getPlayerVariables(entity).aracha){
-			ScaleTypes.HEIGHT.getScaleData(entity).setTargetScale((float) ScaleOperations.SET.applyAsDouble(ScaleTypes.HEIGHT.getScaleData(entity).getTargetScale(), 0.75));
-			ScaleTypes.WIDTH.getScaleData(entity).setTargetScale((float) ScaleOperations.SET.applyAsDouble(ScaleTypes.WIDTH.getScaleData(entity).getTargetScale(), 0.75));
-		} else if (SimpleracesModVariables.getPlayerVariables(entity).werewolf){
+		SimpleracesModVariables.PlayerVariables vars = SimpleracesModVariables.getPlayerVariables(entity);
+		if (vars.orc && SimpleRPGRacesConfiguration.ORC_RESIZE.get()) {
+			PehkuiCompat.setScales(entity, 1.2F, 1.1F);
+		} else if (vars.elf && SimpleRPGRacesConfiguration.ELF_RESIZE.get()) {
+			PehkuiCompat.setScales(entity, 1.0F, 0.9F);
+		} else if (vars.dwarf && SimpleRPGRacesConfiguration.DWARF_RESIZE.get()) {
+			PehkuiCompat.setScales(entity, 0.8F, 0.8F);
+		} else if (vars.mechari && SimpleRPGRacesConfiguration.MECHARI_RESIZE.get()) {
+			PehkuiCompat.setScales(entity, 0.85F, 0.85F);
+		} else if (vars.selenite && SimpleRPGRacesConfiguration.SELENITE_RESIZE.get()) {
+			PehkuiCompat.setScales(entity, 0.90F, 0.90F);
+		} else if (vars.cyclops && SimpleRPGRacesConfiguration.CYCLOPS_RESIZE.get()) {
+			// 1.80 * 1.10 = 1.98 blocks tall: visibly giant while still passing standard 2-block doorways.
+			PehkuiCompat.setScales(entity, 1.10F, 1.12F);
+		} else if (vars.fairy){
+			PehkuiCompat.setScales(entity, 0.5F, 0.5F);
+		} else if (vars.aracha){
+			PehkuiCompat.setScales(entity, 0.75F, 0.75F);
+		} else if (vars.werewolf){
 			if(isWerewolfBeastForm(entity)){
-				ScaleTypes.HEIGHT.getScaleData(entity).setTargetScale((float) ScaleOperations.SET.applyAsDouble(ScaleTypes.HEIGHT.getScaleData(entity).getTargetScale(), 1.25));
-				ScaleTypes.WIDTH.getScaleData(entity).setTargetScale((float) ScaleOperations.SET.applyAsDouble(ScaleTypes.WIDTH.getScaleData(entity).getTargetScale(), 1.2));
+				PehkuiCompat.setScales(entity, 1.25F, 1.2F);
 			} else {
-				ScaleTypes.HEIGHT.getScaleData(entity).setTargetScale((float) ScaleOperations.SET.applyAsDouble(ScaleTypes.HEIGHT.getScaleData(entity).getTargetScale(), 1.0));
-				ScaleTypes.WIDTH.getScaleData(entity).setTargetScale((float) ScaleOperations.SET.applyAsDouble(ScaleTypes.WIDTH.getScaleData(entity).getTargetScale(), 1.0));
+				PehkuiCompat.setScales(entity, 1.0F, 1.0F);
 			}
+		} else {
+			// Restore a scale left by an earlier race/configuration. PehkuiCompat
+			// remembers the last values we supplied, so this is not written every tick.
+			PehkuiCompat.setScales(entity, 1.0F, 1.0F);
 		}
 	}
 
@@ -63,7 +68,7 @@ public class ResizerProcedure {
 		}
 
 		if (entity.level().isClientSide()) {
-			return SyncVars.werewolf;
+			return player.hasEffect(ModEffects.BEAST_FORM);
 		}
 
 		return WerewolfState.isBeast(player);

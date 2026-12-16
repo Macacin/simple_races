@@ -74,6 +74,12 @@ public abstract class RaceSelectScreen<T extends AbstractRaceSelectMenu> extends
 	}
 
 	private Rect2i tooltipConfirm, tooltipNext, tooltipPrevious, tooltipHelp, tooltipDifficulty;
+
+	@Override
+	public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		this.renderTransparentBackground(guiGraphics);
+	}
+
 	@Override
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		if (!loggedFirstRender) {
@@ -88,7 +94,6 @@ public abstract class RaceSelectScreen<T extends AbstractRaceSelectMenu> extends
 		this.lastMouseX = mouseX;
 		this.lastMouseY = mouseY;
 
-		this.renderBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		super.render(guiGraphics, mouseX, mouseY, partialTicks);
 
 		int modelYOffset = getEntityRenderYOffset();
@@ -159,6 +164,7 @@ public abstract class RaceSelectScreen<T extends AbstractRaceSelectMenu> extends
 		guiGraphics.blit(texture, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
 
 		guiGraphics.blit(texture, this.leftPos + -89, this.topPos + -84, 0, 0, 256, 256, 256, 256);
+		RaceUi.cardFrame(guiGraphics, this.leftPos - 89, this.topPos - 84);
 
 		RenderSystem.disableBlend();
 	}
@@ -342,6 +348,7 @@ public abstract class RaceSelectScreen<T extends AbstractRaceSelectMenu> extends
 			case "arachna" -> new ArachaSelectButtonMessage(id, x, y, z);
 			case "gargoyle" -> new GargoyleSelectButtonMessage(id, x, y, z);
 			case "human" -> new HumanSelectButtonMessage(id, x, y, z);
+			case "warlock" -> new WarlockSelectButtonMessage(id, x, y, z);
 			default -> null;
 		};
 	}

@@ -1,0 +1,268 @@
+{
+  "clip": "warlock_feat",
+  "fps": 30,
+  "duration": 8.6,
+  "tickRate": 5,
+  "anchor": [
+    0,
+    64,
+    0
+  ],
+  "dimension": "minecraft:overworld",
+  "time": 12700,
+  "weather": "clear",
+  "race": "warlock",
+  "gamemode": "survival",
+  "actor": {
+    "pos": [
+      0,
+      0,
+      0
+    ],
+    "yaw": 180,
+    "pitch": 12,
+    "mainhand": "irons_spellbooks:blood_staff",
+    "offhand": null,
+    "armor": {
+      "head": null,
+      "chest": null,
+      "legs": null,
+      "feet": null
+    },
+    "health": 16
+  },
+  "prep": [
+    "/gamerule doMobLoot false",
+    "/tag @s add sr_actor",
+    "/fill @(-7,0,-6) @(9,4,6) minecraft:air replace minecraft:fire",
+    "/fill @(-7,0,-6) @(9,4,6) minecraft:air replace minecraft:dead_bush",
+    "/fill @(-7,0,-6) @(9,4,6) minecraft:air replace minecraft:cactus",
+    "/fill @(-7,-2,-6) @(9,-1,6) minecraft:red_sand keep",
+    "/kill @e[type=iceandfire:fire_dragon,distance=..300]",
+    "/effect give @s minecraft:resistance infinite 3 true",
+    "/effect give @s minecraft:fire_resistance infinite 0 true",
+    "/learnSpell learn irons_spellbooks:eldritch_blast",
+    "/summon minecraft:marker ~ ~ ~6 {Tags:['sr_m5']}",
+    "/summon minecraft:marker ~ ~ ~6 {Tags:['sr_m5']}",
+    "/summon minecraft:marker ~ ~ ~6 {Tags:['sr_m5']}",
+    "/summon minecraft:marker ~ ~ ~6 {Tags:['sr_m5']}",
+    "/summon minecraft:marker ~ ~ ~6 {Tags:['sr_m5']}",
+    "/summon minecraft:marker ~4 ~ ~4 {Tags:['sr_m7']}",
+    "/summon minecraft:marker ~-4 ~ ~4 {Tags:['sr_m7']}",
+    "/summon minecraft:marker ~4 ~ ~6 {Tags:['sr_m7']}",
+    "/summon minecraft:marker ~-4 ~ ~6 {Tags:['sr_m7']}",
+    "/summon minecraft:marker ~2 ~ ~5 {Tags:['sr_m7']}",
+    "/summon minecraft:marker ~-2 ~ ~5 {Tags:['sr_m7']}",
+    "/summon minecraft:marker ~ ~ ~6 {Tags:['sr_m7']}",
+    "/execute as @e[type=minecraft:marker,tag=sr_m5] as @e[type=minecraft:marker,tag=sr_m7] at @s run summon minecraft:silverfish ~ ~ ~ {NoAI:1b,Silent:1b,Tags:['sr_fodder']}",
+    "/execute as @e[tag=sr_fodder] run damage @s 50 minecraft:player_attack by @a[tag=sr_actor,limit=1]",
+    "/kill @e[type=minecraft:marker,tag=sr_m5]",
+    "/kill @e[type=minecraft:marker,tag=sr_m7]",
+    "/kill @e[type=minecraft:experience_orb]",
+    "/summon minecraft:zombie ~ ~ ~-3 {Tags:['last'],Health:1.0f,PersistenceRequired:1b,attributes:[{id:'minecraft:generic.movement_speed',base:0.0d}]}",
+    "/summon minecraft:zombie ~6 ~ ~-2 {Tags:['pack','primary'],PersistenceRequired:1b,attributes:[{id:'minecraft:generic.movement_speed',base:0.0d}]}",
+    "/summon minecraft:zombie ~7 ~ ~-2 {Tags:['pack'],PersistenceRequired:1b,attributes:[{id:'minecraft:generic.movement_speed',base:0.0d}]}",
+    "/summon minecraft:zombie ~6 ~ ~-3 {Tags:['pack'],PersistenceRequired:1b,attributes:[{id:'minecraft:generic.movement_speed',base:0.0d}]}",
+    "/summon minecraft:zombie ~7 ~ ~-3 {Tags:['pack'],PersistenceRequired:1b,attributes:[{id:'minecraft:generic.movement_speed',base:0.0d}]}"
+  ],
+  "warmup": 1.5,
+  "actions": [
+    {
+      "t": 0.9,
+      "type": "cmd",
+      "cmd": "/cast @s irons_spellbooks:blood_slash 1"
+    },
+    {
+      "t": 1.8,
+      "type": "look",
+      "lookAt": "tag:primary",
+      "dur": 0.7,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 2.7,
+      "type": "cmd",
+      "cmd": "/cast @s irons_spellbooks:eldritch_blast 1"
+    }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "keys": [
+      {
+        "t": 0.0,
+        "pos": [
+          -3.8,
+          1.3,
+          -1.0
+        ],
+        "lookAt": [
+          0,
+          1.1,
+          -1.3
+        ],
+        "fov": 46,
+        "roll": 0
+      },
+      {
+        "t": 1.2,
+        "pos": [
+          -3.4,
+          1.2,
+          -0.6
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          1.1,
+          0
+        ],
+        "fov": 42,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 2.3,
+        "pos": [
+          -3.1,
+          1.5,
+          0.1
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          1.2,
+          0
+        ],
+        "fov": 42,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3.4,
+        "pos": [
+          -3.2,
+          1.9,
+          0.15
+        ],
+        "lookAt": [
+          6.5,
+          1.0,
+          -2.5
+        ],
+        "fov": 40,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 4.8,
+        "pos": [
+          -1.2,
+          2.3,
+          3.2
+        ],
+        "lookAt": [
+          3.4,
+          1.1,
+          -1.4
+        ],
+        "fov": 48,
+        "roll": 0,
+        "ease": "linear"
+      },
+      {
+        "t": 6.4,
+        "pos": [
+          2.0,
+          2.4,
+          3.6
+        ],
+        "lookAt": [
+          4.6,
+          0.8,
+          -1.8
+        ],
+        "fov": 46,
+        "roll": 0,
+        "ease": "linear"
+      },
+      {
+        "t": 8.6,
+        "pos": [
+          2.2,
+          1.8,
+          2.6
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          1.2,
+          0
+        ],
+        "fov": 42,
+        "roll": 0,
+        "ease": "outSine"
+      }
+    ],
+    "orbit": null,
+    "shake": 0.0
+  },
+  "timeRemap": [
+    {
+      "at": 0.0,
+      "speed": 1.0
+    },
+    {
+      "at": 0.8,
+      "speed": 0.4
+    },
+    {
+      "at": 2.3,
+      "speed": 1.0
+    },
+    {
+      "at": 3.4,
+      "speed": 0.3
+    },
+    {
+      "at": 6.4,
+      "speed": 0.6
+    }
+  ],
+  "stops": [
+    1.8,
+    4.2,
+    6.2
+  ],
+  "focus": [
+    {
+      "stop": 0,
+      "entity": "actor",
+      "offset": [
+        0,
+        1.0,
+        0
+      ]
+    },
+    {
+      "stop": 1,
+      "entity": "tag:primary",
+      "offset": [
+        0,
+        1.0,
+        0
+      ]
+    },
+    {
+      "stop": 2,
+      "pos": [
+        6.5,
+        0.4,
+        -2.5
+      ]
+    }
+  ],
+  "grade": "warm",
+  "hud": false,
+  "notes": "SET: badlands or eroded_badlands (/locate biome minecraft:badlands), a flat red-sand / terracotta floor ~12 x 10 blocks with mesas behind the pack; time 12700 = sun just below the horizon, sky still orange, zombies do not burn (isDay ends ~12560); clear. The black-and-red warlock skin needs the bright sky behind or beside it: keep the camera low. PREP: 35 player-credited kills (5 x 7 silverfish, 5 per marker spot so entity cramming never triggers) leave 5 souls + 5/6 progress (WarlockRaceMechanics.java:127-152); verify the soul bar once in a --preview run. CAST: zombie 'last' 3 blocks north (1 HP, rooted); pack of four full-health rooted zombies in a 2x2 at (6..7, -2..-3), 'primary' is the nearest. Pack bearing is ~69 deg off the slash line so the blood slash (crescent up to r 3, aimed 12 deg down, hits the ground ~7.5 blocks out) cannot touch it. BEATS: blood slash kills 'last' = 36th kill = 6th soul -> 35 soul-fire flames burst around the warlock (lines 143-148; the HUD runes and 'ready' text stay hidden). The warlock turns and fires Eldritch Blast (ISS raycast, single target) -> empowered x1.4996 (~22.7 dmg) on 'primary' and the same damage echoed on every entity within 2 blocks (lines 216-249) -> all four flash on the same tick and fall; a normal cast at 6 souls (~18.9) would not one-shot them. /cast runs as CastSource.COMMAND (no mana/cooldown of its own) but still posts SpellOnCastEvent, so the Harvest consumes the souls normally; eldritch spells must be learned first (prep). Take 1 failed: the actor died before recording and the anchor was left as a burnt crater with fire blocks (a fire-breathing mob from the modpack, most likely an Ice and Fire fire dragon). Prep now repairs the floor, clears fire, kills fire dragons within 300 blocks and gives hidden Resistance IV + Fire Resistance; clearRadius 96.",
+  "clearRadius": 96
+}

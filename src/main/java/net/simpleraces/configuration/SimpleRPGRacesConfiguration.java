@@ -2,6 +2,8 @@ package net.simpleraces.configuration;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
+import java.util.List;
+
 
 public class SimpleRPGRacesConfiguration {
 	public static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
@@ -10,6 +12,8 @@ public class SimpleRPGRacesConfiguration {
 	public static final ModConfigSpec.ConfigValue<Boolean> JOIN_MESSAGE;
 	public static final ModConfigSpec.ConfigValue<Boolean> DESELECT;
 	public static final ModConfigSpec.ConfigValue<String> JOIN_MESSAGE_TEXT;
+	public static final ModConfigSpec.ConfigValue<List<? extends String>> ENABLED_RACES;
+	public static final ModConfigSpec.IntValue RACE_LIST_VERSION;
 	public static final ModConfigSpec.ConfigValue<Double> ELF_MAX_HEALTH;
 	public static final ModConfigSpec.ConfigValue<Boolean> ELF_BOW_SIGHT;
 	public static final ModConfigSpec.ConfigValue<Double> ELF_BOW_BONUS_DAMAGE;
@@ -48,6 +52,24 @@ public class SimpleRPGRacesConfiguration {
 	public static final ModConfigSpec.ConfigValue<Boolean> DWARF_RESIZE;
 	public static final ModConfigSpec.ConfigValue<Boolean> ELF_RESIZE;
 	public static final ModConfigSpec.ConfigValue<Boolean> ORC_RESIZE;
+	public static final ModConfigSpec.ConfigValue<Boolean> MECHARI_RESIZE;
+	public static final ModConfigSpec.ConfigValue<Boolean> SELENITE_RESIZE;
+	public static final ModConfigSpec.ConfigValue<Boolean> CYCLOPS_RESIZE;
+	public static final ModConfigSpec.ConfigValue<Double> SELENITE_MAX_HEALTH;
+	public static final ModConfigSpec.ConfigValue<Double> SELENITE_MANA_BONUS;
+	public static final ModConfigSpec.ConfigValue<Integer> SELENITE_STAR_INTERVAL_SECONDS;
+	public static final ModConfigSpec.ConfigValue<Integer> SELENITE_MAX_STARS;
+	public static final ModConfigSpec.ConfigValue<Double> SELENITE_STAR_RADIUS;
+	public static final ModConfigSpec.ConfigValue<Integer> SELENITE_CARRY_CAPACITY;
+	public static final ModConfigSpec.ConfigValue<Double> CYCLOPS_MAX_HEALTH;
+	public static final ModConfigSpec.ConfigValue<Double> CYCLOPS_FOCUS_SECONDS;
+	public static final ModConfigSpec.ConfigValue<Double> CYCLOPS_FOCUS_DAMAGE_MULTIPLIER;
+	public static final ModConfigSpec.ConfigValue<Double> CYCLOPS_FOCUS_VELOCITY_MULTIPLIER;
+	public static final ModConfigSpec.ConfigValue<Double> CYCLOPS_FLANK_DAMAGE_MULTIPLIER;
+	public static final ModConfigSpec.ConfigValue<Double> CYCLOPS_MAGIC_PENALTY;
+	public static final ModConfigSpec.ConfigValue<Double> CYCLOPS_SWIM_SPEED_PENALTY;
+	public static final ModConfigSpec.ConfigValue<Double> CYCLOPS_BLINDNESS_MULTIPLIER;
+	public static final ModConfigSpec.ConfigValue<Integer> CYCLOPS_CARRY_CAPACITY;
 	public static final ModConfigSpec.ConfigValue<Double> ARACHA_MAX_HEALTH;
 	public static final ModConfigSpec.ConfigValue<Double> HALFDEAD_MAX_HEALTH;
 	public static final ModConfigSpec.ConfigValue<Double> WEREWOLF_BEAST_DAMAGE_BONUS;
@@ -87,6 +109,7 @@ public class SimpleRPGRacesConfiguration {
 
 	public static final ModConfigSpec.ConfigValue<Double> HALFDEAD_HEAL_MULTIPLIER;
 	public static final ModConfigSpec.ConfigValue<Double> HALFDEAD_AURA_DAMAGE;
+	private static final ModConfigSpec.ConfigValue<Double> HALFDEAD_AURA_DAMAGE_LEGACY;
 	public static final ModConfigSpec.ConfigValue<Integer> HALFDEAD_DEATH_MARK_DURATION;
 	public static final ModConfigSpec.ConfigValue<Double> HALFDEAD_DAMAGE_BONUS_VS_UNDEAD;
 	public static final ModConfigSpec.ConfigValue<Double> HALFDEAD_DAMAGE_REDUCTION_FROM_MARK;
@@ -108,20 +131,40 @@ public class SimpleRPGRacesConfiguration {
 	public static final ModConfigSpec.ConfigValue<Integer> HALFDEAD_CARRY_CAPACITY;
 
 
+	public static double getHalfdeadAuraDamage() {
+		double configured = HALFDEAD_AURA_DAMAGE.get();
+		double legacy = HALFDEAD_AURA_DAMAGE_LEGACY.get();
+		// Existing configs only contain the old, incorrectly named key. Prefer a
+		// non-default value from the new key, otherwise preserve the old setting.
+		return Double.compare(configured, 2.0D) != 0 ? configured : legacy;
+	}
+
 	static {
 		BUILDER.push("Class Select");
 		FORCE_PICK = BUILDER.comment("Force player to pick a class after joining").define("force_pick", true);
 		JOIN_MESSAGE = BUILDER.comment("Message players who haven't selected a class").define("join_message", true);
 		DESELECT = BUILDER.comment("Ability to deselect classes (survival) via /classreset").define("deselect", false);
 		JOIN_MESSAGE_TEXT = BUILDER.comment("Enter Join Message Text").define("join_message_text", "Click the Assigned Key [M] To Open the RPG Race Selection Menu");
+		ENABLED_RACES = BUILDER.comment("Race ids that may be selected. Remove an id to disable that race.")
+				.defineList("enabled_races", List.of("dwarf", "elf", "orc", "merfolk", "dragon", "fairy",
+						"halfdead", "serpentin", "werewolf", "aracha", "gargoyle", "human", "warlock", "mechari",
+						"selenite", "cyclops"),
+						value -> value instanceof String race && switch (race) {
+							case "dwarf", "elf", "orc", "merfolk", "dragon", "fairy", "halfdead", "serpentin",
+									"werewolf", "aracha", "gargoyle", "human", "warlock", "mechari",
+									"selenite", "cyclops" -> true;
+							default -> false;
+						});
+		RACE_LIST_VERSION = BUILDER.comment("Internal migration version for the default race list. Do not edit.")
+				.defineInRange("race_list_version", 0, 0, Integer.MAX_VALUE);
 		BUILDER.pop();
 		BUILDER.push("Elf Class Attributes");
 		ELF_MAX_HEALTH = BUILDER.comment("Set elf max health").define("elf_max_health", 16.0);
 		ELF_BOW_SIGHT = BUILDER.comment("Add glowing effect when drawing bow").define("elf_bow_sight", true);
-		ELF_BOW_BONUS_DAMAGE = BUILDER.comment("Bonus percent of damage elves deal with bows").defineInRange("elf_bow_multiplyer", 0.35, -1.0, 2.0);
+		ELF_BOW_BONUS_DAMAGE = BUILDER.comment("Additive bow damage bonus for elves (0.35 = 35% more damage)").defineInRange("elf_bow_multiplyer", 0.35, -1.0, 2.0);
 		ELF_MEAT_RESTRICT = BUILDER.comment("Whether or not elves can eat meat without being poisoned").define("elf_meat_restrict", true);
 		ELF_FOREST_SPEED_BUFF = BUILDER.comment("Addition to elves speed in forests in percentage").define("elf_speed_buff", 0.2);
-		ELF_MAX_FOREST_SPIRITS = BUILDER.comment("Maximum number of forest spirits for elves").defineInRange("elf_max_forest_spirits", 3, 1, 10);
+		ELF_MAX_FOREST_SPIRITS = BUILDER.comment("Maximum number of forest spirits for elves (the HUD supports up to 3)").defineInRange("elf_max_forest_spirits", 3, 1, 3);
 		ELF_DODGE_CHANCE_PER_SPIRIT = BUILDER.comment("Dodge chance per spirit (e.g., 0.15 for 15%)").defineInRange("elf_dodge_chance_per_spirit", 0.15, 0.0, 1.0);
 		ELF_SPIRIT_COOLDOWN_SECONDS = BUILDER.comment("Cooldown time for each spirit in seconds").defineInRange("elf_spirit_cooldown_seconds", 30, 1, 300);
 		ELF_FOREST_COOLDOWN_MULTIPLIER = BUILDER.comment("Cooldown speed multiplier in forest biomes (e.g., 2.0 for twice as fast)").defineInRange("elf_forest_cooldown_multiplier", 2.0, 1.0, 5.0);
@@ -131,7 +174,7 @@ public class SimpleRPGRacesConfiguration {
 		ORC_RAGE = BUILDER.comment("Increased strength on low health").defineInRange("orc_damage_rage", 0.3, 0.0, 1.0);
 		ORC_DAMAGE_PENALTY = BUILDER.comment("Penalty to orc attack damage (negative value for decrease, e.g. -0.4 for 60% damage)").defineInRange("orc_damage_penalty", -0.5, -1.0, 0.0);
 		ORC_MAGIC_DAMAGE_PENALTY = BUILDER.comment("Penalty to orc magic damage").defineInRange("orc_magic_damage_penalty", -0.75, -1.0, 0.0);
-		ORC_INCOMING_MAGIC_DAMAGE_PENALTY = BUILDER.comment("Multiplier for incoming magic damage to Orcs").defineInRange("orc_incoming_magic_damage_penalty", 0.3, 0.0, 1.0);
+		ORC_INCOMING_MAGIC_DAMAGE_PENALTY = BUILDER.comment("Additional incoming magic damage taken by Orcs (0.3 = 30% more damage)").defineInRange("orc_incoming_magic_damage_penalty", 0.3, 0.0, 1.0);
 		ORC_EXHAUSTION_MULTIPLIER = BUILDER.comment("Multiplier for Orc exhaustion gain (1.0 = vanilla, 1.05 = 5% faster hunger)").defineInRange("orc_exhaustion_multiplier", 1.05, 1.0, 3.0);
 		ORC_FERVOR_DEBUFF_DURATION = BUILDER.comment("Duration in ticks of debuff after fervor fades (default 100 for 5 seconds)")
 				.defineInRange("orc_fervor_debuff_duration", 100, 0, 600);
@@ -144,7 +187,7 @@ public class SimpleRPGRacesConfiguration {
 		BUILDER.push("Dwarf Class Attributes");
 		DWARF_HASTE = BUILDER.comment("Increased mining speed underground").define("dwarf_haste", true);
 		DWARF_MAX_HEALTH = BUILDER.define("dwarf_max_health", 10.0);
-		DWARF_RES_LEVEL = BUILDER.comment("Level of resistance effect").define("dwarf_res_level", 1.0);
+		DWARF_RES_LEVEL = BUILDER.comment("Displayed Resistance level (0 = disabled, 1 = Resistance I / 20%)").defineInRange("dwarf_res_level", 1.0, 0.0, 5.0);
 		DWARF_SUBZERO_EFFECTS = BUILDER.comment("Dwarf gains nightvision + haste 2 at subzero levels (underground only)").define("dwarf_subzero_effects", true);
 		DWARF_BOW_RESTRICT = BUILDER.comment("Dwarf cant use bows").define("dwarf_bow_restrict", true);
 		DWARF_CARRY_CAPACITY = BUILDER.comment("Base carry capacity for Dwarf race").defineInRange("dwarf_carry_capacity", 15, 0, 1000);
@@ -165,18 +208,18 @@ public class SimpleRPGRacesConfiguration {
 		DRAK_FIRE_RES = BUILDER.comment("Whether or not to resist damage from fire sources").define("drak_fire_res", true);
 		DRAKONID_ARMOR_MELT = BUILDER.comment("Drakonid (gold/leather armor) melts").define("drakonid_armor_mel", true);
 		DRAKONID_WATER_HURT = BUILDER.comment("Drakonid hurt by water").define("drakonid_water_hurt", true);
-		DRAKONID_HEAT_PER_ATTACK = BUILDER.comment("Heat generated per attack").define("drakonid_heat_per_attack", 4);
-		DRAKONID_MAX_HEAT = BUILDER.comment("Maximum heat level before overheating").define("drakonid_max_heat", 100);
-		DRAKONID_OVERHEAT_TIME = BUILDER.comment("Time in seconds of overheating").define("drakonid_overheat_time", 20);
+		DRAKONID_HEAT_PER_ATTACK = BUILDER.comment("Heat generated per attack").defineInRange("drakonid_heat_per_attack", 4, 0, 10000);
+		DRAKONID_MAX_HEAT = BUILDER.comment("Maximum heat level before overheating").defineInRange("drakonid_max_heat", 100, 1, 100000);
+		DRAKONID_OVERHEAT_TIME = BUILDER.comment("Time in seconds of overheating").defineInRange("drakonid_overheat_time", 20, 1, 3600);
 		DRAKONID_FALL_MULTIPLY = BUILDER.comment("Drakonid fall damage multiplier").define("drakonid_fall_multiply", 0.80D);
-		DRAKONID_OVERHEAT_FIRE_TIME = BUILDER.comment("Time in seconds fire duration after overheating").define("drakonid_overheat_fire_time", 5);
+		DRAKONID_OVERHEAT_FIRE_TIME = BUILDER.comment("Time in seconds during which new fire is extinguished after overheating").defineInRange("drakonid_overheat_fire_time", 5, 0, 3600);
 		DRAKONID_CARRY_CAPACITY = BUILDER.comment("Base carry capacity for Drakonid race").defineInRange("drakonid_carry_capacity", 19, 0, 1000);
 		BUILDER.pop();
 		BUILDER.push("Fairy Class Attributes");
 		FAIRY_FALL_MULTIPLY = BUILDER.comment("Fairy fall damage multiplier").define("fairy_fall_multiply", 0.75D);
 		FAIRY_FLY_SPEED_MULTIPLY = BUILDER.comment("Fairy fly speed multiplier").define("fairy_fly_speed_multiply", 1.0D);
 		FAIRY_MAX_HEALTH = BUILDER.comment("Fairy max health").define("fairy_max_health", 8.0);
-		FAIRY_MAX_FLYING_TIME = BUILDER.comment("Fairy flying time(seconds)").define("fairy_max_flying_time", 10);
+		FAIRY_MAX_FLYING_TIME = BUILDER.comment("Fairy flying time (seconds)").defineInRange("fairy_max_flying_time", 10, 1, 3600);
 		FAIRY_CARRY_CAPACITY = BUILDER.comment("Base carry capacity for Fairy race").defineInRange("fairy_carry_capacity", 13, 0, 1000);
 		BUILDER.pop();
 		BUILDER.push("Werewolf Class Attributes");
@@ -216,13 +259,35 @@ public class SimpleRPGRacesConfiguration {
 		BUILDER.push("Halfdead Class Attributes");
 		HALFDEAD_MAX_HEALTH = BUILDER.comment("Halfdead max health").define("halfdead_max_health", 26.0);
 		HALFDEAD_HEAL_MULTIPLIER = BUILDER.comment("Heal multiplier for halfdead").defineInRange("halfdead_heal_multiplier", 0.2, 0.0, 1.0);
-		HALFDEAD_AURA_DAMAGE = BUILDER.comment("Heal amount on kill for halfdead").defineInRange("halfdead_heal_on_kill", 2.0f, 0.0f, 40.0f);
+		HALFDEAD_AURA_DAMAGE_LEGACY = BUILDER.comment("Deprecated: old name for Halfdead aura damage; retained for existing configs")
+				.defineInRange("halfdead_heal_on_kill", 2.0D, 0.0D, 40.0D);
+		HALFDEAD_AURA_DAMAGE = BUILDER.comment("Damage dealt by the Halfdead's passive aura")
+				.defineInRange("halfdead_aura_damage", 2.0D, 0.0D, 40.0D);
 		HALFDEAD_DEATH_MARK_DURATION = BUILDER.comment("Duration of death mark effect in ticks").defineInRange("halfdead_death_mark_duration", 600, 100, 600);
 		HALFDEAD_DAMAGE_BONUS_VS_UNDEAD = BUILDER.comment("Damage bonus vs undead for halfdead").defineInRange("halfdead_damage_bonus_vs_undead", 1.3, 1.0, 2.0);
 		HALFDEAD_DAMAGE_REDUCTION_FROM_MARK = BUILDER.comment("Damage reduction when attacker has death mark").defineInRange("halfdead_damage_reduction_from_mark", 0.67, 0.0, 1.0);
 		HALFDEAD_DAMAGE_INCREASE_TO_MARKED = BUILDER.comment("Damage increase to marked targets").defineInRange("halfdead_damage_increase_to_marked", 1.33, 1.0, 2.0);
 		HALFDEAD_DEATH_MARK_RADIUS = BUILDER.comment("Radius to search for nearby entities to apply death mark").defineInRange("halfdead_death_mark_radius", 10.0, 1.0, 50.0);
 		HALFDEAD_CARRY_CAPACITY = BUILDER.comment("Base carry capacity for Halfdead race").defineInRange("halfdead_carry_capacity", 23, 0, 1000);
+		BUILDER.pop();
+		BUILDER.push("Selenite Class Attributes");
+		SELENITE_MAX_HEALTH = BUILDER.comment("Selenite max health (14.0 = 7 hearts)").defineInRange("selenite_max_health", 14.0, 2.0, 40.0);
+		SELENITE_MANA_BONUS = BUILDER.comment("Flat bonus to Iron's Spellbooks max mana for Selenite").defineInRange("selenite_mana_bonus", 50.0, 0.0, 1000.0);
+		SELENITE_STAR_INTERVAL_SECONDS = BUILDER.comment("Seconds between Selenite star beacon drops").defineInRange("selenite_star_interval_seconds", 15, 3, 120);
+		SELENITE_MAX_STARS = BUILDER.comment("Maximum active Selenite star beacons").defineInRange("selenite_max_stars", 3, 1, 8);
+		SELENITE_STAR_RADIUS = BUILDER.comment("Empowerment radius around a Selenite star beacon in blocks").defineInRange("selenite_star_radius", 2.0, 1.0, 8.0);
+		SELENITE_CARRY_CAPACITY = BUILDER.comment("Base carry capacity for Selenite race").defineInRange("selenite_carry_capacity", 15, 0, 1000);
+		BUILDER.pop();
+		BUILDER.push("Cyclops Class Attributes");
+		CYCLOPS_MAX_HEALTH = BUILDER.comment("Cyclops max health (22.0 = 11 hearts)").defineInRange("cyclops_max_health", 22.0, 2.0, 60.0);
+		CYCLOPS_FOCUS_SECONDS = BUILDER.comment("Aim duration in seconds to lock One-Eyed Focus").defineInRange("cyclops_focus_seconds", 2.5, 0.5, 10.0);
+		CYCLOPS_FOCUS_DAMAGE_MULTIPLIER = BUILDER.comment("Damage multiplier on a focused Cyclops shot").defineInRange("cyclops_focus_damage_multiplier", 1.45, 1.0, 4.0);
+		CYCLOPS_FOCUS_VELOCITY_MULTIPLIER = BUILDER.comment("Projectile speed multiplier on a focused Cyclops shot").defineInRange("cyclops_focus_velocity_multiplier", 1.75, 1.0, 4.0);
+		CYCLOPS_FLANK_DAMAGE_MULTIPLIER = BUILDER.comment("Incoming damage multiplier when Cyclops is hit from the side or behind").defineInRange("cyclops_flank_damage_multiplier", 1.30, 1.0, 3.0);
+		CYCLOPS_MAGIC_PENALTY = BUILDER.comment("Additive spell power penalty for Cyclops (negative value)").defineInRange("cyclops_magic_penalty", -0.35, -1.0, 0.0);
+		CYCLOPS_SWIM_SPEED_PENALTY = BUILDER.comment("Swim speed penalty for Cyclops (negative value)").defineInRange("cyclops_swim_speed_penalty", -0.20, -0.9, 0.0);
+		CYCLOPS_BLINDNESS_MULTIPLIER = BUILDER.comment("Duration multiplier for Blindness and Darkness on Cyclops").defineInRange("cyclops_blindness_multiplier", 1.50, 1.0, 5.0);
+		CYCLOPS_CARRY_CAPACITY = BUILDER.comment("Base carry capacity for Cyclops race").defineInRange("cyclops_carry_capacity", 22, 0, 1000);
 		BUILDER.pop();
 		BUILDER.push("Cosmetics");
 		ELF_EARS = BUILDER.define("elf_ears", true);
@@ -231,12 +296,13 @@ public class SimpleRPGRacesConfiguration {
 		DWARF_RESIZE = BUILDER.define("dwarf_resize", true);
 		ELF_RESIZE = BUILDER.define("elf_resize", true);
 		ORC_RESIZE = BUILDER.define("orc_resize", true);
+		MECHARI_RESIZE = BUILDER.comment("Catfolk are slightly taller than Dwarves (85% player scale)")
+				.define("mechari_resize", true);
+		SELENITE_RESIZE = BUILDER.comment("Selenites are slightly smaller than Humans (90% player scale)")
+				.define("selenite_resize", true);
+		CYCLOPS_RESIZE = BUILDER.comment("Cyclops are taller and broader than Humans (110% height, 112% width)")
+				.define("cyclops_resize", true);
 		BUILDER.pop();
 		SPEC = BUILDER.build();
 	}
 }
-
-
-
-
-

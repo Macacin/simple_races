@@ -1,0 +1,68 @@
+{
+  "clip": "serpentin_cons",
+  "fps": 30,
+  "duration": 8.0,
+  "tickRate": 5,
+  "anchor": [0, 64, 0],
+  "dimension": "minecraft:overworld",
+  "time": 6000,
+  "weather": "clear",
+  "race": "serpentin",
+  "gamemode": "survival",
+  "actor": {
+    "pos": [0.5, 0, 0.5], "yaw": -90, "pitch": 0,
+    "mainhand": "minecraft:netherite_axe",
+    "offhand": null,
+    "armor": { "head": null, "chest": null, "legs": null, "feet": null },
+    "health": 20
+  },
+  "prep": [
+    "/difficulty normal",
+    "/effect give @s minecraft:resistance infinite 2 true",
+    "/fill @(-4,0,-5) @(8,3,6) minecraft:air replace #minecraft:replaceable",
+    "/execute positioned @(3,0,-2) run summon minecraft:vindicator ~0.5 ~ ~0.5 {Tags:[vA],NoAI:1b,PersistenceRequired:1b,Rotation:[90f,0f],Health:24f,HandItems:[{id:\"minecraft:iron_axe\",count:1},{}],HandDropChances:[0f,0f]}",
+    "/execute positioned @(3,0,2) run summon minecraft:vindicator ~0.5 ~ ~0.5 {Tags:[vB],NoAI:1b,PersistenceRequired:1b,Rotation:[90f,0f],Health:24f,HandItems:[{id:\"minecraft:iron_axe\",count:1},{}],HandDropChances:[0f,0f]}",
+    "/effect give @e[tag=vB,limit=1] minecraft:slowness infinite 0"
+  ],
+  "warmup": 1.5,
+  "actions": [
+    { "t": 0.0, "type": "look", "lookAt": "tag:vB", "dur": 0.4, "ease": "inOutSine" },
+    { "t": 0.45, "type": "move", "forward": 1, "dur": 0.45 },
+    { "t": 0.95, "type": "attack", "target": "tag:vB" },
+    { "t": 1.55, "type": "attack", "target": "tag:vB" },
+    { "t": 2.8, "type": "look", "lookAt": "tag:vA", "dur": 0.5, "ease": "inOutSine" },
+    { "t": 3.35, "type": "move", "forward": 1, "dur": 0.45 },
+    { "t": 4.1, "type": "attack", "target": "tag:vA" },
+    { "t": 4.7, "type": "attack", "target": "tag:vA" },
+    { "t": 5.6, "type": "cmd", "cmd": "/data merge entity @e[tag=vA,limit=1] {NoAI:0b}" },
+    { "t": 5.95, "type": "cmd", "cmd": "/damage @s 13 minecraft:mob_attack by @e[tag=vA,limit=1]" },
+    { "t": 6.3, "type": "move", "forward": -1, "dur": 0.5 }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "keys": [
+      { "t": 0.0, "pos": [-2.4, 2.0, 4.4], "lookAt": [2.4, 1.1, 0.6], "fov": 46 },
+      { "t": 2.4, "pos": [-0.6, 1.8, 5.0], "lookAt": [2.6, 0.9, 1.8], "fov": 42, "ease": "inOutSine" },
+      { "t": 3.9, "pos": [-1.4, 1.9, 2.6], "lookAt": [2.8, 1.2, -0.8], "fov": 42, "ease": "inOutSine" },
+      { "t": 6.1, "pos": { "entity": "actor", "offset": [0.4, 1.0, 2.8] }, "lookAt": "actor", "lookOffset": [1.0, 1.1, -0.9], "fov": 40, "ease": "inOutSine" },
+      { "t": 6.9, "pos": { "entity": "actor", "offset": [1.6, 1.2, 3.0] }, "lookAt": "actor", "lookOffset": [0.8, 1.1, -0.7], "fov": 42 },
+      { "t": 8.0, "pos": { "entity": "actor", "offset": [2.2, 1.7, 4.2] }, "lookAt": "actor", "lookOffset": [0.8, 1.0, -0.6], "fov": 48, "ease": "outSine" }
+    ],
+    "orbit": null,
+    "shake": 0.03
+  },
+  "timeRemap": [
+    { "at": 0.0, "speed": 1.0 },
+    { "at": 5.25, "speed": 0.3 },
+    { "at": 6.55, "speed": 1.0 }
+  ],
+  "stops": [2.4, 6.1, 6.9],
+  "focus": [
+    { "stop": 0, "pos": [3.5, 0.7, 2.5] },
+    { "stop": 1, "entity": "tag:vA", "offset": [0, 1.2, 0] },
+    { "stop": 2, "entity": "actor", "offset": [0, 1.1, 0] }
+  ],
+  "grade": "neutral",
+  "hud": false,
+  "notes": "SET: bright plains (or savanna) meadow near a pillager outpost (/locate structure minecraft:pillager_outpost) at noon: illager country with clear readability. ANCHOR = flat ground where the serpentin stands, facing EAST. Open floor x -4..8, z -5..6 (prep strips grass/flowers). A FAIR TRIAL: identical twin vindicators with iron axes and 24 HP, frozen (NoAI), 4 blocks apart so one axe arc (2.6) never touches both. vA (z -1.5) is clean; vB (z 2.5) carries Slowness I with visible light-blue swirls. Slowness is used instead of Poison so damage-over-time cannot bias the comparison. Both get the identical input: netherite-axe combo blows 1+2 (x1.1, x1.0). The combo restarts between twins because vA's first blow starts >20 ticks after vB's last blow ended (PlayerAttacks.java:244). Outcome: vB 13.75 + 12.5 = 26.25 and dies on blow 2; vA 7.15 + 6.5 = 13.65 and keeps 10.35 HP (x0.65, RaceLegacyCombatEvents.java:90-92). Poise 25.2 < 30, so no stagger. vA is woken only after the test; its counter-blow is a scripted /damage for determinism (red flash + knockback; hidden Resistance III absorbs most of it, HP is not shown). If the woken vA swings first, keep that hit and retime stop 3. If blow 1 on vA shows the 3rd-step animation, the combo did not reset: delay the vA attacks. Retime all stops from meta.json after take 1."
+}

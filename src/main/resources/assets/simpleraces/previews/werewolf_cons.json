@@ -1,0 +1,14 @@
+{
+  "clip": "werewolf_cons",
+  "version": 1,
+  "fps": 30,
+  "frames": 204,
+  "duration": 6.8,
+  "renditions": [{"file": "werewolf_cons_720.srv", "width": 1280, "height": 720}, {"file": "werewolf_cons_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [61, 108, 143],
+  "focus": [{"stop": 0, "u": 0.4983, "v": 0.4473, "r": 0.358}, {"stop": 1, "u": 0.6321, "v": 0.5079, "r": 0.2086}, {"stop": 2, "u": 0.6301, "v": 0.537, "r": 0.2195}],
+  "loop": {"start": 0, "end": 204},
+  "poster": 61,
+  "hud": false
+}

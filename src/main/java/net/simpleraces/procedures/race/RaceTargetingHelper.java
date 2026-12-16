@@ -73,6 +73,13 @@ public final class RaceTargetingHelper {
     }
 
     @Nullable
+    public static Player findResponsiblePlayer(@Nullable Entity source) {
+        if (source == null) return null;
+        Entity root = resolveRootEntity(source);
+        return root instanceof Player player ? player : null;
+    }
+
+    @Nullable
     private static Boolean isBlockedByTeamModFriendlyFire(Entity source, Entity target) {
         Method method = getTeamModFriendlyFireMethod();
         if (method == null) {

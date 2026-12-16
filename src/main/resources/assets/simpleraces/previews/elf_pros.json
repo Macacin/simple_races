@@ -1,0 +1,14 @@
+{
+  "clip": "elf_pros",
+  "version": 1,
+  "fps": 30,
+  "frames": 279,
+  "duration": 9.3,
+  "renditions": [{"file": "elf_pros_720.srv", "width": 1280, "height": 720}, {"file": "elf_pros_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [36, 144, 255],
+  "focus": [{"stop": 0, "u": 0.5218, "v": 0.4787, "r": 0.0889}, {"stop": 1, "u": 0.5001, "v": 0.3673, "r": 0.3126}, {"stop": 2, "u": 0.4998, "v": 0.4202, "r": 0.3005}],
+  "loop": {"start": 0, "end": 279},
+  "poster": 36,
+  "hud": false
+}

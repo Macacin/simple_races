@@ -1,0 +1,7 @@
+# Takes pulled from the filming PC (JPEG sequences, hundreds of MB): keep them locally, rebuild clips from them
+# with `encode.py batch`.
+frames/
+# encode.py work files and the compiled JCodec verifier (verify/SrvVerify.java -> build/verify).
+build/
+# Contact sheets and take overviews for review (tens of MB of JPEGs; encode.py and film.py regenerate them).
+review/

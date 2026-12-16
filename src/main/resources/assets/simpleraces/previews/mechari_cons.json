@@ -1,0 +1,14 @@
+{
+  "clip": "mechari_cons",
+  "version": 1,
+  "fps": 30,
+  "frames": 175,
+  "duration": 5.833,
+  "renditions": [{"file": "mechari_cons_720.srv", "width": 1280, "height": 720}, {"file": "mechari_cons_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [30, 92, 147],
+  "focus": [{"stop": 0, "u": 0.4016, "v": 0.5797, "r": 0.3363}, {"stop": 1, "u": 0.859, "v": 0.639, "r": 0.25}, {"stop": 2, "u": 0.6, "v": 0.61, "r": 0.28}],
+  "loop": {"start": 0, "end": 175},
+  "poster": 30,
+  "hud": true
+}

@@ -6,6 +6,7 @@ import net.minecraft.world.level.Level;
 import net.simpleraces.compat.neoforge.network.NetworkEvent;
 import net.simpleraces.procedures.OpenGargoyleProcedure;
 import net.simpleraces.procedures.OpenHalfdeadProcedure;
+import net.simpleraces.procedures.OpenWarlockProcedure;
 import net.simpleraces.procedures.SelectedHumanProcedure;
 import net.simpleraces.world.inventory.DragonSelectMenu;
 
@@ -56,7 +57,7 @@ public class HumanSelectButtonMessage {
             OpenGargoyleProcedure.execute(world, x, y, z, entity);
         }
         if (buttonID == 2) {
-            OpenHalfdeadProcedure.execute(world, x, y, z, entity);
+            OpenWarlockProcedure.execute(world, x, y, z, entity);
         }
     }
 }

@@ -1,0 +1,14 @@
+{
+  "clip": "human_cons",
+  "version": 1,
+  "fps": 30,
+  "frames": 229,
+  "duration": 7.633,
+  "renditions": [{"file": "human_cons_720.srv", "width": 1280, "height": 720}, {"file": "human_cons_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [30, 113, 154],
+  "focus": [{"stop": 0, "u": 0.63, "v": 0.38, "r": 0.32}, {"stop": 1, "u": 0.59, "v": 0.45, "r": 0.22}, {"stop": 2, "u": 0.65, "v": 0.45, "r": 0.24}],
+  "loop": {"start": 0, "end": 229},
+  "poster": 30,
+  "hud": false
+}

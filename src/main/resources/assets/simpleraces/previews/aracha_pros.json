@@ -1,0 +1,14 @@
+{
+  "clip": "aracha_pros",
+  "version": 1,
+  "fps": 30,
+  "frames": 186,
+  "duration": 6.2,
+  "renditions": [{"file": "aracha_pros_720.srv", "width": 1280, "height": 720}, {"file": "aracha_pros_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [73, 132, 166],
+  "focus": [{"stop": 0, "u": 0.5278, "v": 0.5427, "r": 0.1811}, {"stop": 1, "u": 0.548, "v": 0.41, "r": 0.14}, {"stop": 2, "u": 0.426, "v": 0.9, "r": 0.095}],
+  "loop": {"start": 0, "end": 186},
+  "poster": 73,
+  "hud": false
+}

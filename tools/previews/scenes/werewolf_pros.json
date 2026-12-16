@@ -1,0 +1,267 @@
+{
+  "clip": "werewolf_pros",
+  "fps": 30,
+  "duration": 7.1,
+  "tickRate": 4,
+  "anchor": [
+    0,
+    64,
+    0
+  ],
+  "dimension": "minecraft:overworld",
+  "time": 16000,
+  "weather": "clear",
+  "race": "werewolf",
+  "gamemode": "adventure",
+  "actor": {
+    "pos": [
+      -1.5,
+      0,
+      -0.5
+    ],
+    "yaw": -90,
+    "pitch": 12,
+    "mainhand": "minecraft:iron_sword",
+    "offhand": null,
+    "armor": {
+      "head": null,
+      "chest": null,
+      "legs": null,
+      "feet": null
+    }
+  },
+  "prep": [
+    "/difficulty normal",
+    "/gamerule doMobLoot false",
+    "/fill @(-4,0,-4) @(4,1,3) minecraft:air replace minecraft:tall_grass",
+    "/fill @(-4,0,-4) @(4,0,-4) minecraft:oak_fence",
+    "/fill @(-4,0,3) @(4,0,3) minecraft:oak_fence",
+    "/fill @(-4,0,-3) @(-4,0,2) minecraft:oak_fence",
+    "/fill @(4,0,-3) @(4,0,2) minecraft:oak_fence",
+    "/setblock @(0,0,3) minecraft:oak_fence_gate[facing=south,open=false]",
+    "/setblock @(-4,1,-4) minecraft:lantern",
+    "/setblock @(4,1,3) minecraft:lantern",
+    "/setblock @(-1,2,-1) minecraft:light[level=11]",
+    "/setblock @(2,2,0) minecraft:light[level=11]",
+    "/setblock @(0,3,5) minecraft:light[level=12]",
+    "/execute positioned @(1,0,-1) run summon minecraft:sheep ~0.5 ~ ~0.5 {Tags:[\"prey\"],NoAI:1b,PersistenceRequired:1b,Color:0b,Rotation:[180f,0f],Health:10f,NeoForgeData:{simpleraces_bleed_dot:1.08f},attributes:[{id:\"minecraft:generic.max_health\",base:10.0d}]}"
+  ],
+  "warmup": 6.5,
+  "actions": [
+    {
+      "t": 0.2,
+      "type": "move",
+      "forward": 0.6,
+      "strafe": 0.0,
+      "sprint": false,
+      "sneak": true,
+      "jump": false,
+      "dur": 1.3
+    },
+    {
+      "t": 1.55,
+      "type": "look",
+      "lookAt": "tag:prey",
+      "dur": 0.3,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 1.75,
+      "type": "cmd",
+      "cmd": "/data merge entity @e[tag=prey,limit=1] {NoAI:0b}"
+    },
+    {
+      "t": 1.9,
+      "type": "attack",
+      "target": "tag:prey"
+    },
+    {
+      "t": 1.95,
+      "type": "cmd",
+      "cmd": "/effect give @e[tag=prey,limit=1] simpleraces:bleeding 10 0"
+    },
+    {
+      "t": 2.3,
+      "type": "look",
+      "lookAt": "tag:prey",
+      "dur": 0.4,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 2.8,
+      "type": "look",
+      "lookAt": "tag:prey",
+      "dur": 0.4,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 3.3,
+      "type": "move",
+      "forward": 0.25,
+      "strafe": 0.0,
+      "sprint": false,
+      "sneak": false,
+      "jump": false,
+      "dur": 0.9
+    },
+    {
+      "t": 3.4,
+      "type": "look",
+      "lookAt": "tag:prey",
+      "dur": 0.4,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 4.0,
+      "type": "look",
+      "lookAt": "tag:prey",
+      "dur": 0.4,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 4.6,
+      "type": "look",
+      "lookAt": "tag:prey",
+      "dur": 0.4,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 5.2,
+      "type": "look",
+      "lookAt": "tag:prey",
+      "dur": 0.4,
+      "ease": "inOutSine"
+    }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "keys": [
+      {
+        "t": 0.0,
+        "pos": [
+          -0.3,
+          2.5,
+          6.8
+        ],
+        "lookAt": [
+          -0.2,
+          0.8,
+          -0.5
+        ],
+        "fov": 50,
+        "roll": 0
+      },
+      {
+        "t": 2.2,
+        "pos": [
+          -0.1,
+          2.15,
+          5.4
+        ],
+        "lookAt": [
+          0.0,
+          0.8,
+          -0.5
+        ],
+        "fov": 45,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 4.6,
+        "pos": [
+          0.9,
+          2.2,
+          5.2
+        ],
+        "lookAt": "tag:prey",
+        "lookOffset": [
+          0,
+          0.6,
+          0
+        ],
+        "fov": 46,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 7.1,
+        "pos": [
+          0.7,
+          1.8,
+          4.6
+        ],
+        "lookAt": "tag:prey",
+        "lookOffset": [
+          0,
+          0.4,
+          0
+        ],
+        "fov": 40,
+        "roll": 0,
+        "ease": "outSine"
+      }
+    ],
+    "orbit": null,
+    "shake": 0.0
+  },
+  "timeRemap": [
+    {
+      "at": 0.0,
+      "speed": 1.0
+    },
+    {
+      "at": 1.75,
+      "speed": 0.35
+    },
+    {
+      "at": 2.45,
+      "speed": 1.0
+    },
+    {
+      "at": 5.15,
+      "speed": 0.35
+    },
+    {
+      "at": 6.45,
+      "speed": 1.0
+    }
+  ],
+  "stops": [
+    2.22,
+    3.5,
+    6.2
+  ],
+  "focus": [
+    {
+      "stop": 0,
+      "entity": "tag:prey",
+      "offset": [
+        0,
+        0.8,
+        0
+      ]
+    },
+    {
+      "stop": 1,
+      "entity": "tag:prey",
+      "offset": [
+        0,
+        0.8,
+        0
+      ]
+    },
+    {
+      "stop": 2,
+      "entity": "tag:prey",
+      "offset": [
+        0,
+        0.5,
+        0
+      ]
+    }
+  ],
+  "grade": "night",
+  "hud": false,
+  "notes": "Set: minecraft:meadow under a full moon (dayTime 16000 of day 0: moon ~55 deg up in the east, side light). Flat flowery grass x -5..5, z -5..8; prep builds a 9x8 oak-fence pen (interior x -3..3, z -3..2) with an open gate facing the camera, two lanterns on corner posts and three hidden light blocks. Beast (warm-up >= 6 s lets the night transformation and its 5 s agony finish) stalks crouched toward a white sheep (tag prey, 10 HP, NoAI until 1.75 so it stays put). One iron-sword hit (6 x1.2 = 7.2) + a forced Bleeding proc 1 tick later (real proc is 10%; dot preset to 15% of 7.2 = 1.08 via NeoForgeData so the numbers match a real proc). Bleed ticks at ~3.0/4.0/5.0 s; the third kills. The sheep panics (player_attack) until the first magic tick. Take ends before the corpse despawns (game 5.8 < 6.0) because late camera keys look at tag:prey. Take 1: the panicking sheep ran out through the open gate straight into the lens, so the gate is now closed."
+}

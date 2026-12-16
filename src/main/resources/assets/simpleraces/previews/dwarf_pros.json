@@ -1,0 +1,14 @@
+{
+  "clip": "dwarf_pros",
+  "version": 1,
+  "fps": 30,
+  "frames": 255,
+  "duration": 8.5,
+  "renditions": [{"file": "dwarf_pros_720.srv", "width": 1280, "height": 720}, {"file": "dwarf_pros_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [45, 120, 161],
+  "focus": [{"stop": 0, "u": 0.5814, "v": 0.1739, "r": 0.387}, {"stop": 1, "u": 0.4393, "v": 0.3619, "r": 0.2198}, {"stop": 2, "u": 0.5007, "v": 0.4893, "r": 0.1363}],
+  "loop": {"start": 0, "end": 255},
+  "poster": 45,
+  "hud": false
+}

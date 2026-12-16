@@ -1,0 +1,14 @@
+{
+  "clip": "selenite_cons",
+  "version": 1,
+  "fps": 30,
+  "frames": 221,
+  "duration": 7.367,
+  "renditions": [{"file": "selenite_cons_720.srv", "width": 1280, "height": 720}, {"file": "selenite_cons_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [54, 96, 181],
+  "focus": [{"stop": 0, "u": 0.38, "v": 0.43, "r": 0.19}, {"stop": 1, "u": 0.55, "v": 0.49, "r": 0.25}, {"stop": 2, "u": 0.5, "v": 0.79, "r": 0.14}],
+  "loop": {"start": 0, "end": 221},
+  "poster": 54,
+  "hud": true
+}

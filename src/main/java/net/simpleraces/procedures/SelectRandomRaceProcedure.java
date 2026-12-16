@@ -10,7 +10,7 @@ public class SelectRandomRaceProcedure {
 		if (SimpleracesModVariables.getPlayerVariables(entity).selected)
 			return;
 
-		switch (entity.level().random.nextInt(12)) {
+		switch (entity.level().random.nextInt(16)) {
 			case 0 -> SelectedDwarfProcedure.execute(entity);
 			case 1 -> SelectedElfProcedure.execute(entity);
 			case 2 -> SelectedOrcProcedure.execute(entity);
@@ -22,6 +22,10 @@ public class SelectRandomRaceProcedure {
 			case 8 -> SelectedArachaProcedure.execute(entity);
 			case 9 -> SelectedHalfdeadProcedure.execute(entity);
 			case 10 -> SelectedGargoyleProcedure.execute(entity);
+			case 11 -> SelectedWarlockProcedure.execute(entity);
+			case 12 -> SelectedMechariProcedure.execute(entity);
+			case 13 -> SelectedSeleniteProcedure.execute(entity);
+			case 14 -> SelectedCyclopsProcedure.execute(entity);
 			default -> SelectedHumanProcedure.execute(entity);
 		}
 	}

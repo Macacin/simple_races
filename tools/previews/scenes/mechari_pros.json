@@ -1,0 +1,326 @@
+{
+  "clip": "mechari_pros",
+  "fps": 30,
+  "duration": 10.0,
+  "tickRate": 4,
+  "anchor": [
+    0,
+    64,
+    0
+  ],
+  "dimension": "minecraft:overworld",
+  "time": 12600,
+  "weather": "clear",
+  "race": "mechari",
+  "gamemode": "adventure",
+  "actor": {
+    "pos": [
+      -4.5,
+      0,
+      0.5
+    ],
+    "yaw": -90,
+    "pitch": 4,
+    "mainhand": null,
+    "offhand": null,
+    "armor": {
+      "head": null,
+      "chest": null,
+      "legs": null,
+      "feet": null
+    },
+    "health": 16
+  },
+  "prep": [
+    "/difficulty normal",
+    "/gamerule doMobLoot false",
+    "/fill @(-8,0,-4) @(15,2,5) minecraft:air replace minecraft:short_grass",
+    "/fill @(-8,0,-4) @(15,2,5) minecraft:air replace minecraft:tall_grass",
+    "/fill @(-8,0,-4) @(15,2,5) minecraft:air replace minecraft:fern",
+    "/fill @(-8,0,-4) @(15,2,5) minecraft:air replace minecraft:large_fern",
+    "/fill @(-8,0,-4) @(15,2,5) minecraft:air replace minecraft:sweet_berry_bush",
+    "/setblock @(-1,0,-1) simpleraces:mechari_upgrade_station",
+    "/setblock @(-2,0,-1) minecraft:barrel[facing=up]",
+    "/setblock @(-3,0,-1) minecraft:spruce_fence",
+    "/setblock @(-3,1,-1) minecraft:lantern",
+    "/execute positioned @(10,0,-1) run summon minecraft:zombie ~0.5 ~ ~0.5 {Tags:[\"sr_z\",\"sr_z1\"],PersistenceRequired:1b,CanPickUpLoot:0b,Rotation:[90f,0f],DeathLootTable:\"minecraft:empty\"}",
+    "/execute positioned @(12,0,2) run summon minecraft:zombie ~0.5 ~ ~0.5 {Tags:[\"sr_z\",\"sr_z2\"],PersistenceRequired:1b,CanPickUpLoot:0b,Rotation:[90f,0f],DeathLootTable:\"minecraft:empty\"}",
+    "/effect give @e[tag=sr_z] minecraft:slowness infinite 255 true"
+  ],
+  "warmup": 2.0,
+  "actions": [
+    {
+      "t": -1.5,
+      "type": "hotbar",
+      "slot": 0
+    },
+    {
+      "t": -1.2,
+      "type": "look",
+      "yaw": -90,
+      "pitch": 4,
+      "dur": 0.4,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 0.0,
+      "type": "cmd",
+      "cmd": "/effect clear @e[tag=sr_z] minecraft:slowness"
+    },
+    {
+      "t": 0.05,
+      "type": "cmd",
+      "cmd": "/effect give @e[tag=sr_z] minecraft:slowness infinite 1 true"
+    },
+    {
+      "t": 0.2,
+      "type": "move",
+      "forward": 1.0,
+      "sneak": true,
+      "dur": 1.5
+    },
+    {
+      "t": 1.7,
+      "type": "move",
+      "sneak": true,
+      "dur": 0.5
+    },
+    {
+      "t": 1.9,
+      "type": "use",
+      "hand": "main",
+      "dur": 0.1
+    },
+    {
+      "t": 1.95,
+      "type": "cmd",
+      "cmd": "/execute at @s anchored eyes positioned ^-1 ^0.8 ^ summon simpleraces:swift_ornithopter run data modify entity @s MechariOwner set from entity @p UUID"
+    },
+    {
+      "t": 2.0,
+      "type": "cmd",
+      "cmd": "/data merge entity @e[type=simpleraces:swift_ornithopter,limit=1,sort=nearest] {Tags:[\"sr_swift\"],MechariTier:3,NoAI:1b}"
+    },
+    {
+      "t": 2.3,
+      "type": "look",
+      "lookAt": "tag:sr_z1",
+      "dur": 0.5,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 3.05,
+      "type": "cmd",
+      "cmd": "/data merge entity @e[tag=sr_swift,limit=1] {NoAI:0b}"
+    },
+    {
+      "t": 4.55,
+      "type": "use",
+      "hand": "main",
+      "dur": 0.1
+    },
+    {
+      "t": 4.6,
+      "type": "cmd",
+      "cmd": "/data merge entity @e[tag=sr_swift,limit=1] {DiveMode:1b,DiveTicks:0}"
+    }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "keys": [
+      {
+        "t": 0.0,
+        "pos": {
+          "entity": "actor",
+          "offset": [
+            0.2,
+            0.7,
+            3.4
+          ]
+        },
+        "lookAt": "actor",
+        "lookOffset": [
+          0.3,
+          0.5,
+          0
+        ],
+        "fov": 46,
+        "roll": 0
+      },
+      {
+        "t": 1.8,
+        "pos": {
+          "entity": "actor",
+          "offset": [
+            0.9,
+            0.8,
+            3.1
+          ]
+        },
+        "lookAt": "actor",
+        "lookOffset": [
+          0.2,
+          0.7,
+          0
+        ],
+        "fov": 46,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3.0,
+        "pos": [
+          3.0,
+          1.3,
+          3.6
+        ],
+        "lookAt": [
+          1.4,
+          1.7,
+          0.9
+        ],
+        "fov": 48,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 4.03,
+        "pos": [
+          3.0,
+          1.8,
+          6.4
+        ],
+        "lookAt": [
+          3.2,
+          1.6,
+          0.4
+        ],
+        "fov": 46,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 5.75,
+        "pos": [
+          2.8,
+          2.6,
+          7.8
+        ],
+        "lookAt": [
+          2.6,
+          1.4,
+          0.0
+        ],
+        "fov": 50,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 6.36,
+        "pos": [
+          2.6,
+          2.5,
+          7.4
+        ],
+        "lookAt": [
+          2.8,
+          1.4,
+          0.0
+        ],
+        "fov": 48,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 8.4,
+        "pos": [
+          2.4,
+          2.2,
+          6.8
+        ],
+        "lookAt": [
+          3.2,
+          1.3,
+          0.0
+        ],
+        "fov": 46,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 10.0,
+        "pos": [
+          2.6,
+          2.2,
+          6.6
+        ],
+        "lookAt": [
+          3.4,
+          1.2,
+          0.0
+        ],
+        "fov": 46,
+        "ease": "outSine"
+      }
+    ],
+    "orbit": null,
+    "shake": 0.03
+  },
+  "timeRemap": [
+    {
+      "at": 0.0,
+      "speed": 1.0
+    },
+    {
+      "at": 1.8,
+      "speed": 0.5
+    },
+    {
+      "at": 3.0,
+      "speed": 1.0
+    },
+    {
+      "at": 3.4,
+      "speed": 0.35
+    },
+    {
+      "at": 4.3,
+      "speed": 1.0
+    },
+    {
+      "at": 5.75,
+      "speed": 0.55
+    }
+  ],
+  "stops": [
+    1.1,
+    4.03,
+    6.36
+  ],
+  "focus": [
+    {
+      "stop": 0,
+      "entity": "actor",
+      "offset": [
+        0,
+        0.6,
+        0
+      ]
+    },
+    {
+      "stop": 1,
+      "entity": "tag:sr_swift",
+      "offset": [
+        0,
+        0.2,
+        0
+      ]
+    },
+    {
+      "stop": 2,
+      "entity": "tag:sr_swift",
+      "offset": [
+        0,
+        0.2,
+        0
+      ]
+    }
+  ],
+  "grade": "warm",
+  "hud": false,
+  "notes": "Set: minecraft:taiga clearing at sunset (time 12600: zombies do not burn). Flat ground x -8..15, z -4..5; prep clears grass, ferns and berry bushes and builds a small workshop on the north edge of the actor's path: the Catfolk Paw-Calibrator at (-1,0,-1), a barrel and a lantern on a spruce fence west of it. Cast: Catfolk actor at x -4.5 facing east, empty main hand (First Mechanism returns to slot 0); zombies sr_z1 (10,0,-1) and sr_z2 (12,0,2), tag sr_z, pinned by hidden Slowness 255 in warm-up, then hidden Slowness II (about 1.1 blocks/s) from game 0.05. Beats: 0.2-1.7 crouch-walk east past the workshop (crouch keeps about 90% of walking speed). 1.9 Shift+RMB is the real Swift input, but the actor is tier 0 (strizh_locked, hidden), so 1.95 summons the Swift exactly where spawnSwift puts it (1 block right, 0.8 above the eyes) and sets the actor as MechariOwner inside the same command (an ownerless construct is discarded on its first tick); 2.0 tags it sr_swift, MechariTier 3 and NoAI 1b, so it hovers where it unfolded until 3.05 (its target pick and shot run in tick() and do not need AI): the first arrow leaves a known spot 20 ticks after spawning (about game 2.95); NoAI 0b at 3.05 releases it into its radius-3 orbit (one shot every 40 ticks). In play it starts orbiting at once; the 1-s hover is framing only. 4.55 RMB is the real Dive input (dive_locked), 4.6 stages DiveMode 1b; the dive goes for the owner's last hurt mob (sr_z1, hit by the arrow). The orbit phase depends on the entity id, so contact varies per take between about game 5.0 and 6.5: stop 2 (game 4.9) is deliberately on the dive in flight and needs no per-take re-timing; slow motion 0.55 runs to the end (game 6.9) so the ram and knockback are in every take. TUNE AFTER TAKE 1: the first shot must leave the Swift at game 2.95-3.0 (stop 1 at 3.02); if a zombie gets within 3 blocks of the actor before 4.6, start both zombies 1 block further east."
+}

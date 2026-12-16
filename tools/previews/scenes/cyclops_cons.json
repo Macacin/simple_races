@@ -1,0 +1,319 @@
+{
+  "clip": "cyclops_cons",
+  "fps": 30,
+  "duration": 9.0,
+  "tickRate": 3,
+  "anchor": [
+    0,
+    64,
+    0
+  ],
+  "dimension": "minecraft:overworld",
+  "time": 12500,
+  "weather": "clear",
+  "race": "cyclops",
+  "gamemode": "adventure",
+  "actor": {
+    "pos": [
+      0.5,
+      0,
+      0.5
+    ],
+    "yaw": 180,
+    "pitch": 2,
+    "mainhand": "minecraft:bow",
+    "offhand": null,
+    "armor": {
+      "head": null,
+      "chest": null,
+      "legs": null,
+      "feet": null
+    },
+    "health": 22
+  },
+  "prep": [
+    "/difficulty normal",
+    "/gamerule doMobLoot false",
+    "/fill @(-7,0,-20) @(7,3,12) minecraft:air replace minecraft:short_grass",
+    "/fill @(-7,0,-20) @(7,3,12) minecraft:air replace minecraft:tall_grass",
+    "/fill @(-7,0,-20) @(7,3,12) minecraft:air replace minecraft:fern",
+    "/fill @(-7,0,-20) @(7,3,12) minecraft:air replace minecraft:large_fern",
+    "/fill @(-7,0,-20) @(7,3,12) minecraft:air replace #minecraft:small_flowers",
+    "/execute positioned @(0,0,8) run summon minecraft:vindicator ~0.5 ~ ~0.5 {Tags:[\"sr_flanker\"],PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:\"minecraft:iron_axe\",count:1},{}],HandDropChances:[0f,0f],DeathLootTable:\"minecraft:empty\"}",
+    "/effect give @e[tag=sr_flanker] minecraft:slowness infinite 255 true",
+    "/execute positioned @(0,0,-18) run summon minecraft:pillager ~0.5 ~ ~0.5 {Tags:[\"sr_mark\"],NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[0f,0f],HandItems:[{id:\"minecraft:crossbow\",count:1},{}],HandDropChances:[0f,0f],DeathLootTable:\"minecraft:empty\"}"
+  ],
+  "warmup": 2.0,
+  "actions": [
+    {
+      "t": -1.6,
+      "type": "give",
+      "item": "minecraft:arrow",
+      "count": 16,
+      "slot": 9
+    },
+    {
+      "t": -1.0,
+      "type": "look",
+      "lookAt": [
+        0.5,
+        1.4,
+        -17.5
+      ],
+      "dur": 0.5,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 0.3,
+      "type": "use",
+      "hand": "main",
+      "dur": 6.0
+    },
+    {
+      "t": 0.8,
+      "type": "cmd",
+      "cmd": "/effect clear @e[tag=sr_flanker] minecraft:slowness"
+    },
+    {
+      "t": 0.85,
+      "type": "cmd",
+      "cmd": "/effect give @e[tag=sr_flanker] minecraft:slowness infinite 2 true"
+    },
+    {
+      "t": 2.6,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_flanker] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 2.8,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_flanker] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 3.0,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_flanker] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 3.2,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_flanker] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 3.4,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_flanker] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 3.6,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_flanker] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 3.8,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_flanker] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 4.0,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_flanker] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 4.2,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_flanker] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 4.4,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_flanker] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 4.6,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_flanker] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 4.8,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_flanker] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 5.0,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_flanker] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 5.2,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_flanker] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 5.4,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_flanker] minecraft:weakness infinite 9 true"
+    },
+    {
+      "t": 5.6,
+      "type": "cmd",
+      "cmd": "/execute unless entity @s[nbt={HurtTime:0s}] run effect give @e[tag=sr_flanker] minecraft:weakness infinite 9 true"
+    }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "keys": [
+      {
+        "t": 0.0,
+        "pos": [
+          -1.4,
+          2.2,
+          3.4
+        ],
+        "lookAt": [
+          0.6,
+          1.3,
+          -9.0
+        ],
+        "fov": 44,
+        "roll": 0
+      },
+      {
+        "t": 1.6,
+        "pos": [
+          -3.2,
+          1.7,
+          -0.4
+        ],
+        "lookAt": [
+          0.6,
+          1.4,
+          1.0
+        ],
+        "fov": 44,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 2.75,
+        "pos": [
+          -1.9,
+          1.8,
+          -2.8
+        ],
+        "lookAt": [
+          0.6,
+          1.3,
+          2.4
+        ],
+        "fov": 40,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 4.47,
+        "pos": [
+          -4.6,
+          1.5,
+          2.6
+        ],
+        "lookAt": [
+          0.6,
+          1.4,
+          2.6
+        ],
+        "fov": 42,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 7.08,
+        "pos": [
+          -3.4,
+          1.4,
+          1.9
+        ],
+        "lookAt": [
+          0.6,
+          1.25,
+          1.4
+        ],
+        "fov": 40,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 9.0,
+        "pos": [
+          -2.6,
+          1.8,
+          -2.6
+        ],
+        "lookAt": [
+          0.6,
+          1.4,
+          1.4
+        ],
+        "fov": 44,
+        "ease": "outSine"
+      }
+    ],
+    "orbit": null,
+    "shake": 0.03
+  },
+  "timeRemap": [
+    {
+      "at": 0.0,
+      "speed": 1.0
+    },
+    {
+      "at": 2.0,
+      "speed": 0.8
+    },
+    {
+      "at": 3.4,
+      "speed": 0.45
+    },
+    {
+      "at": 5.2,
+      "speed": 0.25
+    },
+    {
+      "at": 7.4,
+      "speed": 0.7
+    }
+  ],
+  "stops": [
+    2.75,
+    4.47,
+    7.08
+  ],
+  "focus": [
+    {
+      "stop": 0,
+      "entity": "tag:sr_flanker",
+      "offset": [
+        0,
+        1.2,
+        0
+      ]
+    },
+    {
+      "stop": 1,
+      "entity": "tag:sr_flanker",
+      "offset": [
+        0,
+        1.6,
+        0
+      ]
+    },
+    {
+      "stop": 2,
+      "entity": "actor",
+      "offset": [
+        0,
+        1.1,
+        0
+      ]
+    }
+  ],
+  "grade": "dramatic",
+  "hud": false,
+  "notes": "Set: minecraft:sparse_jungle at dusk (time 12500), dramatic grade. Flat ground x -7..7, z -20..12 with no jungle bushes or melons on it; prep clears grass, ferns and small flowers. Cast: Cyclops actor at the anchor facing north with a bow and 16 arrows, 22 HP; sr_mark = NoAI, silent pillager 18 blocks north, the lane he watches; vindicator sr_flanker 8 blocks behind him (south) with an iron axe (13 damage on Normal), pinned by hidden Slowness 255 until game 0.8, then hidden Slowness III (about 1.6 blocks/s) so it creeps up from behind. maledictom_combat brawler: between 3 and 4.5 blocks only 'charge' (x1.0) fits, and the slow walk keeps it in that band for many ticks, so the opener is deterministic; overhead_heavy (x1.75, 3 blocks or less) would kill him from behind (13 x 1.75 x 1.3 = 29.6). The bow is held drawn from 0.3 to past the end (focus fills at about 2.8); the flanker is outside the 140-degree front arc (dot < 0.35), so the hit is x1.3 with four damage-indicator particles at chest height, and a hit from behind does not break focus. Expected: charge starts at about game 3.15, hit at about 4.1, 13 x 1.3 = 16.9 damage, 22 -> 5.1 HP. Safety: from 2.6 a poll gives the flanker hidden Weakness X the moment the actor is hurt (no second blow). HUD off (reticle at screen centre). TUNE AFTER TAKE 1: find the hit frame; stop 1 (game 3.6) must fall inside the windup and stop 2 (game 4.4) 0.2-0.4 s after the hit; slide the 0.25 slow motion (game 3.93-4.48) with them."
+}

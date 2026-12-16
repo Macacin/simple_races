@@ -1,0 +1,282 @@
+{
+  "clip": "selenite_pros",
+  "fps": 30,
+  "duration": 9.05,
+  "tickRate": 4,
+  "anchor": [
+    0,
+    64,
+    0
+  ],
+  "dimension": "minecraft:overworld",
+  "time": 14200,
+  "weather": "clear",
+  "race": "selenite",
+  "gamemode": "adventure",
+  "actor": {
+    "pos": [
+      0.5,
+      0,
+      0.5
+    ],
+    "yaw": -90,
+    "pitch": 0,
+    "mainhand": "irons_spellbooks:ice_staff",
+    "offhand": null,
+    "armor": {
+      "head": null,
+      "chest": null,
+      "legs": null,
+      "feet": null
+    }
+  },
+  "prep": [
+    "/difficulty normal",
+    "/gamerule doMobLoot false",
+    "/setblock @(1,2,2) minecraft:light[level=13]",
+    "/setblock @(6,2,-2) minecraft:light[level=10]",
+    "/setblock @(10,2,2) minecraft:light[level=11]",
+    "/execute positioned @(11,0,0) run summon minecraft:vindicator ~0.5 ~ ~0.5 {Tags:[\"prey\"],PersistenceRequired:1b,Rotation:[90f,0f],Health:100f,HandItems:[{id:\"minecraft:iron_axe\",count:1,components:{\"minecraft:attribute_modifiers\":{modifiers:[]}}},{}],attributes:[{id:\"minecraft:generic.max_health\",base:100.0d},{id:\"minecraft:generic.movement_speed\",base:0.0d},{id:\"minecraft:generic.attack_damage\",base:0.0d},{id:\"minecraft:generic.knockback_resistance\",base:1.0d},{id:\"minecraft:generic.follow_range\",base:24.0d}]}"
+  ],
+  "warmup": 14.0,
+  "actions": [
+    {
+      "t": 0.0,
+      "type": "cmd",
+      "cmd": "/attribute @e[tag=prey,limit=1] minecraft:generic.movement_speed base set 0.2"
+    },
+    {
+      "t": 0.0,
+      "type": "look",
+      "lookAt": "tag:prey",
+      "dur": 0.3,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 0.45,
+      "type": "cmd",
+      "cmd": "/cast @s irons_spellbooks:guiding_bolt 1"
+    },
+    {
+      "t": 0.95,
+      "type": "cmd",
+      "cmd": "/cast @s irons_spellbooks:icicle 1"
+    },
+    {
+      "t": 1.45,
+      "type": "cmd",
+      "cmd": "/cast @s irons_spellbooks:guiding_bolt 1"
+    },
+    {
+      "t": 1.95,
+      "type": "cmd",
+      "cmd": "/cast @s irons_spellbooks:icicle 1"
+    },
+    {
+      "t": 2.45,
+      "type": "cmd",
+      "cmd": "/cast @s irons_spellbooks:guiding_bolt 1"
+    },
+    {
+      "t": 2.95,
+      "type": "cmd",
+      "cmd": "/cast @s irons_spellbooks:icicle 1"
+    },
+    {
+      "t": 3.45,
+      "type": "cmd",
+      "cmd": "/cast @s irons_spellbooks:guiding_bolt 1"
+    },
+    {
+      "t": 3.95,
+      "type": "cmd",
+      "cmd": "/cast @s irons_spellbooks:icicle 1"
+    },
+    {
+      "t": 5.6,
+      "type": "cmd",
+      "cmd": "/cast @s irons_spellbooks:icicle 1"
+    }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "keys": [
+      {
+        "t": 0.0,
+        "pos": [
+          -2.6,
+          2.0,
+          -1.6
+        ],
+        "lookAt": [
+          6.0,
+          1.2,
+          0.8
+        ],
+        "fov": 50,
+        "roll": 0
+      },
+      {
+        "t": 2.3,
+        "pos": [
+          -2.6,
+          1.6,
+          2.6
+        ],
+        "lookAt": [
+          2.4,
+          1.0,
+          0.0
+        ],
+        "fov": 42,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3.9,
+        "pos": [
+          -2.8,
+          1.7,
+          2.3
+        ],
+        "lookAt": [
+          2.2,
+          1.0,
+          0.0
+        ],
+        "fov": 41,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 5.14,
+        "pos": [
+          -3.0,
+          1.8,
+          2.0
+        ],
+        "lookAt": [
+          2.0,
+          1.05,
+          0.0
+        ],
+        "fov": 40,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 6.6,
+        "pos": [
+          -2.7,
+          1.6,
+          2.4
+        ],
+        "lookAt": [
+          2.2,
+          1.0,
+          0.1
+        ],
+        "fov": 40,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 7.94,
+        "pos": [
+          -2.2,
+          1.5,
+          2.9
+        ],
+        "lookAt": [
+          2.2,
+          1.0,
+          0.2
+        ],
+        "fov": 40,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 9.05,
+        "pos": [
+          -2.0,
+          1.5,
+          3.1
+        ],
+        "lookAt": [
+          2.3,
+          1.0,
+          0.3
+        ],
+        "fov": 41,
+        "roll": 0,
+        "ease": "outSine"
+      }
+    ],
+    "orbit": null,
+    "shake": 0.0
+  },
+  "timeRemap": [
+    {
+      "at": 0.0,
+      "speed": 1.0
+    },
+    {
+      "at": 3.75,
+      "speed": 0.35,
+      "ramp": 0.2
+    },
+    {
+      "at": 6.421,
+      "speed": 1.0,
+      "ramp": 0.25
+    },
+    {
+      "at": 7.302,
+      "speed": 0.4,
+      "ramp": 0.15
+    },
+    {
+      "at": 8.44,
+      "speed": 1.0,
+      "ramp": 0.2
+    }
+  ],
+  "stops": [
+    2.3,
+    5.14,
+    7.94
+  ],
+  "focus": [
+    {
+      "stop": 0,
+      "entity": "tag:prey",
+      "offset": [
+        0,
+        1.4,
+        0
+      ]
+    },
+    {
+      "stop": 1,
+      "entity": "tag:prey",
+      "offset": [
+        0,
+        1.6,
+        0
+      ]
+    },
+    {
+      "stop": 2,
+      "entity": "tag:prey",
+      "offset": [
+        0,
+        1.2,
+        0
+      ]
+    }
+  ],
+  "grade": "night",
+  "hud": false,
+  "notes": "SET: minecraft:snowy_plains at night (time 14200, clear, night grade): open flat snow at least x -4..13, z -3..4, low horizon, a few spruces far behind the prey. CAST: selenite actor with irons_spellbooks:ice_staff at x 0.5 facing east. Vindicator 'prey' at x 11.5 facing her: 100 HP (below the 150 HP boss threshold, SeleniteRaceMechanics.java:809-814), 0 attack, knockback_resistance 1, follow_range 24, axe stripped. It is pinned during warm-up and released at t=0 with movement_speed 0.2 (~1.8 b/s; each Star Sickness level takes 3% off, StarSicknessEffect.java:16-27). Star #1 exists behind her (warmup 14 s > 300 ticks), and she never moves, so no second star drops. Three light blocks for fill. ACTION: she tracks the prey and casts '/cast @s irons_spellbooks:<spell> 1' every 0.5 s, alternating guiding_bolt and icicle (8 casts, 0.45-3.95). Each hit is star-empowered and adds a Star Sickness stack: END_ROD puff 3+n, blue swirls; hits arrive at least 8 ticks apart, the debounce at :625-631. The 8th hit (~4.15) triggers Star Lunacy for 60 ticks (:654-706): resonate + allay sounds, 28 END_ROD + 24 ENCHANT, target cleared and navigation stopped every tick (StarLunacyEffect.java:31-55), so it drops out of its attack pose and folds its arms. The effect also sets head pitch -78, but vanilla LookControl.tick resets xRot to 0 later in the same tick, so do not count on a visible sky gaze. The charge stops dead ~5 blocks away, stardust trickling from its head. 5.6: one more icicle, the wake-up hit (>= 3 ticks into Lunacy), deals x1.25 + 5 with an amethyst crack and an 18 END_ROD burst (:503-524). The client-side 'warp' of StarLunacyClientRenderer will probably not show on a mob (vanilla sends mid-fight effects only to riders), so the clip relies on the server-side cues. Slow motion 0.35x around Lunacy and 0.4x on the wake-up hit."
+}

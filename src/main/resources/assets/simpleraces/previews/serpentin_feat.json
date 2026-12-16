@@ -1,0 +1,14 @@
+{
+  "clip": "serpentin_feat",
+  "version": 1,
+  "fps": 30,
+  "frames": 210,
+  "duration": 7.0,
+  "renditions": [{"file": "serpentin_feat_720.srv", "width": 1280, "height": 720}, {"file": "serpentin_feat_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [61, 104, 143],
+  "focus": [{"stop": 0, "u": 0.4551, "v": 0.575, "r": 0.5}, {"stop": 1, "u": 0.4689, "v": 0.1982, "r": 0.2059}, {"stop": 2, "u": 0.5462, "v": 0.3303, "r": 0.1696}],
+  "loop": {"start": 0, "end": 210},
+  "poster": 61,
+  "hud": false
+}

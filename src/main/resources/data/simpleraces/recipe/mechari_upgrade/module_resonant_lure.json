@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:and",
+        "values": [
+          { "type": "neoforge:mod_loaded", "modid": "simulated" },
+          { "type": "neoforge:mod_loaded", "modid": "createaddition" }
+        ]
+      }
+    }
+  ],
+  "type": "simpleraces:mechari_upgrade",
+  "ingredients": [
+    { "ingredient": { "item": "create:electron_tube" }, "count": 2 },
+    { "ingredient": { "item": "minecraft:string" }, "count": 8 },
+    { "ingredient": { "item": "create:copper_sheet" }, "count": 2 },
+    { "ingredient": { "item": "minecraft:goat_horn" }, "count": 1 },
+    { "ingredient": { "item": "minecraft:amethyst_shard" }, "count": 4 }
+  ],
+  "sequence": [3, 4, 0, 2],
+  "upgrade_id": "module_resonant_lure",
+  "result": { "count": 1, "id": "simpleraces:first_mechanism" }
+}

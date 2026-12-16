@@ -1,6 +1,5 @@
 package net.simpleraces.client.gui;
 
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.network.chat.Component;
@@ -21,11 +20,9 @@ public class RaceVisualSettingsButtonHandler {
 
 		int x = screen.width / 2 - 155;
 		int y = screen.height / 6 + 144;
-		event.addListener(Button.builder(Component.translatable("options.simpleraces.visual_settings"),
-						button -> screen.getMinecraft().setScreen(new RaceVisualSettingsScreen(screen)))
-				.pos(x, y)
-				.size(150, 20)
-				.build());
+		event.addListener(new RaceVisualSettingsScreen.StoneButton(x, y, 150,
+				Component.translatable("options.simpleraces.visual_settings"),
+				button -> screen.getMinecraft().setScreen(new RaceVisualSettingsScreen(screen)), false));
 	}
 }
 

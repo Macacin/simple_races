@@ -1,0 +1,14 @@
+{
+  "clip": "warlock_feat",
+  "version": 1,
+  "fps": 30,
+  "frames": 258,
+  "duration": 8.6,
+  "renditions": [{"file": "warlock_feat_720.srv", "width": 1280, "height": 720}, {"file": "warlock_feat_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [54, 127, 194],
+  "focus": [{"stop": 0, "u": 0.44, "v": 0.49, "r": 0.33}, {"stop": 1, "u": 0.46, "v": 0.5, "r": 0.18}, {"stop": 2, "u": 0.54, "v": 0.53, "r": 0.24}],
+  "loop": {"start": 0, "end": 258},
+  "poster": 54,
+  "hud": false
+}

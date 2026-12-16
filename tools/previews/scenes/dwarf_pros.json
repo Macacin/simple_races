@@ -1,0 +1,380 @@
+{
+  "clip": "dwarf_pros",
+  "fps": 30,
+  "duration": 8.5,
+  "tickRate": 4,
+  "anchor": [
+    0,
+    64,
+    0
+  ],
+  "dimension": "minecraft:overworld",
+  "time": 6000,
+  "weather": "clear",
+  "race": "dwarf",
+  "gamemode": "survival",
+  "actor": {
+    "pos": [
+      1.0,
+      0,
+      0.6
+    ],
+    "yaw": 0,
+    "pitch": 12,
+    "mainhand": "minecraft:netherite_pickaxe[minecraft:enchantments={levels:{\"minecraft:efficiency\":5}}]",
+    "offhand": null,
+    "armor": {
+      "head": null,
+      "chest": null,
+      "legs": null,
+      "feet": null
+    },
+    "health": 10
+  },
+  "prep": [
+    "/fill @(-3,-1,-5) @(4,-1,0) minecraft:deepslate",
+    "/fill @(-3,0,-5) @(4,3,0) minecraft:cave_air",
+    "/fill @(-3,-1,1) @(4,3,1) minecraft:tuff keep",
+    "/fill @(-1,-1,2) @(2,2,3) minecraft:smooth_basalt keep",
+    "/fill @(0,0,1) @(1,1,1) minecraft:tuff",
+    "/fill @(0,0,2) @(1,1,2) minecraft:smooth_basalt",
+    "/fill @(0,0,3) @(1,1,3) minecraft:calcite",
+    "/fill @(0,0,4) @(1,1,4) minecraft:amethyst_block",
+    "/setblock @(0,1,5) minecraft:amethyst_cluster[facing=south] keep",
+    "/setblock @(1,0,5) minecraft:large_amethyst_bud[facing=south] keep",
+    "/setblock @(-2,2,-3) minecraft:light[level=11]",
+    "/setblock @(3,2,-1) minecraft:light[level=9]",
+    "/setblock @(1,1,8) minecraft:light[level=10] keep"
+  ],
+  "warmup": 2.0,
+  "actions": [
+    {
+      "t": 0.3,
+      "type": "look",
+      "lookAt": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dur": 0.4,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 1.0,
+      "type": "mine",
+      "block": [
+        0,
+        1,
+        1
+      ],
+      "face": "north"
+    },
+    {
+      "t": 1.12,
+      "type": "mine",
+      "block": [
+        1,
+        1,
+        1
+      ],
+      "face": "north"
+    },
+    {
+      "t": 1.24,
+      "type": "mine",
+      "block": [
+        1,
+        0,
+        1
+      ],
+      "face": "north"
+    },
+    {
+      "t": 1.36,
+      "type": "mine",
+      "block": [
+        0,
+        0,
+        1
+      ],
+      "face": "north"
+    },
+    {
+      "t": 1.48,
+      "type": "mine",
+      "block": [
+        0,
+        1,
+        2
+      ],
+      "face": "north"
+    },
+    {
+      "t": 1.6,
+      "type": "mine",
+      "block": [
+        1,
+        1,
+        2
+      ],
+      "face": "north"
+    },
+    {
+      "t": 1.72,
+      "type": "mine",
+      "block": [
+        1,
+        0,
+        2
+      ],
+      "face": "north"
+    },
+    {
+      "t": 1.84,
+      "type": "mine",
+      "block": [
+        0,
+        0,
+        2
+      ],
+      "face": "north"
+    },
+    {
+      "t": 1.96,
+      "type": "mine",
+      "block": [
+        0,
+        1,
+        3
+      ],
+      "face": "north"
+    },
+    {
+      "t": 2.08,
+      "type": "mine",
+      "block": [
+        1,
+        1,
+        3
+      ],
+      "face": "north"
+    },
+    {
+      "t": 2.2,
+      "type": "mine",
+      "block": [
+        1,
+        0,
+        3
+      ],
+      "face": "north"
+    },
+    {
+      "t": 2.32,
+      "type": "mine",
+      "block": [
+        0,
+        0,
+        3
+      ],
+      "face": "north"
+    },
+    {
+      "t": 2.44,
+      "type": "mine",
+      "block": [
+        0,
+        1,
+        4
+      ],
+      "face": "north"
+    },
+    {
+      "t": 2.56,
+      "type": "mine",
+      "block": [
+        1,
+        1,
+        4
+      ],
+      "face": "north"
+    },
+    {
+      "t": 2.68,
+      "type": "mine",
+      "block": [
+        1,
+        0,
+        4
+      ],
+      "face": "north"
+    },
+    {
+      "t": 2.8,
+      "type": "mine",
+      "block": [
+        0,
+        0,
+        4
+      ],
+      "face": "north"
+    },
+    {
+      "t": 3.05,
+      "type": "move",
+      "forward": 1.0,
+      "dur": 0.45
+    },
+    {
+      "t": 3.6,
+      "type": "look",
+      "yaw": 0,
+      "pitch": -14,
+      "dur": 0.6,
+      "ease": "inOutSine"
+    }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "keys": [
+      {
+        "t": 0.0,
+        "pos": [
+          3.6,
+          1.3,
+          -1.4
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          0.6,
+          0.4
+        ],
+        "fov": 46,
+        "roll": 0
+      },
+      {
+        "t": 1.5,
+        "pos": [
+          3.1,
+          1.1,
+          -0.3
+        ],
+        "lookAt": [
+          0.9,
+          0.85,
+          1.1
+        ],
+        "fov": 40,
+        "roll": 0,
+        "ease": "outSine"
+      },
+      {
+        "t": 4.0,
+        "pos": [
+          2.6,
+          1.7,
+          -1.7
+        ],
+        "lookAt": [
+          1.0,
+          0.7,
+          1.6
+        ],
+        "fov": 44,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 5.35,
+        "pos": [
+          1.1,
+          1.45,
+          -1.9
+        ],
+        "lookAt": [
+          1.0,
+          0.9,
+          5.5
+        ],
+        "fov": 46,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 8.5,
+        "pos": [
+          1.0,
+          1.4,
+          -0.5
+        ],
+        "lookAt": [
+          1.0,
+          1.1,
+          6.5
+        ],
+        "fov": 40,
+        "roll": 0,
+        "ease": "inOutSine"
+      }
+    ],
+    "orbit": null,
+    "shake": 0.0
+  },
+  "timeRemap": [
+    {
+      "at": 0.0,
+      "speed": 1.0
+    },
+    {
+      "at": 0.9,
+      "speed": 0.3
+    },
+    {
+      "at": 3.0,
+      "speed": 0.6
+    },
+    {
+      "at": 5.2,
+      "speed": 0.3
+    },
+    {
+      "at": 6.6,
+      "speed": 1.0
+    }
+  ],
+  "stops": [
+    1.5,
+    4.0,
+    5.35
+  ],
+  "focus": [
+    {
+      "stop": 0,
+      "pos": [
+        0.5,
+        1.5,
+        1.0
+      ]
+    },
+    {
+      "stop": 1,
+      "pos": [
+        1.0,
+        1.0,
+        2.5
+      ]
+    },
+    {
+      "stop": 2,
+      "pos": [
+        1.0,
+        1.0,
+        5.0
+      ]
+    }
+  ],
+  "grade": "cool",
+  "hud": false,
+  "notes": "Set: an amethyst geode below Y=0 (anchor.y <= -10 absolute; geodes generate down to Y=-58). Find one while scouting (or run /place feature minecraft:amethyst_geode once during scouting - it is random, so never in prep). Choose the anchor so the dwarf stands in an approach chamber with the geode wall directly south (+Z): z=1 host rock, z=2 smooth basalt, z=3 calcite, z=4 amethyst, hollow from z=5 at x 0..1, y 0..1. Prep re-carves the 8x4x6 chamber (x-3..4, z-5..0) with a deepslate floor, fills only air pockets around the tunnel (keep), rebuilds the 2x2x4 plug from blocks of hardness <= 1.5 (tuff, smooth basalt, calcite, amethyst block: one swing each with Haste II + netherite Efficiency V, DwarfRaceMechanics.java:59-68) and re-hangs two crystals on the plug's inner face; move the plug or the anchor if the hollow starts at another depth. 16 one-tick breaks in 1.8 game seconds. Director: race dwarf with keepRaceSkin=true; the mine action must re-aim within ~2 ticks (widen the 0.12 s spacing if it cannot). Drops are picked up when he walks in."
+}

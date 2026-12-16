@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "simpleraces:item/first_mechanism_detail_mouse_deployed"
+  }
+}

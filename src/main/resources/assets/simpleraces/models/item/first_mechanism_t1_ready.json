@@ -1,0 +1,6 @@
+{
+  "parent": "simpleraces:item/first_mechanism_2d",
+  "textures": {
+    "layer0": "simpleraces:item/first_mechanism_t1_ready"
+  }
+}

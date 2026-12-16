@@ -6,6 +6,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.simpleraces.configuration.SimpleRPGRacesConfiguration;
 import net.simpleraces.network.SimpleracesModVariables;
 
 public class SelectedArachaProcedure {
@@ -15,11 +16,10 @@ public class SelectedArachaProcedure {
 		if (entity instanceof Player _player)
 			_player.closeContainer();
 		if (!SimpleracesModVariables.getPlayerVariables((entity)).selected) {
-			{ SimpleracesModVariables.updatePlayerVariables(entity, capability -> capability.aracha = true); }
-			{ SimpleracesModVariables.updatePlayerVariables(entity, capability -> capability.selected = true); }
+			SimpleracesModVariables.updatePlayerVariables(entity, capability -> capability.selectRace("aracha"));
 			AttributeInstance maxHealthAttr = ((Player) entity).getAttribute(Attributes.MAX_HEALTH);
 			if (maxHealthAttr != null) {
-				double newMax = 16;
+				double newMax = SimpleRPGRacesConfiguration.ARACHA_MAX_HEALTH.get();
 				maxHealthAttr.setBaseValue(newMax);
 				((Player) entity).setHealth((float) newMax);
 			}

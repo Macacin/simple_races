@@ -1,0 +1,14 @@
+{
+  "clip": "merfolk_pros",
+  "version": 1,
+  "fps": 30,
+  "frames": 150,
+  "duration": 5.0,
+  "renditions": [{"file": "merfolk_pros_720.srv", "width": 1280, "height": 720}, {"file": "merfolk_pros_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [64, 99, 141],
+  "focus": [{"stop": 0, "u": 0.67, "v": 0.46, "r": 0.29}, {"stop": 1, "u": 0.56, "v": 0.7, "r": 0.3}, {"stop": 2, "u": 0.63, "v": 0.52, "r": 0.33}],
+  "loop": {"start": 0, "end": 150},
+  "poster": 64,
+  "hud": false
+}

@@ -1,10 +1,7 @@
 package net.simpleraces.network;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.FriendlyByteBuf;
 import net.simpleraces.compat.neoforge.network.NetworkEvent;
-import net.simpleraces.client.SyncVars;
 
 import java.util.UUID;
 import java.util.function.Supplier;
@@ -34,15 +31,14 @@ public class SyncFairyFlightPacket {
     }
 
     public static void handle(SyncFairyFlightPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> {
-            LocalPlayer player = Minecraft.getInstance().player;
-            if (player != null && player.getUUID().equals(msg.playerUUID)) {
-                SyncVars.fairyFlightBar = msg.flightBar;
-                SyncVars.maxFairyFlight = msg.maxFlight;
-                SyncVars.isFairyRecovering = msg.isRecovering;
-            }
-        });
-        ctx.get().setPacketHandled(true);
+        NetworkEvent.Context context = ctx.get();
+        if (context.getDirection() != NetworkEvent.Direction.PLAY_TO_CLIENT) {
+            context.setPacketHandled(true);
+            return;
+        }
+        context.enqueueWork(() -> ClientPacketDispatcher.syncFairyFlight(msg.playerUUID,
+                msg.flightBar, msg.maxFlight, msg.isRecovering));
+        context.setPacketHandled(true);
     }
 }
 

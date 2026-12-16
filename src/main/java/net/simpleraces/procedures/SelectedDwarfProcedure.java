@@ -16,8 +16,7 @@ public class SelectedDwarfProcedure {
 		if (entity instanceof Player _player)
 			_player.closeContainer();
 		if (!SimpleracesModVariables.getPlayerVariables((entity)).selected) {
-			{ SimpleracesModVariables.updatePlayerVariables(entity, capability -> capability.dwarf = true); }
-			{ SimpleracesModVariables.updatePlayerVariables(entity, capability -> capability.selected = true); }
+			SimpleracesModVariables.updatePlayerVariables(entity, capability -> capability.selectRace("dwarf"));
 			AttributeInstance maxHealthAttr = ((Player) entity).getAttribute(Attributes.MAX_HEALTH);
 			if (maxHealthAttr != null) {
 				double newMax = SimpleRPGRacesConfiguration.DWARF_MAX_HEALTH.get();

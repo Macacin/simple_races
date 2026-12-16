@@ -1,0 +1,14 @@
+{
+  "clip": "dwarf_cons",
+  "version": 1,
+  "fps": 30,
+  "frames": 196,
+  "duration": 6.533,
+  "renditions": [{"file": "dwarf_cons_720.srv", "width": 1280, "height": 720}, {"file": "dwarf_cons_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [90, 158, 180],
+  "focus": [{"stop": 0, "u": 0.3972, "v": 0.6311, "r": 0.3859}, {"stop": 1, "u": 0.6834, "v": 0.5635, "r": 0.0952}, {"stop": 2, "u": 0.2118, "v": 0.4628, "r": 0.5}],
+  "loop": {"start": 0, "end": 196},
+  "poster": 90,
+  "hud": false
+}

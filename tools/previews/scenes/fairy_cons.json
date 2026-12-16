@@ -1,0 +1,63 @@
+{
+  "clip": "fairy_cons",
+  "fps": 30,
+  "duration": 7.8,
+  "tickRate": 4,
+  "anchor": [0, 64, 0],
+  "dimension": "minecraft:overworld",
+  "time": 13000,
+  "weather": "clear",
+  "race": "fairy",
+  "gamemode": "survival",
+  "actor": {
+    "pos": [0.5, 0, 0.5],
+    "yaw": 0,
+    "pitch": -12,
+    "mainhand": "minecraft:wooden_sword",
+    "offhand": null,
+    "armor": {"head": null, "chest": null, "legs": null, "feet": null},
+    "health": 8,
+    "keepRaceSkin": true
+  },
+  "prep": [
+    "/difficulty normal",
+    "/execute positioned @(0,0,3) run summon minecraft:zombie ~ ~ ~-0.5 {PersistenceRequired:1b,CanPickUpLoot:0b,IsBaby:0b,Tags:[\"brute\"],Rotation:[180.0f,0.0f],HandItems:[{id:\"minecraft:stone_sword\",count:1},{}],HandDropChances:[0.0f,0.0f],ArmorItems:[{},{},{},{id:\"minecraft:iron_helmet\",count:1}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],attributes:[{id:\"minecraft:generic.attack_damage\",base:3.0d}]}",
+    "/effect give @e[tag=brute] minecraft:slowness infinite 255 true"
+  ],
+  "warmup": 3.0,
+  "actions": [
+    {"t": 0.5, "type": "look", "lookAt": "tag:brute", "lookOffset": [0, 1.65, 0], "dur": 0.7, "ease": "inOutSine"},
+    {"t": 1.4, "type": "cmd", "cmd": "/effect clear @e[tag=brute] minecraft:slowness"},
+    {"t": 2.35, "type": "cmd", "cmd": "/effect give @e[tag=brute] minecraft:slowness infinite 255 true"},
+    {"t": 2.5, "type": "key", "key": "key.jump", "dur": 0.1},
+    {"t": 2.7, "type": "key", "key": "key.jump", "dur": 0.35},
+    {"t": 3.5, "type": "look", "lookAt": "tag:brute", "lookOffset": [0, 1.0, 0], "dur": 0.6, "ease": "inOutSine"}
+  ],
+  "camera": {
+    "interp": "catmull",
+    "keys": [
+      {"t": 0.0, "pos": [-1.4, 0.2, -2.6], "lookAt": [0.5, 0.6, 3.0], "fov": 44, "roll": 0},
+      {"t": 1.3, "pos": [-1.2, 0.22, -2.2], "lookAt": [0.5, 0.6, 2.8], "fov": 42, "roll": 0, "ease": "inOutSine"},
+      {"t": 3.0, "pos": [-4.2, 0.8, 1.0], "lookAt": [0.5, 0.5, 1.0], "fov": 40, "roll": 0, "ease": "inOutCubic"},
+      {"t": 4.15, "pos": [-4.0, 1.1, 0.6], "lookAt": [0.5, 0.7, 0.5], "fov": 42, "roll": 0, "ease": "outSine"},
+      {"t": 6.6, "pos": [-4.4, 2.4, -2.2], "lookAt": [0.3, 2.05, 0.4], "fov": 52, "roll": 0, "ease": "inOutSine"},
+      {"t": 7.8, "pos": [-4.2, 3.0, -3.0], "lookAt": [0.3, 2.0, 0.5], "fov": 52, "roll": 0, "ease": "inOutSine"}
+    ],
+    "orbit": null,
+    "shake": 0.03
+  },
+  "timeRemap": [
+    {"at": 0.0, "speed": 1.0},
+    {"at": 1.75, "speed": 0.25},
+    {"at": 4.15, "speed": 1.0}
+  ],
+  "stops": [1.3, 3.6, 6.6],
+  "focus": [
+    {"stop": 0, "entity": "actor", "offset": [0, 0.45, 0]},
+    {"stop": 1, "entity": "actor", "offset": [0, 0.45, 0]},
+    {"stop": 2, "entity": "actor", "offset": [0, 0.45, 0]}
+  ],
+  "grade": "dramatic",
+  "hud": false,
+  "notes": "Set: plains or village outskirts at dusk (time 13000, after sunset so the zombie does not burn; the iron helmet is a second guard). Flat grass x -6..3, z -5..5, nothing taller than ankle height (low camera at 0.2 blocks); a village silhouette or lone tree on the horizon to the north-west is welcome. Fairy at the anchor facing south (8 HP, wooden sword); zombie (tag brute, stone sword, attack_damage base 3, adult, no loot pickup) 2.5 blocks south facing her, pinned by Slowness 255 until game 1.4. It closes in and lands one blow at ~game 2.0-2.2: 3 + 4 = 7 damage on Normal leaves her at 1 HP (half a heart) and knocks her back; at 2.35 the zombie is frozen again (a second blow would kill and the director's immediate respawn would ruin the take). She double-taps jump at 2.5/2.7 and climbs out of reach. MUST be difficulty normal (hard = 10.5 damage = death). Retake if the blow lands later than game 2.3 or she dies. Stop 1 (out 3.6 = game 2.21) covers a blow anywhere in game 2.0-2.21; re-time it from meta.json if the blow lands later. actor.keepRaceSkin true (fairy race skin), survival."
+}

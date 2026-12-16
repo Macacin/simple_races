@@ -50,6 +50,9 @@ public final class GargoyleRaceMechanics {
     private static final String LAST_X_TAG = "simpleraces_gargoyle_last_x";
     private static final String LAST_Z_TAG = "simpleraces_gargoyle_last_z";
     private static final String STONEGUARD_ENTER_TICK_TAG = "simpleraces_gargoyle_stoneguard_enter_tick";
+    private static final String CRACKED_WEAKNESS_UNTIL_TAG = "simpleraces_gargoyle_cracked_weakness_until";
+    private static final String CRACKED_FATIGUE_UNTIL_TAG = "simpleraces_gargoyle_cracked_fatigue_until";
+    private static final String CRACKED_SLOWNESS_UNTIL_TAG = "simpleraces_gargoyle_cracked_slowness_until";
 
     private static final int OAKENING_I_TICKS = 20 * 20;
     private static final int OAKENING_II_TICKS = 20 * 40;
@@ -118,7 +121,7 @@ public final class GargoyleRaceMechanics {
 
         if (stance == STONEGUARD) {
             if (hasTransition(player)) {
-                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 2, false, false));
+                RaceEffects.refresh(player, MobEffects.MOVEMENT_SLOWDOWN, 5, 2);
             } else if (shouldStartStoneguardBreak(player, still)) {
                 startTransition(player, TALON);
             }
@@ -167,11 +170,11 @@ public final class GargoyleRaceMechanics {
             data.putInt(LAST_PETRIFICATION_SOUND_STAGE_TAG, petrification);
         }
         if (petrification >= 1) {
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 0, false, false));
+            RaceEffects.refresh(player, MobEffects.MOVEMENT_SLOWDOWN, 10, 0);
         }
         if (petrification >= 2) {
-            player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 10, 0, false, false));
-            player.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 10, 0, false, false));
+            RaceEffects.refresh(player, MobEffects.WEAKNESS, 10, 0);
+            RaceEffects.refresh(player, MobEffects.DIG_SLOWDOWN, 10, 0);
         }
 
         applyAttributeModifiers(player, stance);
@@ -318,6 +321,16 @@ public final class GargoyleRaceMechanics {
         }
     }
 
+    /** Rebuilds transient stance attributes after a reconnect without advancing stance logic. */
+    public static void restoreAttributes(Player player) {
+        int stance = getStance(player);
+        if (stance == 0) {
+            setStance(player, STONEGUARD);
+            stance = STONEGUARD;
+        }
+        applyAttributeModifiers(player, stance);
+    }
+
     private static float getTalonDamageMultiplier(Player player, LivingEntity target) {
         if (!RaceTargetingHelper.canApplyNegativeRaceEffect(player, target)) {
             return 1.0f;
@@ -384,6 +397,10 @@ public final class GargoyleRaceMechanics {
         player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0, false, false));
         player.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 100, 1, false, false));
         player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1, false, false));
+        long now = player.level().getGameTime();
+        player.getPersistentData().putLong(CRACKED_WEAKNESS_UNTIL_TAG, now + 100L);
+        player.getPersistentData().putLong(CRACKED_FATIGUE_UNTIL_TAG, now + 100L);
+        player.getPersistentData().putLong(CRACKED_SLOWNESS_UNTIL_TAG, now + 60L);
     }
 
     public static int getStance(Player player) {

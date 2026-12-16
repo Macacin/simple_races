@@ -1,0 +1,304 @@
+{
+  "clip": "serpentin_feat",
+  "fps": 30,
+  "duration": 7.0,
+  "tickRate": 5,
+  "anchor": [
+    0,
+    64,
+    0
+  ],
+  "dimension": "minecraft:overworld",
+  "time": 11300,
+  "weather": "clear",
+  "race": "serpentin",
+  "gamemode": "survival",
+  "actor": {
+    "pos": [
+      0.5,
+      0,
+      1.5
+    ],
+    "yaw": -60,
+    "pitch": 0,
+    "mainhand": "minecraft:potion[potion_contents={potion:\"minecraft:leaping\"}]",
+    "offhand": null,
+    "armor": {
+      "head": null,
+      "chest": null,
+      "legs": null,
+      "feet": null
+    },
+    "health": 20
+  },
+  "prep": [
+    "/difficulty normal",
+    "/effect give @s minecraft:resistance infinite 3 true",
+    "/fill @(-2,0,-3) @(2,1,-1) minecraft:mossy_cobblestone",
+    "/fill @(-2,2,-3) @(2,2,-1) minecraft:moss_block",
+    "/setblock @(-2,1,-1) minecraft:mossy_stone_bricks",
+    "/setblock @(1,1,-1) minecraft:mossy_stone_bricks",
+    "/setblock @(2,0,-1) minecraft:cracked_stone_bricks",
+    "/fill @(-2,3,-3) @(2,6,-1) minecraft:air",
+    "/fill @(-3,-1,0) @(3,-1,10) minecraft:grass_block replace minecraft:water",
+    "/fill @(-3,0,0) @(3,3,10) minecraft:air replace #minecraft:replaceable",
+    "/execute positioned @(-2,0,7) run summon minecraft:vindicator ~0.5 ~ ~0.5 {Tags:[v1],NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Health:24f,HandItems:[{id:\"minecraft:iron_axe\",count:1},{}],HandDropChances:[0f,0f]}",
+    "/execute positioned @(1,0,8) run summon minecraft:vindicator ~0.5 ~ ~0.5 {Tags:[v2],NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Health:24f,HandItems:[{id:\"minecraft:iron_axe\",count:1},{}],HandDropChances:[0f,0f]}"
+  ],
+  "warmup": 1.0,
+  "actions": [
+    {
+      "t": -0.5,
+      "type": "give",
+      "item": "minecraft:splash_potion[potion_contents={potion:\"minecraft:strong_slowness\"}]",
+      "count": 1,
+      "slot": 1
+    },
+    {
+      "t": 0.1,
+      "type": "use",
+      "hand": "main",
+      "dur": 1.7
+    },
+    {
+      "t": 1.9,
+      "type": "cmd",
+      "cmd": "/data merge entity @e[tag=v1,limit=1] {NoAI:0b}"
+    },
+    {
+      "t": 1.9,
+      "type": "cmd",
+      "cmd": "/data merge entity @e[tag=v2,limit=1] {NoAI:0b}"
+    },
+    {
+      "t": 1.9,
+      "type": "look",
+      "yaw": 180,
+      "pitch": -20,
+      "dur": 0.35,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 2.3,
+      "type": "move",
+      "forward": 1,
+      "jump": true,
+      "dur": 0.15
+    },
+    {
+      "t": 2.45,
+      "type": "move",
+      "forward": 1,
+      "dur": 0.6
+    },
+    {
+      "t": 3.15,
+      "type": "look",
+      "yaw": 0,
+      "pitch": 50,
+      "dur": 0.35,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 3.3,
+      "type": "hotbar",
+      "slot": 1
+    },
+    {
+      "t": 3.55,
+      "type": "use",
+      "hand": "main",
+      "dur": 0.1,
+      "target": "tag:v1"
+    },
+    {
+      "t": 4.3,
+      "type": "look",
+      "yaw": 10,
+      "pitch": 35,
+      "dur": 0.8,
+      "ease": "inOutSine"
+    }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "keys": [
+      {
+        "t": 0.0,
+        "pos": [
+          4.0,
+          1.5,
+          3.2
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          1.4,
+          0
+        ],
+        "fov": 42
+      },
+      {
+        "t": 1.8,
+        "pos": [
+          3.0,
+          1.6,
+          2.6
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          1.45,
+          0
+        ],
+        "fov": 36,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 2.45,
+        "pos": [
+          5.0,
+          1.7,
+          2.2
+        ],
+        "lookAt": "actor",
+        "fov": 52,
+        "ease": "inOutSine",
+        "lookOffset": [
+          0,
+          0.9,
+          0
+        ]
+      },
+      {
+        "t": 3.45,
+        "pos": [
+          6.0,
+          3.0,
+          1.4
+        ],
+        "lookAt": "actor",
+        "fov": 54,
+        "ease": "inOutSine",
+        "lookOffset": [
+          0,
+          0.9,
+          0
+        ]
+      },
+      {
+        "t": 3.95,
+        "pos": [
+          4.2,
+          4.6,
+          -0.6
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          1.1,
+          0
+        ],
+        "fov": 48,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 4.4,
+        "pos": [
+          1.8,
+          5.7,
+          -2.3
+        ],
+        "lookAt": [
+          0.6,
+          0.6,
+          2.4
+        ],
+        "fov": 54,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 4.75,
+        "pos": [
+          1.7,
+          5.5,
+          -2.0
+        ],
+        "lookAt": [
+          0.6,
+          0.5,
+          2.3
+        ],
+        "fov": 52
+      },
+      {
+        "t": 7.0,
+        "pos": [
+          2.6,
+          6.4,
+          -2.9
+        ],
+        "lookAt": [
+          0.6,
+          0.6,
+          2.8
+        ],
+        "fov": 56,
+        "ease": "outSine"
+      }
+    ],
+    "orbit": null,
+    "shake": 0.02
+  },
+  "timeRemap": [
+    {
+      "at": 0.0,
+      "speed": 1.0
+    },
+    {
+      "at": 2.45,
+      "speed": 0.3
+    },
+    {
+      "at": 3.75,
+      "speed": 1.0
+    }
+  ],
+  "stops": [
+    2.05,
+    3.45,
+    4.75
+  ],
+  "focus": [
+    {
+      "stop": 0,
+      "entity": "actor",
+      "offset": [
+        0,
+        1.4,
+        0
+      ]
+    },
+    {
+      "stop": 1,
+      "entity": "actor",
+      "offset": [
+        0,
+        0.9,
+        0
+      ]
+    },
+    {
+      "stop": 2,
+      "entity": "tag:v1",
+      "offset": [
+        0,
+        1.0,
+        0
+      ]
+    }
+  ],
+  "grade": "warm",
+  "hud": false,
+  "notes": "SET: swamp at golden hour (/locate biome minecraft:swamp), ideally with a swamp hut (/locate structure minecraft:swamp_hut) 10-15 blocks away in the background. ANCHOR = the dry ground surface at the take-off spot (ground blocks dy=-1). Prep builds a 5x3 mossy ruin foundation (x -2..2, z -3..-1) whose top is EXACTLY dy=3, with air above it. That height is the proof: a plain Potion of Leaping becomes Jump Boost III for a serpentin (RaceLegacyStatusMechanics.java:62-63, +2 levels), which jumps ~3.29 blocks, while Leaping I/II reach only ~1.84/2.52, so no other race can make this jump. The actor takes off at z=1.5 (hitbox 1.2 blocks from the face) walking north, so the feet are above 3.0 before the body reaches the wall. Do not stand it closer, or it bonks the face. The lane south of the ruin (x -3..3, z 0..10) must be flat and dry for the vindicators (prep fills water holes and strips grass/flowers). Vindicators (iron axes) are summoned frozen and released at game 1.9, so they reach the wall base just after the leap. The splash of Strong Slowness (Slowness IV) is thrown down at v1 from the ledge; both should be inside the 4-block splash radius and visibly crawl. The x2 durations (drink and splash) are text-only. Test once that a plain Jump Boost I jump fails on this wall. Hidden Resistance IV only matters if the leap fails. Retime the stops from meta.json after take 1."
+}

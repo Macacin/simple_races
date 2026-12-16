@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:and",
+        "values": [
+          { "type": "neoforge:mod_loaded", "modid": "moreburners" },
+          { "type": "neoforge:mod_loaded", "modid": "protection_pixel" },
+          { "type": "neoforge:mod_loaded", "modid": "traveloptics" },
+          { "type": "neoforge:mod_loaded", "modid": "alexscaves" },
+          { "type": "neoforge:mod_loaded", "modid": "cataclysm" }
+        ]
+      }
+    }
+  ],
+  "type": "simpleraces:mechari_upgrade",
+  "ingredients": [
+    {
+      "ingredient": { "item": "create:sturdy_sheet" },
+      "count": 4
+    },
+    {
+      "ingredient": { "item": "minecraft:netherite_ingot" },
+      "count": 1
+    },
+    {
+      "ingredient": { "item": "minecraft:obsidian" },
+      "count": 16
+    },
+    {
+      "ingredient": { "item": "create:brass_casing" },
+      "count": 4
+    },
+    {
+      "ingredient": { "item": "minecraft:nether_star" },
+      "count": 1
+    }
+  ],
+  "sequence": [2, 0, 4, 3],
+  "upgrade_id": "reinforced_core",
+  "result": {
+    "count": 1,
+    "id": "simpleraces:first_mechanism"
+  }
+}

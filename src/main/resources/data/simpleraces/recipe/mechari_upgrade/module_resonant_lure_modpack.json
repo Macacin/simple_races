@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "simulated" },
+    { "type": "neoforge:mod_loaded", "modid": "createaddition" }
+  ],
+  "type": "simpleraces:mechari_upgrade",
+  "ingredients": [
+    { "ingredient": { "item": "simulated:spring" }, "count": 1 },
+    { "ingredient": { "item": "createaddition:capacitor" }, "count": 1 },
+    { "ingredient": { "item": "createaddition:copper_wire" }, "count": 8 },
+    { "ingredient": { "item": "minecraft:goat_horn" }, "count": 1 },
+    { "ingredient": { "item": "minecraft:echo_shard" }, "count": 1 }
+  ],
+  "sequence": [3, 4, 0, 1],
+  "upgrade_id": "module_resonant_lure",
+  "result": { "count": 1, "id": "simpleraces:first_mechanism" }
+}

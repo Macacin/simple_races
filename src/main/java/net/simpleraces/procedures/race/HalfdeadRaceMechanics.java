@@ -40,7 +40,7 @@ public final class HalfdeadRaceMechanics {
         );
 
         for (LivingEntity mob : nearbyMobs) {
-            float damage = SimpleRPGRacesConfiguration.HALFDEAD_AURA_DAMAGE.get().floatValue();
+            float damage = (float) SimpleRPGRacesConfiguration.getHalfdeadAuraDamage();
             if (!hasClearAuraPath(level, player, mob)) {
                 damage *= 0.2f;
             }

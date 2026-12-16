@@ -1,0 +1,14 @@
+{
+  "clip": "orc_pros",
+  "version": 1,
+  "fps": 30,
+  "frames": 225,
+  "duration": 7.5,
+  "renditions": [{"file": "orc_pros_720.srv", "width": 1280, "height": 720}, {"file": "orc_pros_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [86, 132, 190],
+  "focus": [{"stop": 0, "u": 0.574, "v": 0.56, "r": 0.2}, {"stop": 1, "u": 0.4, "v": 0.29, "r": 0.29}, {"stop": 2, "u": 0.547, "v": 0.25, "r": 0.26}],
+  "loop": {"start": 0, "end": 225},
+  "poster": 86,
+  "hud": false
+}

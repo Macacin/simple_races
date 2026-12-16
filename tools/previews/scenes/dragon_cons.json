@@ -1,0 +1,256 @@
+{
+  "clip": "dragon_cons",
+  "fps": 30,
+  "duration": 8.4,
+  "tickRate": 5,
+  "anchor": [
+    0,
+    64,
+    0
+  ],
+  "dimension": "minecraft:overworld",
+  "time": 1200,
+  "weather": "clear",
+  "race": "dragon",
+  "gamemode": "survival",
+  "actor": {
+    "pos": [
+      0.5,
+      0,
+      -1.5
+    ],
+    "yaw": 0,
+    "pitch": 12,
+    "mainhand": null,
+    "offhand": null,
+    "armor": {
+      "head": null,
+      "chest": null,
+      "legs": null,
+      "feet": null
+    },
+    "health": 20
+  },
+  "prep": [
+    "/difficulty normal",
+    "/gamerule randomTickSpeed 0",
+    "/fill @(-2,-1,-4) @(2,-1,0) minecraft:snow_block",
+    "/fill @(-2,0,-4) @(2,2,0) minecraft:air",
+    "/fill @(-3,-2,1) @(3,-2,8) minecraft:gravel",
+    "/fill @(-3,-1,1) @(3,-1,8) minecraft:water",
+    "/fill @(-3,0,1) @(3,3,8) minecraft:air"
+  ],
+  "warmup": 1.0,
+  "actions": [
+    {
+      "t": 0.35,
+      "type": "move",
+      "forward": 1.0,
+      "dur": 1.15
+    },
+    {
+      "t": 2.9,
+      "type": "look",
+      "yaw": -15,
+      "pitch": 32,
+      "dur": 1.1,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 4.6,
+      "type": "look",
+      "yaw": 10,
+      "pitch": 14,
+      "dur": 0.9,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 6.4,
+      "type": "look",
+      "yaw": 180,
+      "pitch": 10,
+      "dur": 0.4,
+      "ease": "outCubic"
+    },
+    {
+      "t": 6.75,
+      "type": "move",
+      "forward": 1.0,
+      "jump": true,
+      "dur": 0.95
+    }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "shake": 0.03,
+    "keys": [
+      {
+        "t": 0.0,
+        "pos": [
+          3.2,
+          1.0,
+          4.6
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          1.1,
+          0
+        ],
+        "fov": 46,
+        "roll": 0
+      },
+      {
+        "t": 2.0,
+        "pos": [
+          2.8,
+          0.55,
+          5.2
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          0.9,
+          0
+        ],
+        "fov": 42,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3.4,
+        "pos": [
+          -0.8,
+          0.7,
+          5.6
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          0.9,
+          0
+        ],
+        "fov": 40,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 4.6,
+        "pos": [
+          -2.0,
+          0.8,
+          4.6
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          1.0,
+          0
+        ],
+        "fov": 36,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 5.6,
+        "pos": [
+          -1.9,
+          0.75,
+          4.8
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          1.0,
+          0
+        ],
+        "fov": 34,
+        "ease": "outCubic"
+      },
+      {
+        "t": 7.0,
+        "pos": [
+          -1.7,
+          2.2,
+          5.8
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          1.0,
+          0
+        ],
+        "fov": 42,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 8.4,
+        "pos": [
+          -1.3,
+          3.0,
+          5.2
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          1.0,
+          0
+        ],
+        "fov": 44,
+        "ease": "outSine"
+      }
+    ]
+  },
+  "timeRemap": [
+    {
+      "at": 0.0,
+      "speed": 0.9
+    },
+    {
+      "at": 2.0,
+      "speed": 1.5
+    },
+    {
+      "at": 4.7,
+      "speed": 0.4
+    },
+    {
+      "at": 6.33,
+      "speed": 1.0
+    }
+  ],
+  "stops": [
+    1.78,
+    5.63,
+    7.88
+  ],
+  "focus": [
+    {
+      "stop": 0,
+      "entity": "actor",
+      "offset": [
+        0,
+        0.4,
+        0
+      ]
+    },
+    {
+      "stop": 1,
+      "entity": "actor",
+      "offset": [
+        0,
+        1.0,
+        0
+      ]
+    },
+    {
+      "stop": 2,
+      "entity": "actor",
+      "offset": [
+        0,
+        1.0,
+        0
+      ]
+    }
+  ],
+  "grade": "cool",
+  "hud": false,
+  "notes": "SET: minecraft:frozen_river at sunrise; anchor on the shore so the river lies to the south (+Z). Prep makes a snow bank (dy -1, dz -4..0) and carves a 7x8 wading channel: gravel floor at dy -2, 1-block-deep water at dy -1, air above, so the depth is identical every take; randomTickSpeed 0 stops the channel from freezing over mid-take. Weather stays clear on purpose: rain does NOT hurt (DragonRaceMechanics checks isInWater only). BEATS: the dragon wades in (~game 1.2 = first wet tick), stands 5 s (sped up 1.5x on screen), first 1 HP hurt flash exactly 100 ticks after the first wet tick (stop 1), turns and climbs out with jump, a second flash 1 s later if still wet, then nothing more on the bank (stop 2). Tune: read the first wet tick from meta.json/footage and set stop 1 to it + 5.00 game s. hud false keeps it cinematic; hud true would add the frost vignette countdown and half-heart drops but needs the OverlayRenderer strobe fix."
+}

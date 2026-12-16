@@ -1,0 +1,248 @@
+{
+  "clip": "gargoyle_cons",
+  "fps": 30,
+  "duration": 9.0,
+  "tickRate": 5,
+  "anchor": [
+    0,
+    64,
+    0
+  ],
+  "dimension": "minecraft:overworld",
+  "time": 6000,
+  "weather": "clear",
+  "race": "gargoyle",
+  "gamemode": "survival",
+  "actor": {
+    "pos": [
+      0.0,
+      0,
+      0.5
+    ],
+    "yaw": 90,
+    "pitch": 6,
+    "mainhand": null,
+    "offhand": null,
+    "armor": {
+      "head": null,
+      "chest": null,
+      "legs": null,
+      "feet": null
+    },
+    "health": 20
+  },
+  "prep": [
+    "/difficulty normal",
+    "/fill @(-8,0,-2) @(3,3,3) minecraft:air",
+    "/setblock @(-2,0,-2) minecraft:lantern",
+    "/setblock @(2,0,3) minecraft:lantern",
+    "/execute positioned @(-7,0,0) run summon minecraft:zombie ~0.5 ~ ~0.5 {Tags:[\"sr_zed\"],NoAI:1b,PersistenceRequired:1b,IsBaby:0b,CanPickUpLoot:0b,Rotation:[-90f,0f]}"
+  ],
+  "warmup": 49.0,
+  "actions": [
+    {
+      "t": -48.2,
+      "type": "tp",
+      "pos": [
+        0.5,
+        0,
+        0.5
+      ],
+      "yaw": 90,
+      "pitch": 6
+    },
+    {
+      "t": -3.0,
+      "type": "cmd",
+      "cmd": "/effect give @e[tag=sr_zed] minecraft:slowness 30 9 true"
+    },
+    {
+      "t": -2.9,
+      "type": "cmd",
+      "cmd": "/data merge entity @e[tag=sr_zed,limit=1] {NoAI:0b}"
+    },
+    {
+      "t": 1.2,
+      "type": "move",
+      "sneak": true,
+      "dur": 3.8
+    },
+    {
+      "t": 1.3,
+      "type": "cmd",
+      "cmd": "/effect clear @e[tag=sr_zed] minecraft:slowness"
+    }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "shake": 0.03,
+    "keys": [
+      {
+        "t": 0.0,
+        "pos": [
+          2.6,
+          1.9,
+          3.8
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          -0.8,
+          1.0,
+          0
+        ],
+        "fov": 50,
+        "roll": 0
+      },
+      {
+        "t": 1.3,
+        "pos": [
+          2.2,
+          1.7,
+          3.3
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          -0.4,
+          1.0,
+          0
+        ],
+        "fov": 44,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3.6,
+        "pos": [
+          1.0,
+          1.5,
+          4.0
+        ],
+        "lookAt": [
+          -1.4,
+          1.0,
+          0.5
+        ],
+        "fov": 48,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 4.6,
+        "pos": [
+          0.8,
+          1.4,
+          3.9
+        ],
+        "lookAt": [
+          -0.8,
+          1.0,
+          0.5
+        ],
+        "fov": 44,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 6.0,
+        "pos": [
+          1.4,
+          1.6,
+          3.7
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          -0.6,
+          1.0,
+          0
+        ],
+        "fov": 42,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 7.6,
+        "pos": [
+          1.9,
+          1.5,
+          4.0
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          -0.9,
+          1.0,
+          0
+        ],
+        "fov": 44,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 9.0,
+        "pos": [
+          2.4,
+          1.8,
+          4.4
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          -0.8,
+          1.0,
+          0
+        ],
+        "fov": 46,
+        "ease": "outSine"
+      }
+    ]
+  },
+  "timeRemap": [
+    {
+      "at": 0.0,
+      "speed": 0.8
+    },
+    {
+      "at": 1.5,
+      "speed": 1.3
+    },
+    {
+      "at": 3.6,
+      "speed": 0.5
+    },
+    {
+      "at": 4.8,
+      "speed": 1.0
+    }
+  ],
+  "stops": [
+    1.31,
+    6.02,
+    7.62
+  ],
+  "focus": [
+    {
+      "stop": 0,
+      "entity": "actor",
+      "offset": [
+        0,
+        1.0,
+        0
+      ]
+    },
+    {
+      "stop": 1,
+      "entity": "actor",
+      "offset": [
+        0,
+        1.0,
+        0
+      ]
+    },
+    {
+      "stop": 2,
+      "entity": "actor",
+      "offset": [
+        0,
+        1.0,
+        0
+      ]
+    }
+  ],
+  "grade": "dramatic",
+  "hud": true,
+  "notes": "SET: minecraft:dripstone_caves chamber, flat stone floor strip ~12x5 (x -8..3) with dripstone columns behind, two floor lanterns from prep as the only practical light (no night vision: it would flatten the image). CAST: sr_zed = adult zombie, NoAI until t=-2.9, then AI with hidden Slowness X (acquires the gargoyle, stays 7 blocks away), released at t=1.3. PETRIFICATION: t=-48.2 teleport = forced Stoneguard break -> Talon (-45.15) -> 6 s still -> Stoneguard at about -39.15 with stance ticks 0, so stage I starts at -19.15 and stage II (800 ticks) lands at about +0.85: stance-panel bar fully filled, stone border overlay on screen (stop 0). CRACK: crouched since 1.2, the zombie's first blow (only 'maul' fits at 2.8-3.2 blocks: 26-tick telegraph, 1.4 lunge) lands about game 4.45 -> Grotesque, riposte window opens; the gargoyle does NOT counter, sneak released at 5.0, so 21 ticks after the hit Cracked Visage fires and the stance is forced to Spirewing: hearts drop from 9 to 5 containers, panel face switches, bar resets (stop 1). FRAGILE: the next zombie blow hits a standing Spirewing gargoyle for +30% (stop 2); its timing is random (attack choice), set stop 2 from meta.json on the frame the hearts drop. HUD: needs the OverlayRenderer strobe fix (petrification border) and GUI scale 5-6 at 2560x1440. Warm-up is 49 game s; run it at full tick rate if the director allows.",
+  "guiScale": 6
+}

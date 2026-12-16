@@ -4,6 +4,9 @@
  */
 package net.simpleraces.init;
 
+
+import net.simpleraces.client.model.ClockworkMouseModel;
+import net.simpleraces.client.model.SwiftOrnithopterModel;
 import net.simpleraces.client.renderer.*;
 
 import net.neoforged.fml.common.Mod;
@@ -28,6 +31,19 @@ public class SimpleracesModEntityRenderers {
 		event.registerEntityRenderer(SimpleracesModEntities.ARACHA_MODEL.get(), ArachaModelRenderer::new);
 		event.registerEntityRenderer(SimpleracesModEntities.GARGOYLE_MODEL.get(), GargoyleModelRenderer::new);
 		event.registerEntityRenderer(SimpleracesModEntities.HUMAN_MODEL.get(), HumanModelRenderer::new);
+		event.registerEntityRenderer(SimpleracesModEntities.WARLOCK_MODEL.get(), WarlockModelRenderer::new);
+		event.registerEntityRenderer(SimpleracesModEntities.MECHARI_MODEL.get(), MechariModelRenderer::new);
+		event.registerEntityRenderer(SimpleracesModEntities.SELENITE_MODEL.get(), SeleniteModelRenderer::new);
+		event.registerEntityRenderer(SimpleracesModEntities.CYCLOPS_MODEL.get(), CyclopsModelRenderer::new);
+		event.registerEntityRenderer(SimpleracesModEntities.SELENITE_STAR.get(), SeleniteStarRenderer::new);
+		event.registerEntityRenderer(SimpleracesModEntities.CLOCKWORK_MOUSE.get(), ClockworkMouseRenderer::new);
+		event.registerEntityRenderer(SimpleracesModEntities.SWIFT_ORNITHOPTER.get(), SwiftOrnithopterRenderer::new);
+	}
+
+	@SubscribeEvent
+	public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+		event.registerLayerDefinition(ClockworkMouseModel.LAYER_LOCATION, ClockworkMouseModel::createBodyLayer);
+		event.registerLayerDefinition(SwiftOrnithopterModel.LAYER_LOCATION, SwiftOrnithopterModel::createBodyLayer);
 	}
 }
 

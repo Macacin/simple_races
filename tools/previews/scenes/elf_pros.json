@@ -1,0 +1,285 @@
+{
+  "clip": "elf_pros",
+  "fps": 30,
+  "duration": 9.3,
+  "tickRate": 4,
+  "anchor": [
+    0,
+    64,
+    0
+  ],
+  "dimension": "minecraft:overworld",
+  "time": 18000,
+  "weather": "clear",
+  "race": "elf",
+  "gamemode": "survival",
+  "actor": {
+    "pos": [
+      0.5,
+      0,
+      0.5
+    ],
+    "yaw": 180,
+    "pitch": 4,
+    "mainhand": "minecraft:bow",
+    "offhand": null,
+    "armor": {
+      "head": null,
+      "chest": null,
+      "legs": null,
+      "feet": null
+    },
+    "health": 16,
+    "keepRaceSkin": true
+  },
+  "prep": [
+    "/difficulty normal",
+    "/gamerule doMobLoot false",
+    "/give @s minecraft:arrow 16",
+    "/summon minecraft:spider @(1,0,-8) {NoAI:1b,PersistenceRequired:1b,Tags:[\"prey\"],Rotation:[0.0f,0.0f]}",
+    "/setblock @(1,0,-7) minecraft:fern",
+    "/setblock @(0,0,-8) minecraft:fern",
+    "/setblock @(2,0,-8) minecraft:fern",
+    "/execute positioned @(-8,0,-14) positioned over motion_blocking_no_leaves run place feature minecraft:dark_oak ~ ~ ~",
+    "/execute positioned @(-5,0,-13) positioned over motion_blocking_no_leaves run place feature minecraft:oak ~ ~ ~",
+    "/execute positioned @(-3,0,-17) positioned over motion_blocking_no_leaves run place feature minecraft:dark_oak ~ ~ ~",
+    "/execute positioned @(4,0,-13) positioned over motion_blocking_no_leaves run place feature minecraft:oak ~ ~ ~",
+    "/execute positioned @(6,0,-16) positioned over motion_blocking_no_leaves run place feature minecraft:dark_oak ~ ~ ~",
+    "/execute positioned @(9,0,-14) positioned over motion_blocking_no_leaves run place feature minecraft:oak ~ ~ ~",
+    "/execute positioned @(-7,0,-20) positioned over motion_blocking_no_leaves run place feature minecraft:dark_oak ~ ~ ~",
+    "/execute positioned @(-3,0,-22) positioned over motion_blocking_no_leaves run place feature minecraft:oak ~ ~ ~",
+    "/execute positioned @(3,0,-20) positioned over motion_blocking_no_leaves run place feature minecraft:dark_oak ~ ~ ~",
+    "/execute positioned @(7,0,-22) positioned over motion_blocking_no_leaves run place feature minecraft:oak ~ ~ ~",
+    "/execute positioned @(-10,0,-18) positioned over motion_blocking_no_leaves run place feature minecraft:dark_oak ~ ~ ~",
+    "/execute positioned @(10,0,-19) positioned over motion_blocking_no_leaves run place feature minecraft:dark_oak ~ ~ ~",
+    "/execute positioned @(-2,0,-26) positioned over motion_blocking_no_leaves run place feature minecraft:oak ~ ~ ~",
+    "/execute positioned @(3,0,-26) positioned over motion_blocking_no_leaves run place feature minecraft:oak ~ ~ ~"
+  ],
+  "warmup": 3.0,
+  "actions": [
+    {
+      "t": 0.4,
+      "type": "use",
+      "hand": "main",
+      "dur": 1.3,
+      "target": "tag:prey"
+    },
+    {
+      "t": 2.3,
+      "type": "use",
+      "hand": "main",
+      "dur": 1.2,
+      "target": "tag:prey"
+    },
+    {
+      "t": 4.0,
+      "type": "look",
+      "yaw": 180,
+      "pitch": 0,
+      "dur": 0.35,
+      "ease": "inOutSine"
+    },
+    {
+      "t": 4.35,
+      "type": "move",
+      "forward": 1,
+      "strafe": 0,
+      "sprint": true,
+      "sneak": false,
+      "jump": false,
+      "dur": 3.6
+    }
+  ],
+  "camera": {
+    "interp": "catmull",
+    "keys": [
+      {
+        "t": 0.0,
+        "pos": [
+          2.7,
+          1.95,
+          4.9
+        ],
+        "lookAt": [
+          1.1,
+          0.35,
+          -7.5
+        ],
+        "fov": 46,
+        "roll": 0
+      },
+      {
+        "t": 1.2,
+        "pos": [
+          2.45,
+          1.9,
+          4.1
+        ],
+        "lookAt": [
+          1.15,
+          0.3,
+          -7.5
+        ],
+        "fov": 42,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 2.6,
+        "pos": [
+          2.2,
+          1.85,
+          3.4
+        ],
+        "lookAt": [
+          1.2,
+          0.3,
+          -7.5
+        ],
+        "fov": 40,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3.6,
+        "pos": [
+          2.4,
+          1.35,
+          -1.4
+        ],
+        "lookAt": [
+          1.5,
+          0.05,
+          -7.5
+        ],
+        "fov": 34,
+        "roll": 0,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 4.8,
+        "pos": [
+          3.1,
+          0.95,
+          -4.4
+        ],
+        "lookAt": [
+          1.5,
+          0.05,
+          -7.5
+        ],
+        "fov": 40,
+        "roll": 0,
+        "ease": "outSine"
+      },
+      {
+        "t": 6.2,
+        "pos": [
+          4.2,
+          2.3,
+          -6.0
+        ],
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          0.6,
+          0
+        ],
+        "fov": 46,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 7.6,
+        "pos": {
+          "entity": "actor",
+          "offset": [
+            2.3,
+            1.55,
+            3.4
+          ]
+        },
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          0.7,
+          0
+        ],
+        "fov": 48,
+        "roll": 0,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 9.3,
+        "pos": {
+          "entity": "actor",
+          "offset": [
+            2.0,
+            1.7,
+            3.8
+          ]
+        },
+        "lookAt": "actor",
+        "lookOffset": [
+          0,
+          0.7,
+          0
+        ],
+        "fov": 50,
+        "roll": 0,
+        "ease": "linear"
+      }
+    ],
+    "orbit": null,
+    "shake": 0.02
+  },
+  "timeRemap": [
+    {
+      "at": 0.0,
+      "speed": 1.0
+    },
+    {
+      "at": 3.3,
+      "speed": 0.3
+    },
+    {
+      "at": 4.9,
+      "speed": 1.0
+    }
+  ],
+  "stops": [
+    1.2,
+    4.8,
+    8.5
+  ],
+  "focus": [
+    {
+      "stop": 0,
+      "pos": [
+        1.5,
+        0.5,
+        -7.5
+      ]
+    },
+    {
+      "stop": 1,
+      "pos": [
+        1.5,
+        0.4,
+        -7.5
+      ]
+    },
+    {
+      "stop": 2,
+      "entity": "actor",
+      "offset": [
+        0,
+        1.0,
+        0
+      ]
+    }
+  ],
+  "grade": "night",
+  "hud": false,
+  "notes": "Set: moonlit meadow (time 18000 on day 0 = full moon) at the edge of a dense forest. Flat, open grass from z +6 to z -11 and x -8..9 with NO trees within 10 blocks of the anchor in any direction (the forest scan samples 9 points 5 blocks apart, each an 11x11 column, ElfRaceMechanics.java:151-195, so trees closer than that switch the forest buffs on before the run). Treeline of oak/dark oak at z -12..-14 straight ahead (north), dense canopy behind it, and a flat walkable lane through the trees at x 0..1 to z -24 (no logs, bushes or holes). Elf at the anchor facing north with a bow; NoAI spider (tag prey) 8 blocks ahead at (1.5,0,-7.5) among three ferns, inside the 10-block glow radius. Two full draws: arrow 1 hits ~game 1.85, arrow 2 kills at ~game 3.65 (always exactly two: 8.1-13.5 dmg per elf shot vs 16 HP). Then the elf sprints north; the scan switches night vision (lightmap of the local player, so the whole frame brightens) and +20% speed on as she nears the trees. doMobLoot false hides drops and XP orbs. actor.keepRaceSkin true (elf race skin). Camera keys after 4.6 track the actor because tag:prey stops resolving while the spider is dying (Take.resolve uses isAlive). Some shader packs hide the glowing outline: dry-run stop 0. PREP TREES (added after take 1): the scouted meadow had no forest edge, so prep plants a treeline (z -13..-22, lane x 0..1 kept clear) with /place feature over the surface heightmap."
+}

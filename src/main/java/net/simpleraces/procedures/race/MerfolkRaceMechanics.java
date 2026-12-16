@@ -1,6 +1,5 @@
 package net.simpleraces.procedures.race;
 
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -17,6 +16,7 @@ public final class MerfolkRaceMechanics {
     private static final UUID MERFOLK_SWIM_SPEED_BOOST_UUID = UUID.fromString("a1a3b1e3-b0c9-d4e2-f3e2-d3a7abb3a0b1");
     private static final UUID MERFOLK_WATER_HEALTH_BOOST_UUID = UUID.fromString("a4a4b1e3-b0c4-d4e2-f3e2-d3a7a4b3a0b1");
     private static final UUID MERFOLK_LAND_SPEED_PENALTY_UUID = UUID.fromString("a1a1b1e9-b0c9-d4e2-f5e2-d3a7abb9a0b1");
+    private static final String OWN_NIGHT_VISION = "simpleraces_merfolk_night_vision";
 
     private MerfolkRaceMechanics() {
     }
@@ -41,23 +41,21 @@ public final class MerfolkRaceMechanics {
                 }
             }
 
-            player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 40, 0, false, false));
-
-            if (swimSpeedAttr != null) {
-                net.simpleraces.util.AttributeCompat.removeModifier(swimSpeedAttr, MERFOLK_SWIM_SPEED_BOOST_UUID);
-                swimSpeedAttr.addTransientModifier(new AttributeModifier(net.simpleraces.util.AttributeCompat.id(MERFOLK_SWIM_SPEED_BOOST_UUID), SimpleRPGRacesConfiguration.MERFOLK_SWIM_SPEED.get() - 1.0, AttributeModifier.Operation.ADD_VALUE));
+            RaceEffects.refreshNightVision(player, OWN_NIGHT_VISION);
+            if (SimpleRPGRacesConfiguration.MERFOLK_CONDUIT_EFFECT.get()) {
+                RaceEffects.refresh(player, MobEffects.CONDUIT_POWER, 20, 1);
             }
 
-            player.addEffect(new MobEffectInstance(
-                    MobEffects.DIG_SPEED,
-                    20,
-                    SimpleRPGRacesConfiguration.MERFOLK_DIG_SPEED_WATER.get(),
-                    false,
-                    false
-            ));
+            net.simpleraces.util.AttributeCompat.setTransientModifier(swimSpeedAttr, MERFOLK_SWIM_SPEED_BOOST_UUID, SimpleRPGRacesConfiguration.MERFOLK_SWIM_SPEED.get() - 1.0, AttributeModifier.Operation.ADD_VALUE);
+
+            int hasteLevel = SimpleRPGRacesConfiguration.MERFOLK_DIG_SPEED_WATER.get();
+            if (hasteLevel > 0) {
+                RaceEffects.refresh(player, MobEffects.DIG_SPEED, 20, hasteLevel - 1);
+            }
             return;
         }
 
+        RaceEffects.clearNightVision(player, OWN_NIGHT_VISION);
         applyWaterHealthModifierWithRatioPreservation(player, healthAttr, false);
 
         if (dmgAttr != null) {
@@ -67,10 +65,7 @@ public final class MerfolkRaceMechanics {
             }
         }
 
-        if (speedAttr != null) {
-            net.simpleraces.util.AttributeCompat.removeModifier(speedAttr, MERFOLK_LAND_SPEED_PENALTY_UUID);
-            speedAttr.addTransientModifier(new AttributeModifier(net.simpleraces.util.AttributeCompat.id(MERFOLK_LAND_SPEED_PENALTY_UUID), SimpleRPGRacesConfiguration.MERFOLK_SURFACE_SPEED_PENALTY.get(), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-        }
+        net.simpleraces.util.AttributeCompat.setTransientModifier(speedAttr, MERFOLK_LAND_SPEED_PENALTY_UUID, SimpleRPGRacesConfiguration.MERFOLK_SURFACE_SPEED_PENALTY.get(), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 
         if (swimSpeedAttr != null) {
             net.simpleraces.util.AttributeCompat.removeModifier(swimSpeedAttr, MERFOLK_SWIM_SPEED_BOOST_UUID);

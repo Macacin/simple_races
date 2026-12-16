@@ -1,6 +1,5 @@
 package net.simpleraces.procedures;
 
-import com.jabroni.weightmod.event.ArmorWeightCalculationEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -10,6 +9,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
@@ -30,12 +30,12 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.simpleraces.network.SimpleracesModVariables;
-import net.simpleraces.procedures.race.ArachaRaceMechanics;
 import net.simpleraces.procedures.race.DragonRaceMechanics;
 import net.simpleraces.procedures.race.DwarfRaceMechanics;
 import net.simpleraces.procedures.race.FairyRaceMechanics;
 import net.simpleraces.procedures.race.HumanRaceMechanics;
 import net.simpleraces.procedures.race.RaceDelegateDispatcher;
+import net.simpleraces.procedures.race.SeleniteRaceMechanics;
 
 @EventBusSubscriber
 public class RaceMechanicsProcedure {
@@ -45,13 +45,21 @@ public class RaceMechanicsProcedure {
 	@SubscribeEvent
 	public static void onPlayerTick(PlayerTickEvent.Post event) {
 		Player player = event.getEntity();
+		// Optimized: Early return for client side
 		if (player.level().isClientSide()) {
 			return;
 		}
-		Level level = player.level();
-		execute(level, player.getX(), player.getY(), player.getZ(), player);
 
-        SimpleracesModVariables.PlayerVariables vars = SimpleracesModVariables.getPlayerVariables(player);
+		// Optimized: Cache frequently accessed values
+		Level level = player.level();
+		SimpleracesModVariables.PlayerVariables vars = SimpleracesModVariables.getPlayerVariables(player);
+
+		// Optimized: Skip if no race selected
+		if (!vars.selected) {
+			return;
+		}
+
+		execute(level, player.getX(), player.getY(), player.getZ(), player);
         RaceDelegateDispatcher.handlePlayerTick(player, level, vars);
     }
 
@@ -71,6 +79,7 @@ public class RaceMechanicsProcedure {
     public static void onTargetSet(LivingChangeTargetEvent event) {
         FairyRaceMechanics.onTargetSet(event);
         DragonRaceMechanics.onTargetSet(event);
+        SeleniteRaceMechanics.onTargetSet(event);
 	}
 
 	@SubscribeEvent
@@ -81,6 +90,16 @@ public class RaceMechanicsProcedure {
     @SubscribeEvent
     public static void onPotionUsed(LivingEntityUseItemEvent.Finish event) {
         RaceLegacyStatusMechanics.onPotionUsed(event);
+    }
+
+    @SubscribeEvent
+    public static void onPotionImpact(ProjectileImpactEvent event) {
+        RaceLegacyStatusMechanics.onPotionImpact(event);
+    }
+
+    @SubscribeEvent
+    public static void onSplashEffectAdded(MobEffectEvent.Added event) {
+        RaceLegacyStatusMechanics.onSplashEffectAdded(event);
     }
 
     @SubscribeEvent
@@ -149,11 +168,6 @@ public class RaceMechanicsProcedure {
     }
 
     @SubscribeEvent
-    public static void onClone(PlayerEvent.Clone event) {
-        RaceLegacyStatusMechanics.onClone(event);
-    }
-
-    @SubscribeEvent
     public static void onJump(LivingEvent.LivingJumpEvent event) {
         if (!(event.getEntity() instanceof Player player)) {
             return;
@@ -172,11 +186,6 @@ public class RaceMechanicsProcedure {
 
         SimpleracesModVariables.PlayerVariables vars = SimpleracesModVariables.getPlayerVariables(entity);
         RaceDelegateDispatcher.handleEntity(world, x, y, z, entity, vars);
-    }
-
-    @SubscribeEvent
-    public static void onArmorWeightCalculation(ArmorWeightCalculationEvent event) {
-        ArachaRaceMechanics.onArmorWeightCalculation(event);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)

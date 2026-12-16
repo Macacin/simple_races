@@ -1,31 +1,63 @@
 package net.simpleraces.procedures.race;
 
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BowItem;
-import net.minecraft.world.item.CrossbowItem;
-import net.minecraft.world.item.ItemStack;
 import net.simpleraces.configuration.SimpleRPGRacesConfiguration;
 import net.simpleraces.network.SimpleracesModVariables;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Optional;
+import java.util.concurrent.ThreadLocalRandom;
 
 public final class RaceCarryCapacityHandler {
+    private static final String LAST_CAPACITY_TAG = "simpleraces.raceCarryCapacity";
+    private static final String CAPACITY_SESSION_TAG = "simpleraces.raceCarryCapacitySession";
+    private static final String NEXT_CAPACITY_RETRY_TAG = "simpleraces.raceCarryCapacityRetry";
+    private static final long CAPACITY_SESSION = ThreadLocalRandom.current().nextLong();
+    private static final CapacityAdapter UNAVAILABLE = (player, capacity) -> false;
+    private static volatile CapacityAdapter capacityAdapter;
+
     private RaceCarryCapacityHandler() {
     }
 
     public static void apply(Player player, SimpleracesModVariables.PlayerVariables vars) {
-        applyCarryCapacity(player, vars);
+        int capacity = getCarryCapacity(vars);
+        CapacityAdapter adapter = getCapacityAdapter(player);
+        if (adapter == UNAVAILABLE) {
+            // Do not persist a successful initialization when WeightMod is absent.
+            // A later server restart with the mod installed must perform the write.
+            vars.raceCapacityInitialized = false;
+            player.getPersistentData().remove(LAST_CAPACITY_TAG);
+            player.getPersistentData().remove(CAPACITY_SESSION_TAG);
+            player.getPersistentData().remove(NEXT_CAPACITY_RETRY_TAG);
+            return;
+        }
 
-        if (vars.dwarf) {
-            applyDwarfAimPenalty(player);
+        if (vars.raceCapacityInitialized
+                && player.getPersistentData().getInt(LAST_CAPACITY_TAG) == capacity
+                && player.getPersistentData().getLong(CAPACITY_SESSION_TAG) == CAPACITY_SESSION) {
+            return;
+        }
+
+        long gameTime = player.level().getGameTime();
+        if (gameTime < player.getPersistentData().getLong(NEXT_CAPACITY_RETRY_TAG)) {
+            return;
+        }
+
+        boolean applied = adapter.setCapacity(player, capacity);
+        if (applied) {
+            player.getPersistentData().putInt(LAST_CAPACITY_TAG, capacity);
+            player.getPersistentData().putLong(CAPACITY_SESSION_TAG, CAPACITY_SESSION);
+            player.getPersistentData().remove(NEXT_CAPACITY_RETRY_TAG);
+            vars.raceCapacityInitialized = true;
+        } else {
+            // A capability can be temporarily unavailable while the player is
+            // being attached. Retry at a low rate instead of reflecting every tick.
+            player.getPersistentData().putLong(NEXT_CAPACITY_RETRY_TAG, gameTime + 20L);
         }
     }
 
-    private static void applyCarryCapacity(Player player, SimpleracesModVariables.PlayerVariables vars) {
+    private static int getCarryCapacity(SimpleracesModVariables.PlayerVariables vars) {
         int capacity = 10;
 
         if (vars.elf) {
@@ -48,107 +80,145 @@ public final class RaceCarryCapacityHandler {
             capacity = SimpleRPGRacesConfiguration.ARACHA_CARRY_CAPACITY.get();
         } else if (vars.halfdead) {
             capacity = SimpleRPGRacesConfiguration.HALFDEAD_CARRY_CAPACITY.get();
+        } else if (vars.selenite) {
+            capacity = SimpleRPGRacesConfiguration.SELENITE_CARRY_CAPACITY.get();
+        } else if (vars.cyclops) {
+            capacity = SimpleRPGRacesConfiguration.CYCLOPS_CARRY_CAPACITY.get();
         }
 
-        trySetCarryCapacity(player, capacity);
+        return capacity;
     }
 
-    private static void applyDwarfAimPenalty(Player player) {
-        if (!player.isUsingItem()) {
-            return;
+    private static CapacityAdapter getCapacityAdapter(Player player) {
+        CapacityAdapter cached = capacityAdapter;
+        if (cached != null) {
+            return cached;
         }
 
-        ItemStack using = player.getUseItem();
-        if (!(using.getItem() instanceof BowItem || using.getItem() instanceof CrossbowItem)) {
-            return;
+        synchronized (RaceCarryCapacityHandler.class) {
+            if (capacityAdapter == null) {
+                capacityAdapter = discoverAdapter(player);
+            }
+            return capacityAdapter;
         }
-
-        player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 60, 0, false, false));
-        player.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 60, 1, false, false));
     }
 
-    private static void trySetCarryCapacity(Player player, int capacity) {
-        if (trySetNeoForgeCarryCapacity(player, capacity)) {
-            return;
+    private static CapacityAdapter discoverAdapter(Player player) {
+        CapacityAdapter neoForge = discoverAdapter(
+                player,
+                "net.neoforged.neoforge.capabilities.EntityCapability",
+                "com.jabroni.weightmod.capability.WeightCapabilities"
+        );
+        if (neoForge != null) {
+            return neoForge;
         }
 
-        trySetForgeCarryCapacity(player, capacity);
+        CapacityAdapter forge = discoverAdapter(
+                player,
+                "net.minecraftforge.common.capabilities.Capability",
+                "com.jabroni.weightmod.capability.WeightCapabilities"
+        );
+        return forge == null ? UNAVAILABLE : forge;
     }
 
-    private static boolean trySetNeoForgeCarryCapacity(Player player, int capacity) {
+    private static CapacityAdapter discoverAdapter(Player player, String capabilityClassName, String holderClassName) {
         try {
-            Class<?> capabilityClass = Class.forName("net.neoforged.neoforge.capabilities.EntityCapability");
-            Class<?> weightCapsClass = Class.forName("com.jabroni.weightmod.capability.WeightCapabilities");
+            Class<?> capabilityClass = Class.forName(capabilityClassName);
+            Class<?> weightCapsClass = Class.forName(holderClassName);
             Object capability = weightCapsClass.getField("CAPABILITY").get(null);
-            Method getCapability = player.getClass().getMethod("getCapability", capabilityClass);
-            Object store = getCapability.invoke(player, capability);
-            if (store != null) {
-                setCapacity(store, capacity);
+            if (!capabilityClass.isInstance(capability)) {
+                return null;
+            }
+
+            Method getCapability;
+            try {
+                getCapability = player.getClass().getMethod("getCapability", capabilityClass);
+            } catch (NoSuchMethodException ignored) {
+                Class<?> directionClass = net.minecraft.core.Direction.class;
+                getCapability = player.getClass().getMethod("getCapability", capabilityClass, directionClass);
+            }
+            return new ReflectiveCapacityAdapter(getCapability, capability);
+        } catch (ClassNotFoundException | NoSuchFieldException | NoSuchMethodException
+                 | IllegalAccessException | SecurityException | LinkageError ignored) {
+            return null;
+        }
+    }
+
+    @FunctionalInterface
+    private interface CapacityAdapter {
+        boolean setCapacity(Player player, int capacity);
+    }
+
+    private static final class ReflectiveCapacityAdapter implements CapacityAdapter {
+        private final Method getCapability;
+        private final Object capability;
+        private Method resolve;
+        private Method orElse;
+        private Method setCapacity;
+
+        private ReflectiveCapacityAdapter(Method getCapability, Object capability) {
+            this.getCapability = getCapability;
+            this.capability = capability;
+        }
+
+        @Override
+        public boolean setCapacity(Player player, int capacity) {
+            try {
+                Object capabilityResult = getCapability.getParameterCount() == 1
+                        ? getCapability.invoke(player, capability)
+                        : getCapability.invoke(player, capability, null);
+                Object store = resolveStore(capabilityResult);
+                if (store == null) {
+                    return false;
+                }
+
+                if (setCapacity == null || !setCapacity.getDeclaringClass().isInstance(store)) {
+                    setCapacity = store.getClass().getMethod("setCapacity", int.class);
+                }
+                setCapacity.invoke(store, capacity);
                 return true;
+            } catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) {
+                return false;
             }
-        } catch (ClassNotFoundException | NoSuchFieldException | NoSuchMethodException
-                 | IllegalAccessException | InvocationTargetException ignored) {
         }
 
-        return false;
-    }
-
-    private static void trySetForgeCarryCapacity(Player player, int capacity) {
-        try {
-            Class<?> capabilityClass = Class.forName("net.minecraftforge.common.capabilities.Capability");
-            Class<?> weightCapsClass = Class.forName("com.jabroni.weightmod.capability.WeightCapabilities");
-            Object capability = weightCapsClass.getField("CAPABILITY").get(null);
-            Object lazyOptional = invokeGetCapability(player, capabilityClass, capability);
-            if (lazyOptional == null) {
-                return;
+        private Object resolveStore(Object capabilityResult)
+                throws NoSuchMethodException, InvocationTargetException, IllegalAccessException {
+            if (capabilityResult == null) {
+                return null;
             }
-            Object store = resolveLazyOptionalValue(lazyOptional);
-            if (store != null) {
-                setCapacity(store, capacity);
+
+            try {
+                capabilityResult.getClass().getMethod("setCapacity", int.class);
+                return capabilityResult;
+            } catch (NoSuchMethodException ignored) {
+                // Forge exposes the store through LazyOptional.
             }
-        } catch (ClassNotFoundException | NoSuchFieldException | NoSuchMethodException
-                 | IllegalAccessException | InvocationTargetException ignored) {
-        }
-    }
 
-    private static Object invokeGetCapability(Player player, Class<?> capabilityClass, Object capability)
-            throws NoSuchMethodException, InvocationTargetException, IllegalAccessException {
-        try {
-            Method oneArg = player.getClass().getMethod("getCapability", capabilityClass);
-            return oneArg.invoke(player, capability);
-        } catch (NoSuchMethodException ignored) {
-            Class<?> directionClass = net.minecraft.core.Direction.class;
-            Method twoArg = player.getClass().getMethod("getCapability", capabilityClass, directionClass);
-            return twoArg.invoke(player, capability, null);
-        }
-    }
-
-    private static void setCapacity(Object store, int capacity) {
-        try {
-            Method setCapacity = store.getClass().getMethod("setCapacity", int.class);
-            setCapacity.invoke(store, capacity);
-        } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException ignored) {
-        }
-    }
-
-    private static Object resolveLazyOptionalValue(Object lazyOptional) {
-        try {
-            Method resolve = lazyOptional.getClass().getMethod("resolve");
-            Object resolved = resolve.invoke(lazyOptional);
-            if (resolved instanceof Optional<?> optional) {
-                return optional.orElse(null);
+            if (resolve == null || !resolve.getDeclaringClass().isInstance(capabilityResult)) {
+                try {
+                    resolve = capabilityResult.getClass().getMethod("resolve");
+                } catch (NoSuchMethodException ignored) {
+                    resolve = null;
+                }
             }
-        } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException ignored) {
-        }
+            if (resolve != null) {
+                Object resolved = resolve.invoke(capabilityResult);
+                if (resolved instanceof Optional<?> optional) {
+                    return optional.orElse(null);
+                }
+                if (resolved != null) {
+                    return resolved;
+                }
+            }
 
-        try {
-            Method orElse = lazyOptional.getClass().getMethod("orElse", Object.class);
-            return orElse.invoke(lazyOptional, new Object[] { null });
-        } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException ignored) {
+            if (orElse == null || !orElse.getDeclaringClass().isInstance(capabilityResult)) {
+                orElse = capabilityResult.getClass().getMethod("orElse", Object.class);
+            }
+            return orElse.invoke(capabilityResult, new Object[]{null});
         }
-
-        return null;
     }
+
 }
 
 

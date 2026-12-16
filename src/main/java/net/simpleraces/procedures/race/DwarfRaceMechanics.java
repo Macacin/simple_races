@@ -1,9 +1,7 @@
 package net.simpleraces.procedures.race;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -29,14 +27,7 @@ public final class DwarfRaceMechanics {
     private static final int MIN_COVERED_COLUMNS = 15;
     private static final String AIM_DEBUFF_UNTIL = "simpleraces_dwarf_aim_debuff_until";
     private static final String OWN_NIGHT_VISION = "simpleraces_dwarf_night_vision";
-    // Passive effects are refreshed shortly before they run out instead of every tick: each
-    // addEffect fires MobEffectEvent.Applicable for every listener and syncs the effect to the client.
     private static final int EFFECT_DURATION = 40;
-    private static final int EFFECT_REFRESH_BELOW = 10;
-    // Night vision flickers once 200 ticks or less are left, so it is kept above that window
-    // and removed explicitly when the dwarf leaves the deep caves.
-    private static final int NIGHT_VISION_DURATION = 260;
-    private static final int NIGHT_VISION_REFRESH_BELOW = 220;
 
     private DwarfRaceMechanics() {
     }
@@ -54,7 +45,7 @@ public final class DwarfRaceMechanics {
 
         if (underground && SimpleRPGRacesConfiguration.DWARF_HASTE.get()) {
             hasteAmplifier = 0;
-            refreshEffect(living, MobEffects.MOVEMENT_SPEED, 0, EFFECT_DURATION, EFFECT_REFRESH_BELOW);
+            RaceEffects.refresh(living, MobEffects.MOVEMENT_SPEED, EFFECT_DURATION, 0);
         }
 
         double resistanceLevel = SimpleRPGRacesConfiguration.DWARF_RES_LEVEL.get();
@@ -62,50 +53,18 @@ public final class DwarfRaceMechanics {
             // Config values describe the displayed potion level: 1 means
             // Resistance I (20%), while Minecraft amplifiers are zero-based.
             int amplifier = Math.max(0, (int) Math.round(resistanceLevel) - 1);
-            refreshEffect(living, MobEffects.DAMAGE_RESISTANCE, amplifier, EFFECT_DURATION, EFFECT_REFRESH_BELOW);
+            RaceEffects.refresh(living, MobEffects.DAMAGE_RESISTANCE, EFFECT_DURATION, amplifier);
         }
 
         if (subzero) {
             hasteAmplifier = 1;
-            refreshEffect(living, MobEffects.NIGHT_VISION, 0, NIGHT_VISION_DURATION, NIGHT_VISION_REFRESH_BELOW);
-            living.getPersistentData().putBoolean(OWN_NIGHT_VISION, true);
+            RaceEffects.refreshNightVision(living, OWN_NIGHT_VISION);
         } else {
-            clearOwnNightVision(living);
+            RaceEffects.clearNightVision(living, OWN_NIGHT_VISION);
         }
 
         if (hasteAmplifier >= 0) {
-            refreshEffect(living, MobEffects.DIG_SPEED, hasteAmplifier, EFFECT_DURATION, EFFECT_REFRESH_BELOW);
-        }
-    }
-
-    private static void refreshEffect(
-            LivingEntity living,
-            Holder<MobEffect> effect,
-            int amplifier,
-            int duration,
-            int refreshBelow) {
-        MobEffectInstance current = living.getEffect(effect);
-        if (current != null && current.getAmplifier() >= amplifier && !current.endsWithin(refreshBelow)) {
-            return;
-        }
-        living.addEffect(new MobEffectInstance(effect, duration, amplifier, false, false, false));
-    }
-
-    private static void clearOwnNightVision(LivingEntity living) {
-        CompoundTag data = living.getPersistentData();
-        if (!data.getBoolean(OWN_NIGHT_VISION)) {
-            return;
-        }
-        data.remove(OWN_NIGHT_VISION);
-
-        MobEffectInstance current = living.getEffect(MobEffects.NIGHT_VISION);
-        // Only the hidden, icon-less instance applied above is removed; potions and beacons stay.
-        if (current != null
-                && !current.isAmbient()
-                && !current.isVisible()
-                && !current.showIcon()
-                && current.endsWithin(NIGHT_VISION_DURATION)) {
-            living.removeEffect(MobEffects.NIGHT_VISION);
+            RaceEffects.refresh(living, MobEffects.DIG_SPEED, EFFECT_DURATION, hasteAmplifier);
         }
     }
 

@@ -1,0 +1,14 @@
+{
+  "clip": "cyclops_cons",
+  "version": 1,
+  "fps": 30,
+  "frames": 221,
+  "duration": 7.367,
+  "renditions": [{"file": "cyclops_cons_720.srv", "width": 1280, "height": 720}, {"file": "cyclops_cons_360.srv", "width": 640, "height": 360}],
+  "keyframeInterval": 60,
+  "stops": [69, 131, 154],
+  "focus": [{"stop": 0, "u": 0.657, "v": 0.48, "r": 0.2}, {"stop": 1, "u": 0.55, "v": 0.53, "r": 0.24}, {"stop": 2, "u": 0.29, "v": 0.38, "r": 0.29}],
+  "loop": {"start": 0, "end": 221},
+  "poster": 67,
+  "hud": false
+}
