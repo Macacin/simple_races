@@ -7,7 +7,7 @@
   "renditions": [{"file": "cyclops_pros_720.srv", "width": 1280, "height": 720}, {"file": "cyclops_pros_360.srv", "width": 640, "height": 360}],
   "keyframeInterval": 60,
   "stops": [60, 150, 223],
-  "focus": [{"stop": 0, "u": 0.5108, "v": 0.5485, "r": 0.3478}, {"stop": 1, "u": 0.4393, "v": 0.4434, "r": 0.4004}, {"stop": 2, "u": 0.7078, "v": 0.416, "r": 0.0979}],
+  "focus": [{"stop": 0, "u": 0.4519, "v": 0.5575, "r": 0.3461}, {"stop": 1, "u": 0.2225, "v": 0.5345, "r": 0.36}, {"stop": 2, "u": 0.7885, "v": 0.4224, "r": 0.1104}],
   "loop": {"start": 0, "end": 270},
   "poster": 60,
   "hud": false

@@ -98,7 +98,7 @@ public final class RaceStateCleanup {
             "simpleraces_cyclops_burst_tick", "simpleraces_cyclops_burst_target",
             "simpleraces_cyclops_last_sync_ticks", "simpleraces_cyclops_last_sync_focused",
             "simpleraces_cyclops_last_sync_target", "simpleraces_selenite_ward_cd",
-            "simpleraces_cyclops_flank_cd",
+            "simpleraces_cyclops_flank_cd", "simpleraces_cyclops_chain_until",
             "pst_selenite_starlight_step", "pst_selenite_astral_ward", "pst_selenite_fourth_star",
             "pst_selenite_shattered_mind", "pst_selenite_star_gravity",
             "pst_cyclops_siege_stride", "pst_cyclops_iron_flank", "pst_cyclops_unblinking_eye",

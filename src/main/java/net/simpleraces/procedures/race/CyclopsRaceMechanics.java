@@ -94,6 +94,7 @@ public final class CyclopsRaceMechanics {
     public static final String MUT_UNBLINKING_EYE = "pst_cyclops_unblinking_eye";
     public static final String MUT_SUNDER_SHOT = "pst_cyclops_sunder_shot";
     public static final String MUT_MAGEBREAKER_BOLT = "pst_cyclops_magebreaker_bolt";
+    private static final String CHAIN_UNTIL = "simpleraces_cyclops_chain_until";
     public static final String MUT_CHAIN_LOCK = "pst_cyclops_chain_lock";
 
     private CyclopsRaceMechanics() {}
@@ -121,6 +122,15 @@ public final class CyclopsRaceMechanics {
 
         boolean aiming = isActivelyAiming(player, data);
         int ticks = data.getInt(FOCUS_TICKS_TAG);
+        // A volley grants one opening boost, even if several projectiles hit together.
+        if (data.contains(CHAIN_UNTIL)) {
+            if (!data.getBoolean(MUT_CHAIN_LOCK) || now >= data.getLong(CHAIN_UNTIL)) {
+                data.remove(CHAIN_UNTIL);
+            } else if (aiming) {
+                ticks = Math.max(ticks, maxFocusTicks / 4);
+                data.remove(CHAIN_UNTIL);
+            }
+        }
         boolean wasFocused = ticks >= maxFocusTicks;
 
         if (aiming) {
@@ -408,6 +418,9 @@ public final class CyclopsRaceMechanics {
                 dmg *= SimpleRPGRacesConfiguration.CYCLOPS_FOCUS_DAMAGE_MULTIPLIER.get().floatValue();
             }
             CompoundTag sData = shooter.getPersistentData();
+            if (dmg > 0 && sData.getBoolean(MUT_CHAIN_LOCK) && isCyclops(shooter)) {
+                sData.putLong(CHAIN_UNTIL, shooter.level().getGameTime() + 80L);
+            }
             // Sunder Shot mutation: +20% vs high-health (>85%) targets
             if (sData.getBoolean(MUT_SUNDER_SHOT) && victim.getHealth() >= victim.getMaxHealth() * 0.85F) {
                 dmg *= 1.20F;
@@ -550,6 +563,7 @@ public final class CyclopsRaceMechanics {
 
     public static void clear(Player player) {
         CompoundTag data = player.getPersistentData();
+        data.remove(CHAIN_UNTIL);
         data.remove(FOCUS_ACTIVE_TAG);
         data.remove(FOCUS_TICKS_TAG);
         data.remove(FOCUS_GRACE_UNTIL_TAG);

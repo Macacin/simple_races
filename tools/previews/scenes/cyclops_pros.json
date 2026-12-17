@@ -1,7 +1,7 @@
 {
   "clip": "cyclops_pros",
   "fps": 30,
-  "duration": 9.0,
+  "duration": 9,
   "tickRate": 5,
   "anchor": [
     0,
@@ -9,7 +9,7 @@
     0
   ],
   "dimension": "minecraft:overworld",
-  "time": 12000,
+  "time": 11000,
   "weather": "clear",
   "race": "cyclops",
   "gamemode": "adventure",
@@ -31,22 +31,26 @@
     },
     "health": 22,
     "hotbar": [
-      "iceandfire:dragonbone_bow",
+      "minecraft:bow",
       "minecraft:crossbow"
     ]
   },
   "prep": [
+    "/fill @(-3,0,-3) @(18,4,6) minecraft:air",
+    "/fill @(-3,-1,-3) @(18,-1,6) minecraft:grass_block",
     "/difficulty normal",
     "/gamerule doMobLoot false",
     "/fill @(-4,0,-4) @(18,2,6) minecraft:air replace minecraft:short_grass",
     "/fill @(-4,0,-4) @(18,2,6) minecraft:air replace minecraft:tall_grass",
     "/setblock @(1,0,-1) minecraft:acacia_log",
-    "/execute positioned @(14,0,-2) run summon minecraft:husk ~0.5 ~ ~0.5 {Tags:[\"sr_t\",\"sr_t1\"],PersistenceRequired:1b,Rotation:[90f,0f],DeathLootTable:\"minecraft:empty\"}",
-    "/execute positioned @(16,0,1) run summon minecraft:husk ~0.5 ~ ~0.5 {Tags:[\"sr_t\",\"sr_t2\"],PersistenceRequired:1b,Rotation:[90f,0f],DeathLootTable:\"minecraft:empty\"}",
-    "/execute positioned @(13,0,3) run summon minecraft:husk ~0.5 ~ ~0.5 {Tags:[\"sr_t\",\"sr_t3\"],PersistenceRequired:1b,Rotation:[90f,0f],DeathLootTable:\"minecraft:empty\"}",
-    "/effect give @e[tag=sr_t] minecraft:slowness infinite 255 true"
+    "/execute positioned @(14,0,-2) run summon minecraft:husk ~0.5 ~ ~0.5 {active_effects:[{id:\"minecraft:slowness\",duration:2000,amplifier:255,show_particles:0b}],Tags:[\"sr_t\",\"sr_t1\"],PersistenceRequired:1b,Rotation:[90f,0f],DeathLootTable:\"minecraft:empty\"}",
+    "/execute positioned @(16,0,1) run summon minecraft:husk ~0.5 ~ ~0.5 {active_effects:[{id:\"minecraft:slowness\",duration:2000,amplifier:255,show_particles:0b}],Tags:[\"sr_t\",\"sr_t2\"],PersistenceRequired:1b,Rotation:[90f,0f],DeathLootTable:\"minecraft:empty\"}",
+    "/execute positioned @(13,0,3) run summon minecraft:husk ~0.5 ~ ~0.5 {active_effects:[{id:\"minecraft:slowness\",duration:2000,amplifier:255,show_particles:0b}],Tags:[\"sr_t\",\"sr_t3\"],PersistenceRequired:1b,Rotation:[90f,0f],DeathLootTable:\"minecraft:empty\"}",
+    "/effect give @e[tag=sr_t] minecraft:slowness infinite 255 true",
+    "/setblock @(2,3,1) minecraft:light[level=13]",
+    "/effect give @s minecraft:resistance 60 3 true"
   ],
-  "warmup": 2.0,
+  "warmup": 2,
   "actions": [
     {
       "t": -1.8,
@@ -76,11 +80,11 @@
     {
       "t": 0.3,
       "type": "move",
-      "forward": 1.0,
-      "dur": 2.4
+      "forward": 1,
+      "dur": 1.65
     },
     {
-      "t": 3.0,
+      "t": 3,
       "type": "hotbar",
       "slot": 1
     },
@@ -124,121 +128,75 @@
     }
   ],
   "camera": {
-    "interp": "catmull",
+    "interp": "linear",
+    "shake": 0,
     "keys": [
       {
-        "t": 0.0,
+        "t": 0,
         "pos": [
-          1.0,
-          1.15,
-          4.6
-        ],
-        "lookAt": [
-          1.0,
-          1.2,
-          0.2
-        ],
-        "fov": 40,
-        "roll": 0
-      },
-      {
-        "t": 2.4,
-        "pos": [
-          1.1,
-          1.15,
-          4.55
-        ],
-        "lookAt": [
-          1.1,
-          1.2,
-          0.2
-        ],
-        "fov": 40,
-        "ease": "inOutSine"
-      },
-      {
-        "t": 3.5,
-        "pos": [
-          -2.2,
-          2.3,
-          2.6
-        ],
-        "lookAt": [
-          8.0,
-          1.2,
-          -0.6
-        ],
-        "fov": 44,
-        "ease": "inOutSine"
-      },
-      {
-        "t": 5.0,
-        "pos": [
-          3.4,
-          1.7,
-          2.5
-        ],
-        "lookAt": [
-          1.3,
-          1.45,
-          0.5
-        ],
-        "fov": 42,
-        "ease": "inOutSine"
-      },
-      {
-        "t": 6.0,
-        "pos": [
-          3.6,
-          1.8,
-          2.8
+          1,
+          1.42,
+          5.3
         ],
         "lookAt": [
           1.5,
-          1.4,
-          0.6
+          1.2,
+          0.5
         ],
-        "fov": 42,
+        "fov": 39,
         "ease": "inOutSine"
       },
       {
-        "t": 7.44,
+        "t": 3.25,
         "pos": [
-          -1.8,
-          2.4,
-          2.2
-        ],
-        "lookAt": [
-          9.0,
-          1.1,
-          2.4
-        ],
-        "fov": 44,
-        "ease": "inOutSine"
-      },
-      {
-        "t": 9.0,
-        "pos": [
-          -1.2,
           2.1,
-          3.4
+          1.5,
+          5.25
         ],
         "lookAt": [
-          5.0,
-          1.3,
-          1.6
+          2.5,
+          1.2,
+          0.5
         ],
-        "fov": 46,
-        "ease": "outSine"
+        "fov": 39,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3.3,
+        "pos": [
+          -1.85,
+          2.1,
+          3.55
+        ],
+        "lookAt": [
+          5,
+          1.24,
+          1.02
+        ],
+        "fov": 40,
+        "cut": true
+      },
+      {
+        "t": 9,
+        "pos": [
+          -1.45,
+          2.06,
+          3.18
+        ],
+        "lookAt": [
+          5.3,
+          1.24,
+          1.1
+        ],
+        "fov": 40,
+        "ease": "inOutSine"
       }
-    ],
-    "orbit": null,
-    "shake": 0.02
+    ]
   },
   "timeRemap": [
     {
-      "at": 0.0,
-      "speed": 1.0
+      "at": 0,
+      "speed": 1
     },
     {
       "at": 2.5,
@@ -246,20 +204,20 @@
     },
     {
       "at": 3.5,
-      "speed": 1.0
+      "speed": 1
     },
     {
       "at": 6.8,
       "speed": 0.5
     },
     {
-      "at": 8.0,
-      "speed": 1.0
+      "at": 8,
+      "speed": 1
     }
   ],
   "stops": [
-    2.0,
-    5.0,
+    2,
+    5,
     7.44
   ],
   "focus": [
@@ -268,7 +226,7 @@
       "entity": "actor",
       "offset": [
         0,
-        1.0,
+        1,
         0
       ]
     },
@@ -293,5 +251,5 @@
   ],
   "grade": "warm",
   "hud": false,
-  "notes": "Set: minecraft:savanna_plateau (the sets.json recipe; windswept_savanna is rarely flat enough for this 22-block lane), golden hour (time 12000), a flat shooting lane x -4..18, z -4..6; prep clears grass and sets one acacia log 'stump' at (1,0,-1), a fixed reference right beside the actor's path. Cast: Cyclops actor at the anchor facing east; hotbar 0 = iceandfire:dragonbone_bow (in maledictom_combat's huge_bows tag; if Ice and Fire is not in the filming pack use alexscaves:dreadbow), hotbar 1 = an empty crossbow, 32 arrows in inventory slot 9; three husk targets (never burn) 13-16 blocks east, tag sr_t + sr_t1/2/3, pinned by hidden Slowness 255. Beats: 0.3-2.7 draws the huge bow while holding W. maledictom roots every other race at k=0 (ClientInput.java:1252-1253); the Cyclops handler restores an impulse of 0.38 and vanilla's x0.2 for item use still applies, so he creeps about 0.33 blocks/s, about 0.8 blocks past the stump. The release at 2.7 is 48 ticks into the aim, just short of the 50-tick focus, so it is a plain shot. 3.45-4.4 reloads the crossbow (19 ticks held; the server takes an extra use tick on every even tick, so the 25-tick charge completes in about 17); 4.6 tap = hold-to-aim release fires bolt 1 at sr_t2; 4.9-5.85 reloads again; 6.25 tap fires bolt 2 at sr_t3 (about 1.7 s after bolt 1). HUD off (reticle at screen centre). TUNE AFTER TAKE 1: the crossbow must show loaded at stop 1 (game 4.5) and both taps must fire; if a tap only starts the aim, lengthen it to dur 0.15."
+  "notes": "Golden hour at the savanna range. Track the bow draw past the stump, then hold the crossbow and targets in the same frame."
 }
